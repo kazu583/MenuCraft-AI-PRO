@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MenuCraft AI PRO - 飲食店メニュー表自動作成スタジオ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- 動的印刷向き設定用スタイルタグ -->
+  <style id="dynamic-print-style">
+    @page { size: A4 landscape; margin: 0; }
+  </style>
+
+  <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* A4用紙サイズ（96dpi基準） */
+    .paper-a4-landscape {
+      width: 1122px;
+      min-height: 794px;
+    }
+    .paper-a4-portrait {
+      width: 794px;
+      min-height: 1122px;
+    }
+
+    /* 背景テクスチャ */
+    .tex-chalkboard {
+      background-image:
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.025) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .tex-paper {
+      background-image: radial-gradient(rgba(120, 90, 50, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .tex-washi {
+      background-image:
+        linear-gradient(90deg, rgba(160, 140, 110, 0.03) 50%, transparent 50%),
+        linear-gradient(rgba(160, 140, 110, 0.03) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+
+    /* プレビュー上の料理クリック可能スタイル */
+    .preview-dish {
+      cursor: pointer;
+      border-radius: 6px;
+      transition: outline 0.15s ease, background-color 0.15s ease;
+    }
+    .preview-dish:hover {
+      outline: 2px dashed rgba(245, 158, 11, 0.8);
+      outline-offset: 2px;
+    }
+    .preview-dish-active {
+      outline: 2px solid #f59e0b !important;
+      outline-offset: 2px;
+    }
+
+    /* 印刷用スタイル */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #preview-stage {
+        overflow: visible !important;
+        padding: 0 !important;
+        background: transparent !important;
+        display: block !important;
+        height: auto !important;
+      }
+      #preview-zoom-wrap {
+        transform: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      #menu-paper {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+        border-radius: 0 !important;
+      }
+      .preview-dish:hover,
+      .preview-dish-active {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- ==================== トップヘッダー ==================== -->
+  <header class="bg-slate-900 text-white px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md z-30 shrink-0 no-print">
+    <!-- 左：ロゴ＆ステータスバッジ -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-900 flex items-center justify-center font-black text-base shadow shrink-0">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+      <div>
+        <div class="flex items-center flex-wrap gap-1.5">
+          <h1 class="font-bold text-sm sm:text-base tracking-wide">MenuCraft AI</h1>
+          <span class="text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.5 rounded">PRO</span>
+          <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded hidden sm:inline-flex items-center gap-1">
+            <i class="fa-solid fa-check"></i>端末自動保存ON
+          </span>
+          <button type="button" onclick="openSettingsModal()" id="header-api-badge"
+                  class="text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 px-2 py-0.5 rounded transition inline-flex items-center gap-1">
+            <i class="fa-solid fa-key"></i>AI未設定
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央：メニュー切替＆管理 -->
+    <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl px-2 py-1">
+      <i class="fa-solid fa-book-open text-amber-400 text-xs ml-1 hidden sm:inline"></i>
+      <select id="menu-switcher" onchange="switchActiveMenu(this.value)"
+              class="bg-transparent text-xs font-bold text-white focus:outline-none max-w-[145px] sm:max-w-[200px] truncate cursor-pointer py-0.5">
+        <!-- JSで描画 -->
+      </select>
+      <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+      <button type="button" onclick="createNewMenu()" class="px-2 py-1 hover:bg-slate-700 text-[11px] font-bold text-slate-200 rounded-lg transition" title="新しいメニュー表を作成">
+        <i class="fa-solid fa-plus text-amber-400 mr-0.5"></i>新規
+      </button>
+      <button type="button" onclick="duplicateCurrentMenu()" class="px-2 py-1 hover:bg-slate-700 text-[11px] font-bold text-slate-200 rounded-lg transition" title="現在のメニューを複製">
+        <i class="fa-regular fa-copy mr-0.5"></i>複製
+      </button>
+      <button type="button" onclick="requestDeleteCurrentMenu()" class="px-2 py-1 hover:bg-rose-600/30 text-[11px] font-bold text-rose-300 rounded-lg transition" title="現在のメニューを削除">
+        <i class="fa-solid fa-trash-can"></i>
+      </button>
+    </div>
+
+    <!-- 右：設定＆印刷 -->
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="openSettingsModal()"
+              class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-shield-halved text-amber-400"></i>
+        <span class="hidden md:inline">データ管理・API設定</span>
+      </button>
+      <button type="button" onclick="printMenu()"
+              class="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+        <i class="fa-solid fa-print"></i>
+        <span>印刷 / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== トースト通知 ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ==================== メイン2カラムワークスペース ==================== -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- ==================== 左ペイン：コントロールパネル (約420px) ==================== -->
+    <aside class="w-full lg:w-[420px] bg-white border-r border-slate-200 flex flex-col shrink-0 h-[48vh] lg:h-full z-20 shadow-sm no-print">
+
+      <!-- 4タブナビゲーション -->
+      <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-50 p-1.5 gap-1 shrink-0">
+        <button type="button" onclick="switchLeftTab('design')" id="ltab-design"
+                class="py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition bg-slate-900 text-white shadow-sm">
+          <i class="fa-solid fa-palette text-amber-400"></i>
+          <span>デザイン</span>
+        </button>
+        <button type="button" onclick="switchLeftTab('tweak')" id="ltab-tweak"
+                class="py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition text-slate-600 hover:bg-slate-200/70">
+          <i class="fa-solid fa-sliders"></i>
+          <span>微調整</span>
+        </button>
+        <button type="button" onclick="switchLeftTab('edit')" id="ltab-edit"
+                class="py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition text-slate-600 hover:bg-slate-200/70">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>メニュー編集</span>
+        </button>
+        <button type="button" onclick="switchLeftTab('photo')" id="ltab-photo"
+                class="py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition text-slate-600 hover:bg-slate-200/70">
+          <i class="fa-solid fa-camera"></i>
+          <span>写真AI読込</span>
+        </button>
+      </div>
+
+      <!-- スクロール領域 -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5" id="left-scroll">
+
+        <!-- ========== TAB 1: デザイン（8テンプレート） ========== -->
+        <div id="lpanel-design" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+              デザインテンプレート（全8業態）
+            </h2>
+            <span class="text-[11px] text-slate-400">ワンクリック着せ替え</span>
+          </div>
+
+          <div id="template-grid" class="grid grid-cols-2 gap-2.5">
+            <!-- JSで8種描画 -->
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed flex gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
+            <div>
+              <strong>直感編集：</strong>右側のプレビューで<strong>料理名や価格を直接クリック</strong>すると、そのまま「メニュー編集」タブの該当品目へジャンプします。
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== TAB 2: 微調整 & 一括変更 ========== -->
+        <div id="lpanel-tweak" class="hidden space-y-4">
+
+          <!-- 用紙レイアウト -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-lines text-amber-500"></i>
+              用紙サイズ・段組レイアウト
+            </h3>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <button type="button" onclick="setPaperLayout('a4-land-2')" id="lay-a4-land-2" class="py-2 px-1 rounded-xl border-2 font-bold text-center transition">
+                <i class="fa-solid fa-book-open block text-sm mb-1"></i>A4横 2段
+              </button>
+              <button type="button" onclick="setPaperLayout('a4-port-2')" id="lay-a4-port-2" class="py-2 px-1 rounded-xl border-2 font-bold text-center transition">
+                <i class="fa-solid fa-table-columns block text-sm mb-1"></i>A4縦 2段
+              </button>
+              <button type="button" onclick="setPaperLayout('a4-port-1')" id="lay-a4-port-1" class="py-2 px-1 rounded-xl border-2 font-bold text-center transition">
+                <i class="fa-solid fa-file block text-sm mb-1"></i>A4縦 1段
+              </button>
+            </div>
+          </div>
+
+          <!-- 文字サイズ・行間 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3.5">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-text-height text-amber-500"></i>
+              文字サイズ・行間バランス
+            </h3>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-600 font-medium">文字サイズ倍率</span>
+                <span id="val-font-scale" class="font-mono font-bold text-amber-600">100%</span>
+              </div>
+              <input type="range" id="slider-font-scale" min="75" max="125" step="5" value="100"
+                     oninput="updateDesignSetting('fontScale', Number(this.value))"
+                     class="w-full accent-amber-500 cursor-pointer">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-600 font-medium">行間・余白の広さ</span>
+                <span id="val-line-height" class="font-mono font-bold text-amber-600">1.30</span>
+              </div>
+              <input type="range" id="slider-line-height" min="1.05" max="1.75" step="0.05" value="1.30"
+                     oninput="updateDesignSetting('lineHeight', Number(this.value))"
+                     class="w-full accent-amber-500 cursor-pointer">
+            </div>
+          </div>
+
+          <!-- カラーカスタマイズ -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-eye-dropper text-amber-500"></i>
+                カラー微調整
+              </h3>
+              <button type="button" onclick="resetCustomColors()" class="text-[11px] font-bold text-slate-500 hover:text-amber-600">
+                <i class="fa-solid fa-rotate-left mr-0.5"></i>標準に戻す
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <label class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+                <span class="font-medium text-slate-700">アクセント色</span>
+                <input type="color" id="picker-accent" oninput="updateDesignSetting('customAccent', this.value)" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent">
+              </label>
+              <label class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+                <span class="font-medium text-slate-700">背景色</span>
+                <input type="color" id="picker-bg" oninput="updateDesignSetting('customBg', this.value)" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent">
+              </label>
+            </div>
+          </div>
+
+          <!-- 表示トグル & 税込/税抜切替 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-toggle-on text-amber-500"></i>
+              表示オプション・税表記切替
+            </h3>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="font-medium text-slate-700">英語説明・サブ名を表示</span>
+                <input type="checkbox" id="chk-show-en" onchange="updateDesignSetting('showEn', this.checked)" class="w-4 h-4 accent-amber-500 rounded">
+              </label>
+              <label class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+                <span class="font-medium text-slate-700">メニュー番号を表示</span>
+                <input type="checkbox" id="chk-show-num" onchange="updateDesignSetting('showNum', this.checked)" class="w-4 h-4 accent-amber-500 rounded">
+              </label>
+            </div>
+            <div class="pt-1.5">
+              <span class="block text-[11px] font-bold text-slate-500 mb-1.5">税込 / 税抜 一括切替（10%自動換算）</span>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="updateDesignSetting('taxMode', 'included')" id="btn-tax-inc" class="py-2 rounded-xl border-2 font-bold transition">税込価格（そのまま）</button>
+                <button type="button" onclick="updateDesignSetting('taxMode', 'excluded')" id="btn-tax-exc" class="py-2 rounded-xl border-2 font-bold transition">税抜価格に換算</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 一括価格改定ツール -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-3">
+            <h3 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-yen-sign text-amber-600"></i>
+              一括価格改定ツール（全品目を一気に変更）
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-600 w-16 shrink-0">定額加算:</span>
+                <input type="number" id="bulk-yen-input" value="50" step="10"
+                       class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold text-right focus:outline-none focus:border-amber-500">
+                <span class="text-slate-600 font-bold">円</span>
+                <button type="button" onclick="applyBulkPriceYen()" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-700 text-white font-bold rounded-lg transition whitespace-nowrap">
+                  全品に適用
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-600 w-16 shrink-0">割合改定:</span>
+                <input type="number" id="bulk-pct-input" value="10" step="1"
+                       class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold text-right focus:outline-none focus:border-amber-500">
+                <span class="text-slate-600 font-bold">%</span>
+                <button type="button" onclick="applyBulkPricePercent()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-lg transition whitespace-nowrap">
+                  10円丸め適用
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== TAB 3: メニュー編集 ========== -->
+        <div id="lpanel-edit" class="hidden space-y-4">
+          <!-- ヘッダー・フッター -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-store text-amber-500"></i>
+              メニュー名・ヘッダー・注釈
+            </h3>
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-0.5">管理用メニュー名（上部切替に表示）</label>
+                <input type="text" id="inp-menu-label" oninput="updateMenuField('menuName', this.value)"
+                       class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:border-amber-500">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-0.5">用紙タイトル</label>
+                  <input type="text" id="inp-title" oninput="updateMenuField('title', this.value)"
+                         class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-0.5">サブタイトル</label>
+                  <input type="text" id="inp-subtitle" oninput="updateMenuField('subtitle', this.value)"
+                         class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-amber-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-0.5">フッター注釈（改行で複数行）</label>
+                <textarea id="inp-footer" rows="2" oninput="updateFooterField(this.value)"
+                          class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-amber-500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- カテゴリー一覧 -->
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-list text-amber-500"></i>
+              カテゴリー・料理リスト
+            </h3>
+            <button type="button" onclick="addCategory()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-bold rounded-lg transition">
+              ＋ カテゴリー追加
+            </button>
+          </div>
+
+          <div id="category-editor-list" class="space-y-3 pb-6">
+            <!-- JSでアコーディオン描画 -->
+          </div>
+        </div>
+
+        <!-- ========== TAB 4: 写真AI読込 ========== -->
+        <div id="lpanel-photo" class="hidden space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-camera text-amber-500"></i>
+              既存のメニュー表写真からAI自動データ化
+            </h2>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              スマホで撮ったメニュー表の写真をアップすると、Gemini AIがカテゴリー・料理名・価格・説明文を自動で構造化し、そのまま全デザインへ着せ替えできます。
+            </p>
+
+            <!-- ドロップゾーン -->
+            <div id="photo-dropzone" onclick="document.getElementById('photo-file-input').click()"
+                 class="border-2 border-dashed border-slate-300 hover:border-amber-400 hover:bg-amber-50/40 rounded-xl p-4 text-center cursor-pointer transition">
+              <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handleMenuPhotoSelect(event)">
+              <div id="photo-empty-ui" class="space-y-1.5 py-2">
+                <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-lg">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-700">写真をドラッグ＆ドロップ、またはクリック</p>
+                <p class="text-[10px] text-slate-400">自動で最大1200pxに軽量化されます</p>
+              </div>
+              <div id="photo-preview-box" class="hidden space-y-2">
+                <img id="photo-preview-img" src="" alt="アップロード写真" class="w-full max-h-48 object-contain rounded-lg border border-slate-200 bg-white">
+                <p class="text-[10px] text-slate-500">クリックで別の写真に変更できます</p>
+              </div>
+            </div>
+
+            <button type="button" id="btn-run-ai-import" onclick="runAiPhotoImport()"
+                    class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>AIでメニュー表を読み取る</span>
+            </button>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-[10px] text-slate-500 leading-relaxed">
+              <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>
+              AI読み取りには「データ管理・API設定」でGemini APIキー（PIN暗号化保存）の設定が必要です。未設定でも下のサンプル読込や手動編集・印刷はすべて無料で使えます。
+            </div>
+          </div>
+
+          <!-- サンプルメニュープリセット -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt text-amber-500"></i>
+              サンプルメニューを新規作成して試す
+            </h3>
+            <div class="space-y-2 text-xs">
+              <button type="button" onclick="loadSamplePreset('izakaya')" class="w-full text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">🏮 大衆居酒屋サンプルメニュー</div>
+                  <div class="text-[10px] text-slate-500">お刺身・焼き鳥・逸品・ドリンク（全14品）</div>
+                </div>
+                <span class="text-amber-600 font-bold text-[11px]">作成 →</span>
+              </button>
+              <button type="button" onclick="loadSamplePreset('cafe')" class="w-full text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-slate-800">☕ ナチュラル・カフェサンプル</div>
+                  <div class="text-[10px] text-slate-500">コーヒー・ランチプレート・スイーツ（全12品）</div>
+                </div>
+                <span class="text-amber-600 font-bold text-[11px]">作成 →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ==================== 右ペイン：リアルタイムA4プレビュー ==================== -->
+    <main class="flex-1 flex flex-col bg-slate-200/80 overflow-hidden relative">
+      <!-- プレビュー上部ミニバー -->
+      <div class="bg-white/80 backdrop-blur-sm border-b border-slate-200 px-4 py-1.5 flex items-center justify-between text-xs no-print shrink-0">
+        <div class="flex items-center gap-2 text-slate-500">
+          <i class="fa-regular fa-eye text-amber-500"></i>
+          <span id="preview-meta-info" class="font-medium">A4横 (2段組) ・ クラシック・ナポリ</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="adjustZoom(-0.1)" class="w-7 h-7 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="縮小">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <span id="zoom-pct-label" class="font-mono font-bold text-slate-700 w-11 text-center">80%</span>
+          <button type="button" onclick="adjustZoom(0.1)" class="w-7 h-7 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="拡大">
+            <i class="fa-solid fa-plus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="fitPreviewZoom()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-[10px] ml-1 transition">
+            Fit
+          </button>
+        </div>
+      </div>
+
+      <!-- スクロール＆ズーム領域 -->
+      <div id="preview-stage" class="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start">
+        <div id="preview-zoom-wrap" class="origin-top transition-transform duration-150">
+          <div id="menu-paper" class="paper-a4-landscape shadow-2xl rounded-sm overflow-hidden transition-colors duration-200">
+            <!-- JSで描画 -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==================== データ管理・PIN暗号化API設定モーダル ==================== -->
+  <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i>
+          <h3 class="text-sm font-bold">データ管理・バックアップ・PIN暗号化API設定</h3>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-white text-lg px-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5 text-xs max-h-[82vh] overflow-y-auto">
+        <!-- 1. PIN暗号化APIキー設定 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-lock text-amber-500"></i>
+              1. Gemini APIキー（PIN暗証番号AES暗号化）
+            </h4>
+            <span id="modal-api-status" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">未設定</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            APIキーは平文で保存せず、4桁以上の暗証番号（PIN）から生成した鍵（PBKDF2 + AES-GCM 256bit）で暗号化して保存します。タブを閉じると自動で再ロックされます。
+          </p>
+
+          <!-- ロック中パネル -->
+          <div id="api-panel-locked" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2">
+            <div class="font-bold text-amber-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-lock text-amber-600"></i>
+              暗号化されたAPIキーがロックされています
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input type="password" id="inp-unlock-pin" inputmode="numeric" placeholder="暗証番号 (PIN) を入力"
+                     onkeydown="if(event.key==='Enter') unlockApiKey()"
+                     class="flex-1 min-w-[140px] px-3 py-2 rounded-lg border border-amber-300 bg-white font-mono focus:outline-none focus:border-amber-500">
+              <button type="button" onclick="unlockApiKey()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold rounded-lg transition">
+                <i class="fa-solid fa-lock-open mr-1"></i>ロック解除
+              </button>
+              <button type="button" onclick="deleteApiKey()" class="px-3 py-2 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold rounded-lg transition">
+                削除
+              </button>
+            </div>
+          </div>
+
+          <!-- ロック解除中パネル -->
+          <div id="api-panel-unlocked" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                ロック解除中（写真AI読込が利用可能です）
+              </span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="lockApiKeyNow()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-lg transition">
+                  今すぐロック
+                </button>
+                <button type="button" onclick="deleteApiKey()" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold rounded-lg transition">
+                  キー削除
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 新規登録パネル -->
+          <div id="api-panel-setup" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="password" id="inp-api-key" placeholder="AIzaSy... (Gemini APIキー)"
+                     class="sm:col-span-7 px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono focus:outline-none focus:border-amber-500">
+              <input type="password" id="inp-setup-pin" inputmode="numeric" placeholder="暗証番号PIN (4桁以上)"
+                     class="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="saveEncryptedApiKey()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition">
+                <i class="fa-solid fa-lock text-amber-400 mr-1"></i>PINで暗号化して保存
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. JSONバックアップ＆復元 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <h4 class="font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-file-export text-indigo-600"></i>
+            2. 全メニューデータのバックアップ・復元
+          </h4>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            保存されているすべてのメニュー表をJSONファイルとして書き出し、別のPCやスタッフのスマホへ簡単に共有できます（※APIキーは含まれません）。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition">
+              <i class="fa-solid fa-download mr-1"></i>JSONバックアップ保存
+            </button>
+            <label class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition cursor-pointer inline-flex items-center">
+              <i class="fa-solid fa-upload mr-1"></i>JSONから復元
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)">
+            </label>
+            <button type="button" onclick="requestResetDefault()" class="px-3 py-2 border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold rounded-lg transition ml-auto">
+              初期データに戻す
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== カスタム確認モーダル（confirm()代替） ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h4 id="confirm-title" class="text-sm font-bold text-slate-800">確認</h4>
+          <p id="confirm-message" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+          キャンセル
+        </button>
+        <button type="button" id="confirm-ok-btn" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition">
+          実行する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ストレージキー & 初期ピッツァデータ（全29品目）
+    // =========================================================================
+    const STORAGE_MENUS_KEY = 'menucraft_menus_v1';
+    const STORAGE_ENC_API_KEY = 'menucraft_enc_api_v1';
+    const SESSION_UNLOCKED_API_KEY = 'menucraft_unlocked_api';
+
+    function createDefaultPizzaMenu() {
+      return {
+        id: 'menu-pizza-default',
+        menuName: 'ピッツァ グランドメニュー',
+        title: 'PIZZERIA MENU',
+        subtitle: '本場ナポリの薪窯ピッツァ',
+        footerNotes: [
+          '◆メニューは全て箱代・消費税込みの価格です。',
+          '◆お電話でのご予約も承っております。'
+        ],
+        design: {
+          templateId: 'napolitan',
+          layout: 'a4-land-2',
+          fontScale: 100,
+          lineHeight: 1.30,
+          customAccent: null,
+          customBg: null,
+          showEn: true,
+          showNum: true,
+          taxMode: 'included'
+        },
+        categories: [
+          {
+            id: 'cat-rossa',
+            name: 'ROSSA',
+            sub: 'トマトソースベース',
+            en: 'Tomato Sauce Base',
+            items: [
+              { id: 'p-1', num: '1', name: 'マルゲリータ', subName: 'margherita', price: 2180, descJa: 'トマトソース、モッツァレラ、バジル、パルミジャーノ', descEn: 'Tomato Sauce, Basil, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-2', num: '2', name: 'プレミアムマルゲリータ', subName: 'Premium margherita', price: 2880, descJa: 'トマトソース、フレッシュトマト、水牛モッツァレラ、パルミジャーノ、バジル', descEn: 'Tomato Sauce, Basil, Premium Mozzarella, Grated Cheese', recommended: true, spicy: false },
+              { id: 'p-3', num: '3', name: 'シチリアーナ【チーズなし】', subName: 'Siciliana', price: 1980, descJa: 'トマトソース、トマト、オリーブ、アンチョビ、ケッパー、ニンニク、オレガノ、バジル', descEn: 'Tomato Sauce, Basil, Anchovy, Oregano, Garlic, Black Olive, Caper', recommended: false, spicy: false },
+              { id: 'p-4', num: '4', name: 'フンギ エ プロシュート', subName: 'funghi e prosciutto', price: 2280, descJa: 'トマトソース、モッツァレラ、ハム、キノコ、パルミジャーノ、バジル', descEn: 'Tomato Sauce, Basil, Mushroom, Ham, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-5', num: '5', name: 'カプリチョーザ', subName: 'capricciosa', price: 2580, descJa: 'トマトソース、モッツァレラ、ハム、キノコ、アーティチョーク、オリーブ、ケッパー、パルミジャーノ、バジル', descEn: 'Tomato Sauce, Mushroom, Artichoke, Ham, Black Olive, Caper, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-6', num: '6', name: 'ヴェスヴィオ', subName: 'vesuvio', price: 2480, descJa: 'トマトソース、モッツァレラ、辛口サラミ、唐辛子、オリーブ、ニンニク、パルミジャーノ、バジル', descEn: 'Tomato Sauce, Basil, Spicy Salami, Chili Pepper, Mozzarella, Grated Cheese', recommended: false, spicy: true },
+              { id: 'p-7', num: '7', name: 'ロマーナ', subName: 'romana', price: 2280, descJa: 'トマトソース、モッツァレラ、アンチョビ、オレガノ、パルミジャーノ、バジル', descEn: 'Tomato Sauce, Basil, Anchovy, Oregano, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-8', num: '8', name: 'ガンベレッティ', subName: 'Gamberetti', price: 2480, descJa: 'トマトソース、トマト、エビ、玉葱、ケッパー、ニンニク、オレガノ、バジル、ロディジャーノ', descEn: 'Tomato Sauce, Cherry Tomato, Basil, Shrimp, Onion, Oregano, Garlic, Caper, Grated Cheese', recommended: false, spicy: false }
+            ]
+          },
+          {
+            id: 'cat-filetto',
+            name: 'FILETTO',
+            sub: 'フレッシュトマトベース',
+            en: 'Fresh Tomato Base',
+            items: [
+              { id: 'p-9', num: '9', name: 'サンタ アナスタースィア', subName: "sant' anastasia", price: 2380, descJa: 'フレッシュトマト、モッツァレラ、サラミ、パルミジャーノ、バジル', descEn: 'Cherry Tomato, Basil, Mozzarella, Salami, Grated Cheese', recommended: true, spicy: false },
+              { id: 'p-10', num: '10', name: 'D.O.C', subName: 'doc', price: 2880, descJa: 'フレッシュトマト、水牛モッツァレラ、パルミジャーノ、バジル', descEn: 'Cherry Tomato, Basil, Premium Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-11', num: '11', name: 'エポメオ', subName: 'epomeo', price: 2480, descJa: 'フレッシュトマト、燻製モッツァレラ、ケッパー、辛口サラミ、オレガノ、パルミジャーノ、バジル', descEn: 'Cherry Tomato, Basil, Spicy Salami, Smoked Cheese, Oregano, Grated Cheese', recommended: false, spicy: true },
+              { id: 'p-12', num: '12', name: 'ポポロ【チーズなし】', subName: 'popolo', price: 2280, descJa: 'フレッシュトマト、サラミ、キノコ、オリーブ、ケッパー、ニンニク、オレガノ、バジル、黒コショウ', descEn: 'Cherry Tomato, Basil, Salami, Mushroom, Oregano, Garlic, Black Olive, Pepper', recommended: false, spicy: false },
+              { id: 'p-13', num: '13', name: 'プルチネッラ', subName: 'Pulcinella', price: 2680, descJa: 'フレッシュトマト、リコッタ、スモークモッツァレラ、自家製ソーセージ、バジル', descEn: 'Cherry Tomato, Basil, Smoked Cheese, Homemade Sausage, Ricotta Cheese, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-14a', num: '14', name: 'ピッツァ ガエターノ', subName: 'pizza gaetano', price: 2480, descJa: 'フレッシュトマト、燻製モッツァレラ、ハム、ルッコラ、パルミジャーノ、バジル', descEn: 'Cherry Tomato, Rocket Leaves, Ham, Smoked Cheese, Grated Cheese', recommended: true, spicy: false }
+            ]
+          },
+          {
+            id: 'cat-bianca',
+            name: 'BIANCA',
+            sub: 'チーズベース',
+            en: 'Cheese Base',
+            items: [
+              { id: 'p-14b', num: '14', name: 'トンノ エ チポッラ', subName: 'tonno e cipolla', price: 2280, descJa: 'モッツァレラ、ツナ、オニオン、ケッパー、パルミジャーノ、バジル、オレガノ', descEn: 'Tuna, Onion, Basil, Mozzarella, Caper, Oregano, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-15', num: '15', name: 'ビアンカ コン サラメ', subName: 'bianca con salame', price: 2280, descJa: 'モッツァレラ、リコッタチーズ、サラミ、バジル', descEn: 'Salami, Basil, Ricotta Cheese, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-16', num: '16', name: 'フンギ ビアンカ', subName: 'funghi bianca', price: 2280, descJa: 'モッツァレラ、ハム、キノコ、パルミジャーノ、バジル', descEn: 'Mushroom, Ham, Basil, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-17', num: '17', name: 'チッチョリ', subName: 'ciccioli', price: 2680, descJa: 'モッツァレラ、ゴロゴロ豚バラ、タマネギ、バジル', descEn: 'Fried pork, Onion, Basil, Mozzarella, Grated Cheese', recommended: true, spicy: false },
+              { id: 'p-20', num: '20', name: 'マチェライオ', subName: 'macellaio', price: 2680, descJa: 'モッツァレラ、いろいろお肉、パルミジャーノ、バジル、黒コショウ', descEn: 'Various Ham, Basil, Mozzarella, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-18', num: '18', name: 'コンドル', subName: 'condor', price: 2680, descJa: '燻製モッツァレラ、自家製ソーセージ、季節の野菜、パルミジャーノ、バジル', descEn: 'Homemade Sausage, Seasonal Vegetables, Basil, Smoked Cheese, Grated Cheese', recommended: false, spicy: false },
+              { id: 'p-19', num: '19', name: 'クアトロ フォルマッジ', subName: 'quattro formaggi', price: 2880, descJa: '4種のチーズのピッツァ ーイタリア産BIOのハチミツ付ー', descEn: 'Gorgonzola, Edam, Samsoe, Mozzarella, Grated Cheese', recommended: false, spicy: false }
+            ]
+          },
+          {
+            id: 'cat-topping',
+            name: 'トッピング',
+            sub: '追加トッピング',
+            en: 'topping',
+            items: [
+              { id: 'p-22', num: '22', name: '水牛のモッツァレラ', subName: 'mozzarella di Bufala', price: 880, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-23', num: '23', name: '自家製ソーセージ', subName: 'salsicca', price: 680, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-24', num: '24', name: 'ハム', subName: 'ham', price: 480, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-25', num: '25', name: 'サラミ', subName: 'salami', price: 480, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-26', num: '26', name: '辛口サラミ', subName: 'spicy salami', price: 480, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-27', num: '27', name: 'アンチョビ', subName: 'anchovy', price: 380, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-28', num: '28', name: 'キノコ', subName: 'mushroom', price: 380, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'p-29', num: '29', name: 'フォカッチャ（素焼きピッツァ）', subName: 'Focaccia', price: 880, descJa: '', descEn: '', recommended: false, spicy: false }
+            ]
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 2. 8種類の業態別デザインテンプレート
+    // =========================================================================
+    const TEMPLATES = {
+      napolitan: {
+        id: 'napolitan', name: 'クラシック・ナポリ', desc: '生成り紙×深紅の王道イタリアン',
+        bg: '#faf6ee', accent: '#8b1e24', text: '#2b2118', muted: '#6e5f50', isDark: false,
+        titleFont: "'Playfair Display', 'Noto Serif JP', serif", bodyFont: "'Noto Serif JP', serif",
+        texClass: 'tex-paper', swatch: ['#faf6ee', '#8b1e24', '#4a5d23']
+      },
+      chalkboard: {
+        id: 'chalkboard', name: 'バル黒板スタイル', desc: '黒板チョーク×手書き風アクセント',
+        bg: '#1f2428', accent: '#f4c553', text: '#f3f4f6', muted: '#a8b2bd', isDark: true,
+        titleFont: "'Caveat', 'Noto Sans JP', sans-serif", bodyFont: "'Noto Sans JP', sans-serif",
+        texClass: 'tex-chalkboard', swatch: ['#1f2428', '#f4c553', '#f3f4f6']
+      },
+      cafe: {
+        id: 'cafe', name: 'ナチュラル・カフェ', desc: 'クラフト紙×テラコッタの温かみ',
+        bg: '#f5efe6', accent: '#c4623c', text: '#3e2f23', muted: '#7c6855', isDark: false,
+        titleFont: "'Caveat', 'Noto Sans JP', sans-serif", bodyFont: "'Noto Sans JP', sans-serif",
+        texClass: 'tex-paper', swatch: ['#f5efe6', '#c4623c', '#5b4636']
+      },
+      ristorante: {
+        id: 'ristorante', name: '高級リストランテ', desc: '純白×シャンパンゴールド二重枠',
+        bg: '#ffffff', accent: '#b08d57', text: '#1a1a1a', muted: '#6b7280', isDark: false,
+        titleFont: "'Playfair Display', 'Shippori Mincho', serif", bodyFont: "'Noto Serif JP', serif",
+        texClass: '', swatch: ['#ffffff', '#b08d57', '#1a1a1a']
+      },
+      pizzeria: {
+        id: 'pizzeria', name: 'ポップ・ピッツェリア', desc: '赤帯ヘッダー×高い視認性',
+        bg: '#ffffff', accent: '#d62828', text: '#111827', muted: '#4b5563', isDark: false,
+        titleFont: "'Noto Sans JP', sans-serif", bodyFont: "'Noto Sans JP', sans-serif",
+        texClass: '', swatch: ['#ffffff', '#d62828', '#1b4332']
+      },
+      nordic: {
+        id: 'nordic', name: '北欧モダン', desc: '洗練された白黒タイポグラフィ',
+        bg: '#fafafa', accent: '#111111', text: '#111111', muted: '#666666', isDark: false,
+        titleFont: "'Playfair Display', 'Noto Sans JP', sans-serif", bodyFont: "'Noto Sans JP', sans-serif",
+        texClass: '', swatch: ['#fafafa', '#111111', '#666666']
+      },
+      washoku: {
+        id: 'washoku', name: '和食・割烹', desc: '和紙調×しっぽり明朝の品格',
+        bg: '#f7f4ec', accent: '#2c4c3b', text: '#1f1d1a', muted: '#6b655b', isDark: false,
+        titleFont: "'Shippori Mincho', serif", bodyFont: "'Shippori Mincho', serif",
+        texClass: 'tex-washi', swatch: ['#f7f4ec', '#2c4c3b', '#8c6d46']
+      },
+      izakaya: {
+        id: 'izakaya', name: '大衆居酒屋', desc: '木肌クリーム×力強い朱赤と墨黒',
+        bg: '#fdf6e7', accent: '#b91c1c', text: '#1c1917', muted: '#57534e', isDark: false,
+        titleFont: "'Shippori Mincho', serif", bodyFont: "'Noto Sans JP', sans-serif",
+        texClass: 'tex-paper', swatch: ['#fdf6e7', '#b91c1c', '#1c1917']
+      }
+    };
+
+    // =========================================================================
+    // 3. アプリ状態
+    // =========================================================================
+    let menus = [];
+    let activeMenuId = null;
+    let activeLeftTab = 'design';
+    let previewZoom = 0.8;
+    let selectedItemId = null;
+    let openCatIds = new Set();
+    let uploadedPhotoDataUrl = '';
+    let pendingConfirmAction = null;
+
+    function getCurrentMenu() {
+      return menus.find(m => m.id === activeMenuId) || menus[0];
+    }
+
+    // =========================================================================
+    // 4. LocalStorage 永続化
+    // =========================================================================
+    function loadMenus() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MENUS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            menus = parsed;
+            activeMenuId = menus[0].id;
+            return;
+          }
+        }
+      } catch (e) { /* fallback */ }
+      menus = [createDefaultPizzaMenu()];
+      activeMenuId = menus[0].id;
+      saveMenus();
+    }
+
+    function saveMenus() {
+      try {
+        localStorage.setItem(STORAGE_MENUS_KEY, JSON.stringify(menus));
+      } catch (e) {
+        showToast('ブラウザの保存容量が不足しています', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 5. Web Crypto API（PBKDF2 100,000回 + AES-GCM 256bit）PIN暗号化
+    // =========================================================================
+    function bufToBase64(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf)));
+    }
+    function base64ToBuf(b64) {
+      return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    }
+
+    async function deriveKey(pin, salt) {
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(pin),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptWithPin(plainText, pin) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(pin, salt);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        new TextEncoder().encode(plainText)
+      );
+      return JSON.stringify({
+        salt: bufToBase64(salt),
+        iv: bufToBase64(iv),
+        cipher: bufToBase64(cipherBuf)
+      });
+    }
+
+    async function decryptWithPin(encJson, pin) {
+      const { salt, iv, cipher } = JSON.parse(encJson);
+      const key = await deriveKey(pin, base64ToBuf(salt));
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: base64ToBuf(iv) },
+        key,
+        base64ToBuf(cipher)
+      );
+      return new TextDecoder().decode(plainBuf);
+    }
+
+    function getUnlockedApiKey() {
+      return sessionStorage.getItem(SESSION_UNLOCKED_API_KEY) || '';
+    }
+    function hasEncryptedApiKey() {
+      return Boolean(localStorage.getItem(STORAGE_ENC_API_KEY));
+    }
+
+    function updateApiStatusUI() {
+      const unlocked = Boolean(getUnlockedApiKey());
+      const stored = hasEncryptedApiKey();
+      const hBadge = document.getElementById('header-api-badge');
+      const mStatus = document.getElementById('modal-api-status');
+      const pLocked = document.getElementById('api-panel-locked');
+      const pUnlocked = document.getElementById('api-panel-unlocked');
+      const pSetup = document.getElementById('api-panel-setup');
+
+      if (unlocked) {
+        hBadge.innerHTML = '<i class="fa-solid fa-lock-open text-emerald-400"></i>AI解除中';
+        hBadge.className = 'text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded transition inline-flex items-center gap-1';
+        mStatus.textContent = 'ロック解除中（AI有効）';
+        mStatus.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        pLocked.classList.add('hidden');
+        pUnlocked.classList.remove('hidden');
+        pSetup.classList.add('hidden');
+      } else if (stored) {
+        hBadge.innerHTML = '<i class="fa-solid fa-lock text-amber-400"></i>AIロック中';
+        hBadge.className = 'text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded transition inline-flex items-center gap-1';
+        mStatus.textContent = 'PINロック中';
+        mStatus.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+        pLocked.classList.remove('hidden');
+        pUnlocked.classList.add('hidden');
+        pSetup.classList.add('hidden');
+      } else {
+        hBadge.innerHTML = '<i class="fa-solid fa-key"></i>AI未設定';
+        hBadge.className = 'text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 px-2 py-0.5 rounded transition inline-flex items-center gap-1';
+        mStatus.textContent = '未設定';
+        mStatus.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600';
+        pLocked.classList.add('hidden');
+        pUnlocked.classList.add('hidden');
+        pSetup.classList.remove('hidden');
+      }
+    }
+
+    async function saveEncryptedApiKey() {
+      const apiKey = document.getElementById('inp-api-key').value.trim();
+      const pin = document.getElementById('inp-setup-pin').value.trim();
+      if (!apiKey) return showToast('Gemini APIキーを入力してください', 'error');
+      if (pin.length < 4) return showToast('暗証番号（PIN）は4桁以上で設定してください', 'error');
+      try {
+        const enc = await encryptWithPin(apiKey, pin);
+        localStorage.setItem(STORAGE_ENC_API_KEY, enc);
+        sessionStorage.setItem(SESSION_UNLOCKED_API_KEY, apiKey);
+        document.getElementById('inp-api-key').value = '';
+        document.getElementById('inp-setup-pin').value = '';
+        updateApiStatusUI();
+        showToast('APIキーをPINでAES暗号化して保存しました', 'success');
+      } catch (e) {
+        showToast('暗号化に失敗しました（HTTPS環境でご利用ください）', 'error');
+      }
+    }
+
+    async function unlockApiKey() {
+      const pin = document.getElementById('inp-unlock-pin').value.trim();
+      const enc = localStorage.getItem(STORAGE_ENC_API_KEY);
+      if (!enc || !pin) return showToast('暗証番号（PIN）を入力してください', 'error');
+      try {
+        const plain = await decryptWithPin(enc, pin);
+        sessionStorage.setItem(SESSION_UNLOCKED_API_KEY, plain);
+        document.getElementById('inp-unlock-pin').value = '';
+        updateApiStatusUI();
+        showToast('PIN認証に成功し、AI機能をロック解除しました', 'success');
+      } catch (e) {
+        showToast('暗証番号（PIN）が正しくありません', 'error');
+      }
+    }
+
+    function lockApiKeyNow() {
+      sessionStorage.removeItem(SESSION_UNLOCKED_API_KEY);
+      updateApiStatusUI();
+      showToast('APIキーをロックしました', 'info');
+    }
+
+    function deleteApiKey() {
+      localStorage.removeItem(STORAGE_ENC_API_KEY);
+      sessionStorage.removeItem(SESSION_UNLOCKED_API_KEY);
+      updateApiStatusUI();
+      showToast('暗号化APIキーを完全に削除しました', 'info');
+    }
+
+    // =========================================================================
+    // 6. ユーティリティ（トースト・確認モーダル・エスケープ）
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500'
+      };
+      const icons = {
+        info: 'fa-circle-info text-amber-400',
+        success: 'fa-circle-check text-emerald-200',
+        error: 'fa-triangle-exclamation text-rose-200'
+      };
+      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-lg text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${esc(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        const fn = pendingConfirmAction;
+        closeConfirmModal();
+        if (fn) fn();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    function openSettingsModal() {
+      updateApiStatusUI();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 7. 複数メニュー切替・作成・複製・削除
+    // =========================================================================
+    function renderMenuSwitcher() {
+      const sel = document.getElementById('menu-switcher');
+      sel.innerHTML = menus.map(m =>
+        `<option value="${m.id}" ${m.id === activeMenuId ? 'selected' : ''} class="text-slate-900">${esc(m.menuName)}</option>`
+      ).join('');
+    }
+
+    function switchActiveMenu(id) {
+      activeMenuId = id;
+      selectedItemId = null;
+      const cur = getCurrentMenu();
+      openCatIds = new Set(cur.categories[0] ? [cur.categories[0].id] : []);
+      syncAllUI();
+      fitPreviewZoom();
+    }
+
+    function createNewMenu() {
+      const newMenu = {
+        id: 'menu-' + Date.now(),
+        menuName: `新規メニュー ${menus.length + 1}`,
+        title: 'GRAND MENU',
+        subtitle: 'おすすめのお料理',
+        footerNotes: ['◆表示価格は全て税込です。'],
+        design: {
+          templateId: 'napolitan', layout: 'a4-port-1', fontScale: 100, lineHeight: 1.35,
+          customAccent: null, customBg: null, showEn: true, showNum: true, taxMode: 'included'
+        },
+        categories: [
+          {
+            id: 'cat-' + Date.now(),
+            name: 'RECOMMEND',
+            sub: 'おすすめ料理',
+            en: 'Recommended',
+            items: [
+              { id: 'it-' + Date.now(), num: '1', name: 'シェフの気まぐれ前菜盛り合わせ', subName: 'Assorted Appetizers', price: 1280, descJa: '旬の食材を使った日替わり前菜', descEn: 'Daily seasonal appetizers', recommended: true, spicy: false }
+            ]
+          }
+        ]
+      };
+      menus.push(newMenu);
+      activeMenuId = newMenu.id;
+      saveMenus();
+      syncAllUI();
+      fitPreviewZoom();
+      showToast('新しいメニュー表を作成しました', 'success');
+    }
+
+    function duplicateCurrentMenu() {
+      const cur = getCurrentMenu();
+      const copy = JSON.parse(JSON.stringify(cur));
+      copy.id = 'menu-' + Date.now();
+      copy.menuName = cur.menuName + ' (コピー)';
+      menus.push(copy);
+      activeMenuId = copy.id;
+      saveMenus();
+      syncAllUI();
+      showToast('現在のメニューを複製しました', 'success');
+    }
+
+    function requestDeleteCurrentMenu() {
+      if (menus.length <= 1) {
+        return showToast('最後の1つのメニュー表は削除できません', 'error');
+      }
+      const cur = getCurrentMenu();
+      openConfirmModal('メニュー表の削除', `「${cur.menuName}」を削除してもよろしいですか？`, () => {
+        menus = menus.filter(m => m.id !== cur.id);
+        activeMenuId = menus[0].id;
+        saveMenus();
+        syncAllUI();
+        showToast('メニュー表を削除しました', 'info');
+      });
+    }
+
+    // =========================================================================
+    // 8. 左ペインのタブ・テンプレート・微調整・一括価格改定
+    // =========================================================================
+    function switchLeftTab(tab) {
+      activeLeftTab = tab;
+      ['design', 'tweak', 'edit', 'photo'].forEach(t => {
+        document.getElementById(`lpanel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`ltab-${t}`);
+        btn.className = (t === tab)
+          ? 'py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition bg-slate-900 text-white shadow-sm'
+          : 'py-2 px-1 rounded-lg text-[11px] font-bold flex flex-col items-center gap-1 transition text-slate-600 hover:bg-slate-200/70';
+      });
+    }
+
+    function renderTemplateGrid() {
+      const cur = getCurrentMenu();
+      const grid = document.getElementById('template-grid');
+      grid.innerHTML = '';
+      Object.values(TEMPLATES).forEach(tpl => {
+        const active = cur.design.templateId === tpl.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          cur.design.templateId = tpl.id;
+          cur.design.customAccent = null;
+          cur.design.customBg = null;
+          saveMenus();
+          syncDesignControls();
+          renderTemplateGrid();
+          renderPreview();
+        };
+        btn.className = `text-left p-2.5 rounded-xl border-2 transition flex flex-col gap-1.5 ${
+          active ? 'border-amber-500 bg-amber-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <div class="flex -space-x-1">
+              ${tpl.swatch.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background:${c}"></span>`).join('')}
+            </div>
+            ${active ? '<i class="fa-solid fa-circle-check text-amber-500 text-xs"></i>' : ''}
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">${tpl.name}</div>
+            <div class="text-[10px] text-slate-500 leading-tight mt-0.5">${tpl.desc}</div>
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function syncDesignControls() {
+      const d = getCurrentMenu().design;
+      const tpl = TEMPLATES[d.templateId] || TEMPLATES.napolitan;
+
+      ['a4-land-2', 'a4-port-2', 'a4-port-1'].forEach(m => {
+        const el = document.getElementById(`lay-${m}`);
+        el.className = (d.layout === m)
+          ? 'py-2 px-1 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-center transition'
+          : 'py-2 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 font-bold text-center transition';
+      });
+
+      document.getElementById('slider-font-scale').value = d.fontScale;
+      document.getElementById('val-font-scale').textContent = `${d.fontScale}%`;
+      document.getElementById('slider-line-height').value = d.lineHeight;
+      document.getElementById('val-line-height').textContent = Number(d.lineHeight).toFixed(2);
+      document.getElementById('picker-accent').value = d.customAccent || tpl.accent;
+      document.getElementById('picker-bg').value = d.customBg || tpl.bg;
+      document.getElementById('chk-show-en').checked = d.showEn;
+      document.getElementById('chk-show-num').checked = d.showNum;
+
+      document.getElementById('btn-tax-inc').className = d.taxMode === 'included'
+        ? 'py-2 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold transition'
+        : 'py-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-bold transition';
+      document.getElementById('btn-tax-exc').className = d.taxMode === 'excluded'
+        ? 'py-2 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold transition'
+        : 'py-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-bold transition';
+    }
+
+    function setPaperLayout(layout) {
+      getCurrentMenu().design.layout = layout;
+      saveMenus();
+      syncDesignControls();
+      renderPreview();
+      fitPreviewZoom();
+    }
+
+    function updateDesignSetting(key, val) {
+      getCurrentMenu().design[key] = val;
+      saveMenus();
+      syncDesignControls();
+      renderPreview();
+    }
+
+    function resetCustomColors() {
+      const d = getCurrentMenu().design;
+      d.customAccent = null;
+      d.customBg = null;
+      saveMenus();
+      syncDesignControls();
+      renderPreview();
+      showToast('テンプレート標準カラーに戻しました', 'info');
+    }
+
+    function applyBulkPriceYen() {
+      const delta = Number(document.getElementById('bulk-yen-input').value) || 0;
+      if (delta === 0) return;
+      const cur = getCurrentMenu();
+      cur.categories.forEach(c => c.items.forEach(it => {
+        it.price = Math.max(0, (Number(it.price) || 0) + delta);
+      }));
+      saveMenus();
+      renderCategoryEditor();
+      renderPreview();
+      showToast(`全品目の価格を ${delta > 0 ? '+' : ''}${delta}円 変更しました`, 'success');
+    }
+
+    function applyBulkPricePercent() {
+      const pct = Number(document.getElementById('bulk-pct-input').value) || 0;
+      if (pct === 0) return;
+      const cur = getCurrentMenu();
+      const mult = 1 + pct / 100;
+      cur.categories.forEach(c => c.items.forEach(it => {
+        const raw = (Number(it.price) || 0) * mult;
+        it.price = Math.max(0, Math.round(raw / 10) * 10);
+      }));
+      saveMenus();
+      renderCategoryEditor();
+      renderPreview();
+      showToast(`全品目の価格を ${pct > 0 ? '+' : ''}${pct}%（10円単位丸め）改定しました`, 'success');
+    }
+
+    // =========================================================================
+    // 9. メニュー編集（Tab 3）＆ プレビューからジャンプ
+    // =========================================================================
+    function syncMetaFields() {
+      const cur = getCurrentMenu();
+      document.getElementById('inp-menu-label').value = cur.menuName || '';
+      document.getElementById('inp-title').value = cur.title || '';
+      document.getElementById('inp-subtitle').value = cur.subtitle || '';
+      document.getElementById('inp-footer').value = (cur.footerNotes || []).join('\n');
+    }
+
+    function updateMenuField(field, val) {
+      getCurrentMenu()[field] = val;
+      saveMenus();
+      if (field === 'menuName') renderMenuSwitcher();
+      renderPreview();
+    }
+
+    function updateFooterField(val) {
+      getCurrentMenu().footerNotes = val.split('\n');
+      saveMenus();
+      renderPreview();
+    }
+
+    function jumpToDishEditor(catId, itemId) {
+      selectedItemId = itemId;
+      openCatIds.add(catId);
+      switchLeftTab('edit');
+      renderCategoryEditor();
+      renderPreview();
+      setTimeout(() => {
+        const el = document.getElementById(`edit-dish-${itemId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const nameInput = el.querySelector('input[data-role="dish-name"]');
+          if (nameInput) nameInput.focus();
+        }
+      }, 60);
+    }
+
+    function renderCategoryEditor() {
+      const cur = getCurrentMenu();
+      const container = document.getElementById('category-editor-list');
+      container.innerHTML = '';
+
+      cur.categories.forEach((cat, cIdx) => {
+        const isOpen = openCatIds.has(cat.id);
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-2xl bg-white overflow-hidden';
+
+        const head = document.createElement('div');
+        head.className = 'bg-slate-100 px-3 py-2.5 flex items-center justify-between cursor-pointer select-none';
+        head.onclick = () => {
+          if (openCatIds.has(cat.id)) openCatIds.delete(cat.id);
+          else openCatIds.add(cat.id);
+          renderCategoryEditor();
+        };
+        head.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-chevron-${isOpen ? 'down' : 'right'} text-slate-400 text-[10px] w-3"></i>
+            <span class="font-bold text-xs text-slate-800 truncate">${esc(cat.name)}</span>
+            <span class="text-[11px] text-slate-500 truncate">${esc(cat.sub)}</span>
+            <span class="text-[10px] font-bold bg-white border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full shrink-0">${cat.items.length}品</span>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); deleteCategory(${cIdx})" class="text-slate-400 hover:text-rose-500 p-1 text-xs" title="カテゴリー削除">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        card.appendChild(head);
+
+        if (isOpen) {
+          const body = document.createElement('div');
+          body.className = 'p-3 space-y-2.5 bg-slate-50/50 border-t border-slate-200';
+          body.innerHTML = `
+            <div class="grid grid-cols-3 gap-1.5 text-xs bg-white p-2 rounded-xl border border-slate-200">
+              <input type="text" value="${esc(cat.name)}" placeholder="カテゴリー名" oninput="updateCatField(${cIdx},'name',this.value)" class="px-2 py-1 border border-slate-200 rounded font-bold focus:outline-none focus:border-amber-500">
+              <input type="text" value="${esc(cat.sub)}" placeholder="日本語サブ" oninput="updateCatField(${cIdx},'sub',this.value)" class="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-amber-500">
+              <input type="text" value="${esc(cat.en)}" placeholder="英語表記" oninput="updateCatField(${cIdx},'en',this.value)" class="px-2 py-1 border border-slate-200 rounded focus:outline-none focus:border-amber-500">
+            </div>
+          `;
+
+          cat.items.forEach((item, iIdx) => {
+            const isSel = selectedItemId === item.id;
+            const box = document.createElement('div');
+            box.id = `edit-dish-${item.id}`;
+            box.className = `p-2.5 rounded-xl border text-xs space-y-1.5 transition ${
+              isSel ? 'bg-amber-50/80 border-amber-400 ring-2 ring-amber-200' : 'bg-white border-slate-200'
+            }`;
+            box.innerHTML = `
+              <div class="flex items-center gap-1.5">
+                <input type="text" value="${esc(item.num)}" placeholder="No" oninput="updateDishField(${cIdx},${iIdx},'num',this.value)"
+                       class="w-10 px-1 py-1 border border-slate-200 rounded text-center font-bold focus:outline-none focus:border-amber-500">
+                <input type="text" data-role="dish-name" value="${esc(item.name)}" placeholder="料理名" oninput="updateDishField(${cIdx},${iIdx},'name',this.value)"
+                       class="flex-1 min-w-0 px-2 py-1 border border-slate-200 rounded font-bold focus:outline-none focus:border-amber-500">
+                <div class="flex items-center border border-slate-200 rounded px-1.5 py-1 bg-slate-50 w-24 shrink-0">
+                  <span class="text-slate-400 mr-0.5">¥</span>
+                  <input type="number" value="${item.price}" oninput="updateDishField(${cIdx},${iIdx},'price',Number(this.value))"
+                         class="w-full text-right font-mono font-bold bg-transparent focus:outline-none">
+                </div>
+              </div>
+              <input type="text" value="${esc(item.subName)}" placeholder="サブ名・英語/イタリア語名" oninput="updateDishField(${cIdx},${iIdx},'subName',this.value)"
+                     class="w-full px-2 py-1 border border-slate-200 rounded text-[11px] text-slate-600 focus:outline-none focus:border-amber-500">
+              <input type="text" value="${esc(item.descJa)}" placeholder="日本語説明" oninput="updateDishField(${cIdx},${iIdx},'descJa',this.value)"
+                     class="w-full px-2 py-1 border border-slate-200 rounded text-[11px] text-slate-600 focus:outline-none focus:border-amber-500">
+              <input type="text" value="${esc(item.descEn)}" placeholder="英語説明" oninput="updateDishField(${cIdx},${iIdx},'descEn',this.value)"
+                     class="w-full px-2 py-1 border border-slate-200 rounded text-[11px] text-slate-500 focus:outline-none focus:border-amber-500">
+              <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="toggleDishFlag(${cIdx},${iIdx},'recommended')"
+                          class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition ${item.recommended ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-50 text-slate-500 border-slate-200'}">
+                    <i class="fa-solid fa-crown mr-1"></i>おすすめ
+                  </button>
+                  <button type="button" onclick="toggleDishFlag(${cIdx},${iIdx},'spicy')"
+                          class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition ${item.spicy ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-500 border-slate-200'}">
+                    <i class="fa-solid fa-pepper-hot mr-1"></i>辛口
+                  </button>
+                </div>
+                <div class="flex items-center gap-1 text-slate-400">
+                  <button type="button" onclick="moveDish(${cIdx},${iIdx},-1)" class="p-1 hover:text-slate-700"><i class="fa-solid fa-arrow-up"></i></button>
+                  <button type="button" onclick="moveDish(${cIdx},${iIdx},1)" class="p-1 hover:text-slate-700"><i class="fa-solid fa-arrow-down"></i></button>
+                  <button type="button" onclick="deleteDish(${cIdx},${iIdx})" class="p-1 hover:text-rose-500 ml-1"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+              </div>
+            `;
+            body.appendChild(box);
+          });
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.onclick = () => addDish(cIdx);
+          addBtn.className = 'w-full py-2 border-2 border-dashed border-slate-300 hover:border-amber-400 hover:bg-amber-50/50 text-slate-600 font-bold text-xs rounded-xl transition';
+          addBtn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i>品目を追加';
+          body.appendChild(addBtn);
+
+          card.appendChild(body);
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function updateCatField(cIdx, f, v) { getCurrentMenu().categories[cIdx][f] = v; saveMenus(); renderPreview(); }
+    function updateDishField(cIdx, iIdx, f, v) { getCurrentMenu().categories[cIdx].items[iIdx][f] = v; saveMenus(); renderPreview(); }
+    function toggleDishFlag(cIdx, iIdx, f) {
+      const it = getCurrentMenu().categories[cIdx].items[iIdx];
+      it[f] = !it[f];
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+    function moveDish(cIdx, iIdx, dir) {
+      const arr = getCurrentMenu().categories[cIdx].items;
+      const t = iIdx + dir;
+      if (t < 0 || t >= arr.length) return;
+      [arr[iIdx], arr[t]] = [arr[t], arr[iIdx]];
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+    function deleteDish(cIdx, iIdx) {
+      getCurrentMenu().categories[cIdx].items.splice(iIdx, 1);
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+    function addDish(cIdx) {
+      const cat = getCurrentMenu().categories[cIdx];
+      const id = 'd-' + Date.now();
+      cat.items.push({ id, num: String(cat.items.length + 1), name: '新メニュー', subName: 'New Dish', price: 1000, descJa: '', descEn: '', recommended: false, spicy: false });
+      selectedItemId = id;
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+    function addCategory() {
+      const id = 'cat-' + Date.now();
+      getCurrentMenu().categories.push({ id, name: 'NEW CATEGORY', sub: '新しいカテゴリー', en: 'New Category', items: [] });
+      openCatIds.add(id);
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+    function deleteCategory(cIdx) {
+      const cur = getCurrentMenu();
+      if (cur.categories.length <= 1) return showToast('最低1つのカテゴリーが必要です', 'error');
+      cur.categories.splice(cIdx, 1);
+      saveMenus(); renderCategoryEditor(); renderPreview();
+    }
+
+    // =========================================================================
+    // 10. リアルタイムA4プレビュー描画エンジン（8テンプレート対応）
+    // =========================================================================
+    function formatMenuPrice(raw, taxMode) {
+      const n = Number(raw) || 0;
+      if (taxMode === 'excluded') {
+        const ex = Math.round(n / 1.1);
+        return `¥${ex.toLocaleString()}<span style="font-size:0.7em;opacity:0.75;margin-left:2px;">(税抜)</span>`;
+      }
+      return `¥${n.toLocaleString()}`;
+    }
+
+    function renderPreview() {
+      const cur = getCurrentMenu();
+      const d = cur.design;
+      const tpl = TEMPLATES[d.templateId] || TEMPLATES.napolitan;
+      const bg = d.customBg || tpl.bg;
+      const accent = d.customAccent || tpl.accent;
+      const scale = (d.fontScale || 100) / 100;
+      const lh = d.lineHeight || 1.3;
+
+      const isLand = d.layout === 'a4-land-2';
+      const isTwoCol = d.layout !== 'a4-port-1';
+
+      // 動的 @page 向き更新
+      document.getElementById('dynamic-print-style').textContent =
+        `@page { size: A4 ${isLand ? 'landscape' : 'portrait'}; margin: 0; }`;
+
+      const layoutLabel = isLand ? 'A4横 (2段組)' : (isTwoCol ? 'A4縦 (2段組)' : 'A4縦 (1段組)');
+      document.getElementById('preview-meta-info').textContent = `${layoutLabel} ・ ${tpl.name}`;
+
+      const paper = document.getElementById('menu-paper');
+      paper.className = `${isLand ? 'paper-a4-landscape' : 'paper-a4-portrait'} ${tpl.texClass} shadow-2xl rounded-sm overflow-hidden transition-colors duration-200`;
+      paper.style.backgroundColor = bg;
+      paper.style.color = tpl.text;
+      paper.style.fontFamily = tpl.bodyFont;
+
+      // 左右カラム振り分け
+      let leftCats = [], rightCats = [];
+      if (isTwoCol) {
+        const total = cur.categories.reduce((s, c) => s + c.items.length + 2, 0);
+        let acc = 0;
+        cur.categories.forEach((c, idx) => {
+          const w = c.items.length + 2;
+          if (idx === 0 || acc + w / 2 <= total / 2) { leftCats.push(c); acc += w; }
+          else rightCats.push(c);
+        });
+        if (rightCats.length === 0 && leftCats.length > 1) rightCats.push(leftCats.pop());
+      } else {
+        leftCats = cur.categories;
+      }
+
+      // 外枠フレーム
+      let frameStart = '<div style="flex:1;display:flex;flex-direction:column;">';
+      let frameEnd = '</div>';
+      if (tpl.id === 'napolitan') {
+        frameStart = `<div style="border:3px double ${accent};padding:16px 20px;flex:1;display:flex;flex-direction:column;">`;
+      } else if (tpl.id === 'ristorante') {
+        frameStart = `<div style="border:1px solid ${accent};padding:5px;flex:1;display:flex;flex-direction:column;"><div style="border:1px solid ${accent}66;padding:16px 22px;flex:1;display:flex;flex-direction:column;">`;
+        frameEnd = '</div></div>';
+      } else if (tpl.id === 'chalkboard') {
+        frameStart = `<div style="border:2px dashed ${accent}88;border-radius:10px;padding:16px 22px;flex:1;display:flex;flex-direction:column;">`;
+      } else if (tpl.id === 'cafe') {
+        frameStart = `<div style="border:2px solid ${accent}44;border-radius:16px;padding:16px 22px;background:rgba(255,255,255,0.45);flex:1;display:flex;flex-direction:column;">`;
+      } else if (tpl.id === 'washoku') {
+        frameStart = `<div style="border:2px solid ${accent};padding:4px;flex:1;display:flex;flex-direction:column;"><div style="border:1px solid ${accent}88;padding:16px 22px;flex:1;display:flex;flex-direction:column;">`;
+        frameEnd = '</div></div>';
+      } else if (tpl.id === 'izakaya') {
+        frameStart = `<div style="border:4px solid ${tpl.text};padding:14px 18px;flex:1;display:flex;flex-direction:column;">`;
+      }
+
+      // ヘッダー
+      let headerHtml = '';
+      if (tpl.id === 'pizzeria' || tpl.id === 'izakaya') {
+        headerHtml = `
+          <div style="background:${accent};color:#fff;padding:10px 18px;border-radius:${tpl.id === 'pizzeria' ? '8px' : '2px'};margin-bottom:14px;display:flex;align-items:baseline;justify-content:space-between;">
+            <div style="font-family:${tpl.titleFont};font-size:${25 * scale}px;font-weight:800;letter-spacing:0.08em;">${esc(cur.title)}</div>
+            <div style="font-size:${11.5 * scale}px;opacity:0.92;">${esc(cur.subtitle)}</div>
+          </div>`;
+      } else if (tpl.id === 'nordic') {
+        headerHtml = `
+          <div style="border-bottom:3px solid ${accent};padding-bottom:8px;margin-bottom:16px;display:flex;align-items:baseline;justify-content:space-between;">
+            <div style="font-family:${tpl.titleFont};font-size:${26 * scale}px;font-weight:700;letter-spacing:0.12em;">${esc(cur.title)}</div>
+            <div style="font-size:${11.5 * scale}px;color:${tpl.muted};">${esc(cur.subtitle)}</div>
+          </div>`;
+      } else {
+        headerHtml = `
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="font-family:${tpl.titleFont};font-size:${(tpl.id === 'chalkboard' || tpl.id === 'cafe' ? 32 : 26) * scale}px;font-weight:700;color:${accent};letter-spacing:0.1em;line-height:1.15;">${esc(cur.title)}</div>
+            ${cur.subtitle ? `<div style="font-size:${11.5 * scale}px;color:${tpl.muted};margin-top:3px;letter-spacing:0.08em;">— ${esc(cur.subtitle)} —</div>` : ''}
+          </div>`;
+      }
+
+      const renderCat = (cat) => {
+        const catHead = tpl.id === 'pizzeria'
+          ? `<div style="background:${accent}15;border-left:5px solid ${accent};padding:4px 10px;border-radius:0 6px 6px 0;margin-bottom:7px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+               <span style="font-family:${tpl.titleFont};font-size:${16 * scale}px;font-weight:800;color:${accent};">${esc(cat.name)}</span>
+               <span style="font-size:${11.5 * scale}px;font-weight:700;">${esc(cat.sub)}</span>
+               ${d.showEn && cat.en ? `<span style="font-size:${10 * scale}px;color:${tpl.muted};margin-left:auto;">${esc(cat.en)}</span>` : ''}
+             </div>`
+          : `<div style="border-bottom:${tpl.id === 'chalkboard' ? '1.5px dashed' : '2px solid'} ${accent};padding-bottom:3px;margin-bottom:7px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+               <span style="font-family:${tpl.titleFont};font-size:${(tpl.id === 'chalkboard' ? 20 : 16.5) * scale}px;font-weight:700;color:${accent};letter-spacing:0.06em;">${esc(cat.name)}</span>
+               <span style="font-size:${11.5 * scale}px;font-weight:700;">${esc(cat.sub)}</span>
+               ${d.showEn && cat.en ? `<span style="font-size:${10 * scale}px;color:${tpl.muted};margin-left:auto;">${esc(cat.en)}</span>` : ''}
+             </div>`;
+
+        const itemsHtml = cat.items.map(item => {
+          const isSel = selectedItemId === item.id;
+          let badges = '';
+          if (item.recommended) {
+            badges += `<span style="display:inline-flex;align-items:center;gap:2px;font-size:${8.5 * scale}px;font-weight:700;padding:1px 5px;border-radius:999px;background:${accent};color:${tpl.isDark ? '#1f2428' : '#fff'};margin-right:4px;vertical-align:middle;"><i class="fa-solid fa-crown" style="font-size:0.8em;"></i>おすすめ</span>`;
+          }
+          if (item.spicy) {
+            badges += `<span style="display:inline-flex;align-items:center;gap:2px;font-size:${8.5 * scale}px;font-weight:700;padding:1px 5px;border-radius:999px;background:#dc2626;color:#fff;margin-right:4px;vertical-align:middle;"><i class="fa-solid fa-pepper-hot" style="font-size:0.8em;"></i>辛口</span>`;
+          }
+          const numSpan = (d.showNum && item.num) ? `<span style="font-weight:700;color:${accent};margin-right:4px;">${esc(item.num)}.</span>` : '';
+          const subSpan = (d.showEn && item.subName) ? `<span style="font-size:${10 * scale}px;color:${tpl.muted};margin-left:6px;font-style:italic;">${esc(item.subName)}</span>` : '';
+          const descJaHtml = item.descJa ? `<div style="font-size:${9.2 * scale}px;color:${tpl.muted};line-height:${lh};">(${esc(item.descJa)})</div>` : '';
+          const descEnHtml = (d.showEn && item.descEn) ? `<div style="font-size:${8.6 * scale}px;color:${tpl.muted};opacity:0.85;line-height:${lh};">${esc(item.descEn)}</div>` : '';
+
+          return `
+            <div onclick="jumpToDishEditor('${cat.id}','${item.id}')"
+                 class="preview-dish ${isSel ? 'preview-dish-active' : ''}"
+                 style="padding:2px 4px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;line-height:${lh};">
+                <div style="font-size:${12.5 * scale}px;font-weight:700;">
+                  ${badges}${numSpan}${esc(item.name)}${subSpan}
+                </div>
+                <div style="font-size:${13 * scale}px;font-weight:700;color:${tpl.id === 'pizzeria' || tpl.id === 'izakaya' ? accent : tpl.text};white-space:nowrap;margin-left:8px;">
+                  ${formatMenuPrice(item.price, d.taxMode)}
+                </div>
+              </div>
+              ${descJaHtml}
+              ${descEnHtml}
+            </div>`;
+        }).join('');
+
+        return `<div>${catHead}<div style="display:flex;flex-direction:column;gap:${Math.round(4 * lh)}px;">${itemsHtml}</div></div>`;
+      };
+
+      const bodyHtml = isTwoCol
+        ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-items:start;">
+             <div style="display:flex;flex-direction:column;gap:${Math.round(12 * lh)}px;">${leftCats.map(renderCat).join('')}</div>
+             <div style="display:flex;flex-direction:column;gap:${Math.round(12 * lh)}px;">${rightCats.map(renderCat).join('')}</div>
+           </div>`
+        : `<div style="display:flex;flex-direction:column;gap:${Math.round(14 * lh)}px;flex:1;">${leftCats.map(renderCat).join('')}</div>`;
+
+      const notes = (cur.footerNotes || []).filter(n => n.trim());
+      const footerHtml = notes.length > 0
+        ? `<div style="margin-top:12px;padding-top:8px;border-top:1px solid ${tpl.muted}44;text-align:right;font-size:${10 * scale}px;color:${tpl.muted};line-height:1.5;">
+             ${notes.map(n => `<div>${esc(n)}</div>`).join('')}
+           </div>`
+        : '';
+
+      paper.innerHTML = `<div style="padding:${isLand ? '22px 28px' : '26px 28px'};height:100%;display:flex;flex-direction:column;">${frameStart}${headerHtml}${bodyHtml}${footerHtml}${frameEnd}</div>`;
+    }
+
+    function adjustZoom(delta) {
+      previewZoom = Math.max(0.35, Math.min(1.3, Number((previewZoom + delta).toFixed(2))));
+      applyZoom();
+    }
+    function fitPreviewZoom() {
+      const stage = document.getElementById('preview-stage');
+      const paperW = getCurrentMenu().design.layout === 'a4-land-2' ? 1122 : 794;
+      const avail = Math.max(300, stage.clientWidth - 48);
+      previewZoom = Math.min(1.0, Math.max(0.35, Number((avail / paperW).toFixed(2))));
+      applyZoom();
+    }
+    function applyZoom() {
+      document.getElementById('preview-zoom-wrap').style.transform = `scale(${previewZoom})`;
+      document.getElementById('zoom-pct-label').textContent = `${Math.round(previewZoom * 100)}%`;
+    }
+    function printMenu() { window.print(); }
+
+    // =========================================================================
+    // 11. 写真AI読込（Canvas軽量化 + Gemini 2.5 Flash）＆ サンプルプリセット
+    // =========================================================================
+    function compressMenuPhoto(file, maxW = 1200, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMenuPhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      await loadPhotoFile(file);
+      event.target.value = '';
+    }
+
+    async function loadPhotoFile(file) {
+      try {
+        uploadedPhotoDataUrl = await compressMenuPhoto(file, 1200, 0.85);
+        document.getElementById('photo-preview-img').src = uploadedPhotoDataUrl;
+        document.getElementById('photo-empty-ui').classList.add('hidden');
+        document.getElementById('photo-preview-box').classList.remove('hidden');
+        showToast('写真を読み込みました。「AIでメニュー表を読み取る」を押してください', 'info');
+      } catch (e) {
+        showToast('写真の読み込みに失敗しました', 'error');
+      }
+    }
+
+    function setupPhotoDropzone() {
+      const dz = document.getElementById('photo-dropzone');
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('border-amber-500', 'bg-amber-50'); }));
+      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('border-amber-500', 'bg-amber-50'); }));
+      dz.addEventListener('drop', e => {
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadPhotoFile(file);
+      });
+    }
+
+    async function runAiPhotoImport() {
+      const apiKey = getUnlockedApiKey();
+      if (!apiKey) {
+        if (hasEncryptedApiKey()) {
+          showToast('APIキーがPINロック中です。設定画面でロック解除してください', 'error');
+          openSettingsModal();
+          return;
+        }
+        showToast('APIキーが未設定です。設定画面で登録するか、下のサンプルをお試しください', 'info');
+        openSettingsModal();
+        return;
+      }
+      if (!uploadedPhotoDataUrl) {
+        return showToast('まずメニュー表の写真をアップロードしてください', 'error');
+      }
+
+      const btn = document.getElementById('btn-run-ai-import');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Gemini AIがメニュー表を解析中...</span>';
+      btn.disabled = true;
+
+      try {
+        const mimeType = uploadedPhotoDataUrl.split(';')[0].split(':')[1];
+        const base64Data = uploadedPhotoDataUrl.split(',')[1];
+        const prompt = `あなたは飲食店のメニュー表データ化AIです。添付されたメニュー表の写真からすべてのカテゴリー、料理名、サブ名(英語等)、価格(数値)、日本語説明、英語説明、おすすめ(recommended)、辛口(spicy)、フッター注釈を読み取り、以下のJSON形式のみで返してください。
+{
+  "title": "メニュータイトル",
+  "subtitle": "サブタイトル",
+  "footerNotes": ["注釈1"],
+  "categories": [
+    {
+      "name": "カテゴリー名",
+      "sub": "日本語サブ",
+      "en": "英語名",
+      "items": [
+        {"num":"1","name":"料理名","subName":"英語名","price":1000,"descJa":"日本語説明","descEn":"英語説明","recommended":false,"spicy":false}
+      ]
+    }
+  ]
+}`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response');
+        const parsed = JSON.parse(text);
+
+        const newMenu = {
+          id: 'menu-ai-' + Date.now(),
+          menuName: (parsed.title || 'AI読込メニュー').slice(0, 20),
+          title: parsed.title || 'MENU',
+          subtitle: parsed.subtitle || '',
+          footerNotes: Array.isArray(parsed.footerNotes) ? parsed.footerNotes : [],
+          design: JSON.parse(JSON.stringify(getCurrentMenu().design)),
+          categories: (parsed.categories || []).map((c, ci) => ({
+            id: `cat-ai-${ci}-${Date.now()}`,
+            name: c.name || 'MENU',
+            sub: c.sub || '',
+            en: c.en || '',
+            items: (c.items || []).map((it, ii) => ({
+              id: `it-ai-${ci}-${ii}-${Date.now()}`,
+              num: it.num || '',
+              name: it.name || '',
+              subName: it.subName || '',
+              price: Number(it.price) || 0,
+              descJa: it.descJa || '',
+              descEn: it.descEn || '',
+              recommended: Boolean(it.recommended),
+              spicy: Boolean(it.spicy)
+            }))
+          }))
+        };
+        menus.push(newMenu);
+        activeMenuId = newMenu.id;
+        saveMenus();
+        syncAllUI();
+        switchLeftTab('design');
+        showToast('写真からメニュー表を自動生成しました！デザインを着せ替えてみてください', 'success');
+      } catch (e) {
+        showToast('AI読み取りに失敗しました。APIキーや写真を確認してください', 'error');
+      } finally {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }
+    }
+
+    function loadSamplePreset(kind) {
+      const id = 'menu-sample-' + Date.now();
+      let sample;
+      if (kind === 'izakaya') {
+        sample = {
+          id, menuName: '大衆居酒屋サンプル', title: 'お品書き', subtitle: '炭火焼鳥と旬の鮮魚',
+          footerNotes: ['◆お通し代として380円頂戴しております。', '◆表示価格は全て税込です。'],
+          design: { templateId: 'izakaya', layout: 'a4-land-2', fontScale: 100, lineHeight: 1.35, customAccent: null, customBg: null, showEn: false, showNum: false, taxMode: 'included' },
+          categories: [
+            { id: 'iz-1', name: '本日のお刺身', sub: '市場直送', en: 'Sashimi', items: [
+              { id: 'iz-i1', num: '1', name: '鮮魚お造り五点盛り', subName: '', price: 1680, descJa: 'その日一番の旬魚を豪快に盛り合わせ', descEn: '', recommended: true, spicy: false },
+              { id: 'iz-i2', num: '2', name: '本まぐろ赤身刺し', subName: '', price: 880, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'iz-i3', num: '3', name: '胡麻かんぱち', subName: '', price: 780, descJa: '特製胡麻ダレと薬味たっぷり', descEn: '', recommended: true, spicy: false }
+            ]},
+            { id: 'iz-2', name: '炭火焼鳥', sub: '備長炭焼き', en: 'Yakitori', items: [
+              { id: 'iz-i4', num: '4', name: 'ねぎま（塩・タレ）', subName: '', price: 220, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'iz-i5', num: '5', name: '自家製月見つくね', subName: '', price: 380, descJa: '濃厚卵黄を絡めて', descEn: '', recommended: true, spicy: false },
+              { id: 'iz-i6', num: '6', name: '白レバー炙り', subName: '', price: 320, descJa: 'ごま油と葱塩で', descEn: '', recommended: false, spicy: false }
+            ]},
+            { id: 'iz-3', name: '名物・逸品', sub: 'お酒のアテ', en: 'Specials', items: [
+              { id: 'iz-i7', num: '7', name: '牛すじ味噌煮込み', subName: '', price: 680, descJa: '6時間じっくり煮込んだとろとろ食感', descEn: '', recommended: true, spicy: false },
+              { id: 'iz-i8', num: '8', name: '旨辛よだれ鶏', subName: '', price: 620, descJa: '自家製ラー油と花椒の香り', descEn: '', recommended: false, spicy: true },
+              { id: 'iz-i9', num: '9', name: '出汁巻き玉子', subName: '', price: 580, descJa: '注文を受けてから焼き上げます', descEn: '', recommended: false, spicy: false }
+            ]},
+            { id: 'iz-4', name: 'お飲み物', sub: 'ドリンク', en: 'Drinks', items: [
+              { id: 'iz-i10', num: '10', name: '生ビール（中ジョッキ）', subName: '', price: 580, descJa: '', descEn: '', recommended: false, spicy: false },
+              { id: 'iz-i11', num: '11', name: '生搾りレモンサワー', subName: '', price: 520, descJa: '', descEn: '', recommended: true, spicy: false },
+              { id: 'iz-i12', num: '12', name: '角ハイボール', subName: '', price: 480, descJa: '', descEn: '', recommended: false, spicy: false }
+            ]}
+          ]
+        };
+      } else {
+        sample = {
+          id, menuName: 'カフェサンプル', title: 'CAFE MENU', subtitle: '自家焙煎コーヒーと手作りスイーツ',
+          footerNotes: ['◆ドリンクとフードのセットで100円引きになります。'],
+          design: { templateId: 'cafe', layout: 'a4-port-2', fontScale: 100, lineHeight: 1.4, customAccent: null, customBg: null, showEn: true, showNum: false, taxMode: 'included' },
+          categories: [
+            { id: 'cf-1', name: 'COFFEE', sub: '自家焙煎コーヒー', en: 'Specialty Coffee', items: [
+              { id: 'cf-i1', num: '1', name: 'ハウスブレンド', subName: 'House Blend', price: 520, descJa: 'ナッツのような香ばしさとまろやかなコク', descEn: 'Nutty & Smooth', recommended: true, spicy: false },
+              { id: 'cf-i2', num: '2', name: 'カフェラテ（Hot / Ice）', subName: 'Cafe Latte', price: 580, descJa: '北海道産ミルクのきめ細かいフォーム', descEn: 'Espresso with steamed milk', recommended: false, spicy: false },
+              { id: 'cf-i3', num: '3', name: '水出しアイスコーヒー', subName: 'Cold Brew', price: 560, descJa: '12時間じっくり抽出したクリアな味わい', descEn: '12-hour slow extraction', recommended: false, spicy: false }
+            ]},
+            { id: 'cf-2', name: 'SWEETS', sub: '手作りスイーツ', en: 'Homemade Sweets', items: [
+              { id: 'cf-i4', num: '4', name: 'バスクチーズケーキ', subName: 'Basque Cheesecake', price: 640, descJa: '香ばしい表面ととろける濃厚クリームチーズ', descEn: 'Rich & creamy', recommended: true, spicy: false },
+              { id: 'cf-i5', num: '5', name: 'クラシック固めプリン', subName: 'Classic Pudding', price: 580, descJa: 'ほろ苦カラメルソース', descEn: 'With bitter caramel', recommended: true, spicy: false },
+              { id: 'cf-i6', num: '6', name: '季節のフルーツタルト', subName: 'Seasonal Tart', price: 680, descJa: '', descEn: '', recommended: false, spicy: false }
+            ]}
+          ]
+        };
+      }
+      menus.push(sample);
+      activeMenuId = sample.id;
+      saveMenus();
+      syncAllUI();
+      fitPreviewZoom();
+      switchLeftTab('design');
+      showToast(`「${sample.menuName}」を作成しました`, 'success');
+    }
+
+    // =========================================================================
+    // 12. JSONバックアップ & 復元 & 初期化
+    // =========================================================================
+    function exportBackupJson() {
+      const payload = { exportedAt: new Date().toISOString(), app: 'MenuCraft AI PRO', menus };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `menucraft_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('バックアップJSONをダウンロードしました', 'success');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.menus) && data.menus.length > 0) {
+            menus = data.menus;
+            activeMenuId = menus[0].id;
+            saveMenus();
+            syncAllUI();
+            fitPreviewZoom();
+            closeSettingsModal();
+            showToast(`${menus.length}件のメニューデータを復元しました`, 'success');
+          } else {
+            showToast('バックアップファイルの形式が正しくありません', 'error');
+          }
+        } catch (err) {
+          showToast('JSONファイルの読み込みに失敗しました', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function requestResetDefault() {
+      openConfirmModal('初期データに戻す', '現在のメニューデータをすべてリセットし、初期のピッツァメニューに戻しますか？', () => {
+        menus = [createDefaultPizzaMenu()];
+        activeMenuId = menus[0].id;
+        saveMenus();
+        syncAllUI();
+        fitPreviewZoom();
+        closeSettingsModal();
+        showToast('初期サンプルデータに戻しました', 'info');
+      });
+    }
+
+    // =========================================================================
+    // 13. 全体同期 & 初期化
+    // =========================================================================
+    function syncAllUI() {
+      renderMenuSwitcher();
+      renderTemplateGrid();
+      syncDesignControls();
+      syncMetaFields();
+      renderCategoryEditor();
+      renderPreview();
+      updateApiStatusUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadMenus();
+      const firstCat = getCurrentMenu().categories[0];
+      if (firstCat) openCatIds.add(firstCat.id);
+      syncAllUI();
+      setupPhotoDropzone();
+      fitPreviewZoom();
+      window.addEventListener('resize', fitPreviewZoom);
+    });
+  </script>
+</body>
+</html>
