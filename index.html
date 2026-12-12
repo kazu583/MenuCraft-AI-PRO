@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Kaisei+Tokumin:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Yomogi&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Kaisei+Tokumin:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Shippori+Mincho:wght@500;700&family=Yomogi&display=swap');
 
     body { font-family: 'Noto Sans JP', sans-serif; background-color: #f1f5f9; }
 
@@ -33,7 +33,7 @@
     .theme-napoli { font-family: 'Noto Sans JP', sans-serif; }
     .theme-napoli .cat-en { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
 
-    .theme-chalkboard { font-family: 'M PLUS Rounded+1c', 'Noto Sans JP', sans-serif; }
+    .theme-chalkboard { font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; }
     .theme-chalkboard .cat-en { font-family: 'Yomogi', cursive; letter-spacing: 0.06em; }
 
     .theme-cafe { font-family: 'Noto Sans JP', sans-serif; }
@@ -72,6 +72,14 @@
     .theme-nordic { font-family: 'Noto Sans JP', sans-serif; }
     .theme-nordic .cat-en { font-family: 'Cinzel', serif; letter-spacing: 0.2em; }
 
+    /* 全体フォント手動上書きクラス */
+    .font-override-sans, .font-override-sans .cat-en { font-family: 'Noto Sans JP', sans-serif !important; }
+    .font-override-serif, .font-override-serif .cat-en { font-family: 'Noto Serif JP', serif !important; }
+    .font-override-shippori, .font-override-shippori .cat-en { font-family: 'Shippori Mincho', serif !important; }
+    .font-override-rounded, .font-override-rounded .cat-en { font-family: 'M PLUS Rounded 1c', sans-serif !important; }
+    .font-override-kaisei, .font-override-kaisei .cat-en { font-family: 'Kaisei Tokumin', serif !important; }
+    .font-override-yomogi, .font-override-yomogi .cat-en { font-family: 'Yomogi', cursive !important; }
+
     .menu-item-clickable {
       cursor: pointer;
       border-radius: 6px;
@@ -81,6 +89,13 @@
       outline: 2px dashed #f59e0b;
       outline-offset: 2px;
     }
+
+    /* ドラッグ＆ドロップ視覚フィードバック */
+    .drag-handle { cursor: grab; touch-action: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .is-dragging { opacity: 0.4; }
+    .drop-target-cat { outline: 2px solid #f59e0b; outline-offset: 2px; background-color: #fffbeb !important; }
+    .drop-target-item { border-top: 3px solid #f59e0b !important; background-color: #fffbeb !important; }
 
     /* 印刷用スタイル */
     @media print {
@@ -134,7 +149,7 @@
               <i class="fa-solid fa-key mr-1"></i>AI未設定
             </span>
           </h1>
-          <p class="text-[11px] text-slate-400 hidden sm:block">14業態デザイン・アレルギー/自由タグ・自動英訳・ChefCost連携</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">14業態デザイン・全体フォント＆文字色・ドラッグ並び替え・ChefCost連携</p>
         </div>
       </div>
 
@@ -297,10 +312,30 @@
             </div>
           </div>
 
-          <!-- 文字サイズ・行間・カラー -->
+          <!-- フォント・文字サイズ・行間・カラー -->
           <div class="pt-3 border-t border-slate-200 space-y-3">
-            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">文字サイズ・行間・カラー</label>
-            <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">フォント・文字サイズ・カラー</label>
+              <button onclick="resetColorsAndFontToTheme()" class="text-[11px] font-bold text-slate-500 hover:text-amber-600 transition" title="フォントと色を現在のデザイン初期値に戻す">
+                <i class="fa-solid fa-rotate-left mr-0.5"></i>初期値に戻す
+              </button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <!-- ページ全体のフォント選択 -->
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1">
+                <span class="font-bold text-slate-700 block"><i class="fa-solid fa-font text-amber-500 mr-1"></i>ページ全体のフォント</span>
+                <select id="select-font-family" onchange="updateSetting('fontFamily', this.value)" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white text-xs font-medium">
+                  <option value="theme">テンプレート標準（おすすめ）</option>
+                  <option value="sans">ゴシック体（見やすくモダン）</option>
+                  <option value="serif">明朝体（上品・高級感）</option>
+                  <option value="shippori">しっぽり明朝（洗練・和洋万能）</option>
+                  <option value="rounded">丸ゴシック（親しみやすい・カフェ）</option>
+                  <option value="kaisei">和風・楷書調（和食・蕎麦・居酒屋）</option>
+                  <option value="yomogi">手書き風（黒板・バル・手作り感）</option>
+                </select>
+              </div>
+
               <div>
                 <div class="flex justify-between mb-1">
                   <span>文字サイズ</span>
@@ -308,6 +343,7 @@
                 </div>
                 <input type="range" id="range-font-scale" min="75" max="130" value="100" oninput="updateSetting('fontScale', Number(this.value))" class="w-full accent-amber-500">
               </div>
+
               <div>
                 <div class="flex justify-between mb-1">
                   <span>行間・余白</span>
@@ -315,14 +351,20 @@
                 </div>
                 <input type="range" id="range-spacing" min="1" max="5" value="3" oninput="updateSetting('spacing', Number(this.value))" class="w-full accent-amber-500">
               </div>
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-                  <span>アクセント色</span>
-                  <input type="color" id="color-accent" oninput="updateSetting('accentColor', this.value)" class="w-7 h-6 rounded cursor-pointer border-0 bg-transparent">
+
+              <!-- 3色カラーピッカー（文字色・アクセント色・背景色） -->
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <label class="flex flex-col items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 cursor-pointer hover:border-amber-400 transition">
+                  <span class="text-[11px] font-bold text-slate-600">文字色</span>
+                  <input type="color" id="color-text" oninput="updateSetting('textColor', this.value)" class="w-full h-6 rounded cursor-pointer border-0 bg-transparent">
                 </label>
-                <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-                  <span>背景色</span>
-                  <input type="color" id="color-bg" oninput="updateSetting('bgColor', this.value)" class="w-7 h-6 rounded cursor-pointer border-0 bg-transparent">
+                <label class="flex flex-col items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 cursor-pointer hover:border-amber-400 transition">
+                  <span class="text-[11px] font-bold text-slate-600">アクセント色</span>
+                  <input type="color" id="color-accent" oninput="updateSetting('accentColor', this.value)" class="w-full h-6 rounded cursor-pointer border-0 bg-transparent">
+                </label>
+                <label class="flex flex-col items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 cursor-pointer hover:border-amber-400 transition">
+                  <span class="text-[11px] font-bold text-slate-600">背景色</span>
+                  <input type="color" id="color-bg" oninput="updateSetting('bgColor', this.value)" class="w-full h-6 rounded cursor-pointer border-0 bg-transparent">
                 </label>
               </div>
             </div>
@@ -379,7 +421,7 @@
           </div>
         </div>
 
-        <!-- ===== TAB 3: 品目＆料理写真＆アレルギー・自動英訳編集 ===== -->
+        <!-- ===== TAB 3: 品目＆料理写真＆並び替え・アレルギー・自動英訳 ===== -->
         <div id="spanel-items" class="hidden space-y-3">
           <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
             <label class="flex items-center gap-2 cursor-pointer font-bold text-indigo-950">
@@ -389,9 +431,11 @@
             <span id="auto-en-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200">辞書アシスト</span>
           </div>
 
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">右プレビューの料理クリックでも編集可</span>
-            <button onclick="addNewCategory()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-500">
+              <i class="fa-solid fa-grip-vertical text-amber-500 mr-1"></i>ドラッグまたは▲▼で上下並び替え
+            </span>
+            <button onclick="addNewCategory()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition shrink-0">
               ＋ カテゴリー追加
             </button>
           </div>
@@ -462,7 +506,7 @@
               <span><i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>APIキーなしでも基本機能はすべて使えます</span>
               <button onclick="openSettingsModal()" class="text-indigo-600 hover:underline font-bold">API設定</button>
             </div>
-            <p><strong>使える機能：</strong>14業態着せ替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ、辞書アシスト英訳、一括価格改定、税表示切替、ChefCost連携、A4印刷、自動保存＆JSONバックアップ</p>
+            <p><strong>使える機能：</strong>14業態着せ替え、全体フォント＆文字色変更、ドラッグ並び替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ、辞書アシスト英訳、一括価格改定、税表示切替、ChefCost連携、A4印刷、自動保存＆JSONバックアップ</p>
             <p><strong>APIキーが必要：</strong>既存メニュー写真からのAI自動抽出、高精度なAI自動英訳＆多言語一括翻訳（<code>gemini-3.8-flash</code> ＋ 混雑時 <code>gemini-3.5-flash-lite</code> 自動切替）</p>
           </div>
         </div>
@@ -619,7 +663,7 @@
           <h4 class="font-bold text-slate-800 flex items-center">
             <i class="fa-solid fa-file-export text-indigo-600 mr-2"></i>2. 全メニューデータのバックアップ・復元
           </h4>
-          <p class="text-xs text-slate-500">作成済みの全メニュー表（料理写真・ロゴ・QR・自由タグ含む）をJSONファイルとして保存・別端末へ復元できます（※APIキーは含まれません）。</p>
+          <p class="text-xs text-slate-500">作成済みの全メニュー表（料理写真・ロゴ・QR・自由タグ・フォント設定含む）をJSONファイルとして保存・別端末へ復元できます（※APIキーは含まれません）。</p>
           <div class="flex flex-wrap gap-2">
             <button onclick="exportBackupJson()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg">
               <i class="fa-solid fa-download mr-1.5"></i>バックアップ保存 (.json)
@@ -703,7 +747,6 @@
       { id: 'izakaya',    group: 'bar',     name: '大衆居酒屋・酒場',   desc: '力強い帯見出し・見やすい', bg: '#fffbeb', text: '#18181b', accent: '#b91c1c', muted: '#52525b', border: '#fca5a5', preview: 'linear-gradient(135deg,#fffbeb 60%,#b91c1c 60%)' }
     ];
 
-    // ワンクリックバッジ＆特定原材料8品目アレルゲン定義
     const QUICK_BADGES = [
       { id: 'recommend', label: '★ おすすめ', bg: null, color: '#fff' },
       { id: 'spicy',     label: '🌶 辛口',     bg: '#dc2626', color: '#fff' },
@@ -722,7 +765,6 @@
       { id: 'walnut', label: 'くるみ', en: 'Walnut' }
     ];
 
-    // オフライン辞書アシスト（APIキー未設定時でも日本語→英語下書きを自動生成）
     const JA_EN_DICT = [
       ['トマトソース', 'Tomato Sauce'], ['フレッシュトマト', 'Fresh Tomato'], ['ミニトマト', 'Cherry Tomato'],
       ['水牛モッツァレラ', 'Buffalo Mozzarella'], ['燻製モッツァレラ', 'Smoked Mozzarella'], ['モッツァレラ', 'Mozzarella'],
@@ -759,8 +801,7 @@
           s = s.replaceAll(ja, '');
         }
       });
-      if (matched.length > 0) return matched.join(', ');
-      return '';
+      return matched.length > 0 ? matched.join(', ') : '';
     }
 
     // ====== 2. 8業種サンプルメニュープリセット ======
@@ -784,8 +825,9 @@
       const tpl = TEMPLATES.find(t => t.id === (SAMPLE_PRESETS.find(p => p.key === key)?.tpl || 'cafe')) || TEMPLATES[0];
       const baseSettings = (ori, cols) => ({
         templateId: tpl.id, orientation: ori, columns: cols, fontScale: 100, spacing: 3,
-        accentColor: tpl.accent, bgColor: tpl.bg, showNumbers: false, showEnglish: true,
-        showPhotos: true, photoSize: 'md', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
+        fontFamily: 'theme', textColor: tpl.text, accentColor: tpl.accent, bgColor: tpl.bg,
+        showNumbers: false, showEnglish: true, showPhotos: true, photoSize: 'md',
+        showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
       });
 
       if (key === 'french') return {
@@ -899,7 +941,6 @@
         ]
       };
 
-      // izakaya
       return {
         id: 'doc-iz-' + Date.now(), docName: '大衆居酒屋・焼鳥お品書き', shopTitle: '炭火酒場 とり福', shopSubtitle: '名物やきとり・新鮮もつ焼き',
         shopLogo: '', qrUrl: '', qrLabel: 'LINE友だちクーポン', footerNote: '※お通し代として¥350（税込）を頂戴しております。価格はすべて税込です。',
@@ -919,21 +960,19 @@
       };
     }
 
-    // 初期ピッツァメニュー（全29品目・新構造対応）
+    // 初期ピッツァメニュー（全29品目）
     function createDefaultPizzaDoc() {
       return {
         id: 'doc-pizza-1',
         docName: 'ピッツァ グランドメニュー',
-        shopTitle: '',
-        shopSubtitle: '',
-        shopLogo: '',
-        qrUrl: '',
-        qrLabel: '公式Instagram',
+        shopTitle: '', shopSubtitle: '', shopLogo: '',
+        qrUrl: '', qrLabel: '公式Instagram',
         footerNote: '◆メニューは全て箱代・消費税込みの価格です。\n◆お電話でのご予約も承っております。',
         settings: {
           templateId: 'napoli', orientation: 'landscape', columns: 2, fontScale: 94, spacing: 2,
-          accentColor: '#991b1b', bgColor: '#faf7f2', showNumbers: true, showEnglish: true,
-          showPhotos: true, photoSize: 'md', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
+          fontFamily: 'theme', textColor: '#1f2937', accentColor: '#991b1b', bgColor: '#faf7f2',
+          showNumbers: true, showEnglish: true, showPhotos: true, photoSize: 'md',
+          showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
         },
         categories: [
           {
@@ -1004,16 +1043,27 @@
     let scanPhotoDataUrl = '';
     let expandedItemId = null;
 
+    // ドラッグ＆ドロップ状態管理
+    let dragState = null; // { type: 'category', cIdx } | { type: 'item', cIdx, iIdx }
+
     function getActiveDoc() {
       return menuDocs.find(d => d.id === activeDocId) || menuDocs[0];
     }
 
-    // 旧データ互換：item.badge → item.badges配列へ正規化
     function normalizeItem(it) {
       if (!Array.isArray(it.badges)) it.badges = it.badge ? [it.badge] : [];
       if (!Array.isArray(it.allergens)) it.allergens = [];
       if (!Array.isArray(it.customTags)) it.customTags = [];
       return it;
+    }
+
+    function normalizeDoc(doc) {
+      const tpl = TEMPLATES.find(t => t.id === doc.settings?.templateId) || TEMPLATES[0];
+      if (!doc.settings) doc.settings = {};
+      if (!doc.settings.fontFamily) doc.settings.fontFamily = 'theme';
+      if (!doc.settings.textColor) doc.settings.textColor = tpl.text;
+      (doc.categories || []).forEach(c => (c.items || []).forEach(normalizeItem));
+      return doc;
     }
 
     // ====== 3. PIN暗号化（PBKDF2 + AES-GCM） ======
@@ -1099,7 +1149,7 @@
         const raw = localStorage.getItem(STORAGE_KEY_DOCS) || localStorage.getItem('menucraft_docs_v2');
         menuDocs = raw ? JSON.parse(raw) : [createDefaultPizzaDoc()];
         if (!Array.isArray(menuDocs) || menuDocs.length === 0) menuDocs = [createDefaultPizzaDoc()];
-        menuDocs.forEach(d => (d.categories || []).forEach(c => (c.items || []).forEach(normalizeItem)));
+        menuDocs.forEach(normalizeDoc);
         activeDocId = localStorage.getItem(STORAGE_KEY_ACTIVE) || menuDocs[0].id;
         if (!menuDocs.some(d => d.id === activeDocId)) activeDocId = menuDocs[0].id;
 
@@ -1158,7 +1208,7 @@
     }
 
     function loadSamplePreset(key) {
-      const doc = buildPresetDoc(key);
+      const doc = normalizeDoc(buildPresetDoc(key));
       menuDocs.push(doc);
       activeDocId = doc.id;
       expandedItemId = null;
@@ -1207,8 +1257,9 @@
         footerNote: '※価格はすべて税込表示です。',
         settings: {
           templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3,
-          accentColor: '#6d4c41', bgColor: '#f5efe6', showNumbers: false, showEnglish: true,
-          showPhotos: true, photoSize: 'md', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
+          fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6',
+          showNumbers: false, showEnglish: true, showPhotos: true, photoSize: 'md',
+          showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
         },
         categories: [
           {
@@ -1268,7 +1319,7 @@
       });
     }
 
-    // ====== 7. デザイン・設定操作 ======
+    // ====== 7. デザイン・フォント・カラー設定操作 ======
     function setTemplateFilter(group) {
       templateFilter = group;
       ['all', 'western', 'cafe', 'asian', 'bar'].forEach(g => {
@@ -1306,6 +1357,7 @@
       if (!tpl) return;
       const doc = getActiveDoc();
       doc.settings.templateId = tpl.id;
+      doc.settings.textColor = tpl.text;
       doc.settings.accentColor = tpl.accent;
       doc.settings.bgColor = tpl.bg;
       saveToStorage();
@@ -1314,8 +1366,20 @@
       renderMenuPreview();
     }
 
-    function syncControlsFromDoc() {
+    function resetColorsAndFontToTheme() {
       const doc = getActiveDoc();
+      const tpl = TEMPLATES.find(t => t.id === doc.settings.templateId) || TEMPLATES[0];
+      doc.settings.fontFamily = 'theme';
+      doc.settings.textColor = tpl.text;
+      doc.settings.accentColor = tpl.accent;
+      doc.settings.bgColor = tpl.bg;
+      saveToStorage();
+      syncControlsFromDoc();
+      renderMenuPreview();
+    }
+
+    function syncControlsFromDoc() {
+      const doc = normalizeDoc(getActiveDoc());
       const s = doc.settings;
 
       document.getElementById('input-doc-name').value = doc.docName || '';
@@ -1325,10 +1389,12 @@
       document.getElementById('input-qr-url').value = doc.qrUrl || '';
       document.getElementById('input-qr-label').value = doc.qrLabel || '';
 
+      document.getElementById('select-font-family').value = s.fontFamily || 'theme';
       document.getElementById('range-font-scale').value = s.fontScale;
       document.getElementById('val-font-scale').textContent = s.fontScale + '%';
       document.getElementById('range-spacing').value = s.spacing;
       document.getElementById('val-spacing').textContent = ['極狭', '狭め', '標準', '広め', 'ゆったり'][s.spacing - 1] || '標準';
+      document.getElementById('color-text').value = s.textColor;
       document.getElementById('color-accent').value = s.accentColor;
       document.getElementById('color-bg').value = s.bgColor;
 
@@ -1431,10 +1497,126 @@
       alert('全品目の価格を一括更新しました！');
     }
 
-    // ====== 8. 品目・アレルギー・自由タグ・自動英訳エディタ ======
-    function toggleAutoEnMode(checked) {
-      autoEnEnabled = checked;
+    // ====== 8. カテゴリー＆品目の上下移動・ドラッグ＆ドロップ ======
+    function moveCategory(cIdx, delta) {
+      const cats = getActiveDoc().categories;
+      const target = cIdx + delta;
+      if (target < 0 || target >= cats.length) return;
+      const [moved] = cats.splice(cIdx, 1);
+      cats.splice(target, 0, moved);
+      saveToStorage();
+      renderItemsEditor();
+      renderMenuPreview();
     }
+
+    function moveItem(cIdx, iIdx, delta) {
+      const items = getActiveDoc().categories[cIdx]?.items;
+      if (!items) return;
+      const target = iIdx + delta;
+      if (target < 0 || target >= items.length) return;
+      const [moved] = items.splice(iIdx, 1);
+      items.splice(target, 0, moved);
+      saveToStorage();
+      renderItemsEditor();
+      renderMenuPreview();
+    }
+
+    function clearDropHighlights() {
+      document.querySelectorAll('.drop-target-cat, .drop-target-item, .is-dragging').forEach(el => {
+        el.classList.remove('drop-target-cat', 'drop-target-item', 'is-dragging');
+      });
+    }
+
+    function onCatDragStart(e, cIdx) {
+      dragState = { type: 'category', cIdx };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', `cat:${cIdx}`);
+      e.currentTarget.closest('[data-cat-block]')?.classList.add('is-dragging');
+    }
+
+    function onCatDragOver(e, targetCIdx) {
+      if (!dragState) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      if (dragState.type === 'category' && dragState.cIdx !== targetCIdx) {
+        e.currentTarget.classList.add('drop-target-cat');
+      }
+    }
+
+    function onCatDragLeave(e) {
+      e.currentTarget.classList.remove('drop-target-cat');
+    }
+
+    function onCatDrop(e, targetCIdx) {
+      e.preventDefault();
+      e.stopPropagation();
+      const state = dragState;
+      dragState = null;
+      clearDropHighlights();
+      if (!state) return;
+
+      const cats = getActiveDoc().categories;
+      if (state.type === 'category') {
+        if (state.cIdx === targetCIdx) return;
+        const [moved] = cats.splice(state.cIdx, 1);
+        cats.splice(targetCIdx, 0, moved);
+      } else if (state.type === 'item') {
+        // 品目を別カテゴリーの末尾へドロップ移動
+        const [movedItem] = cats[state.cIdx].items.splice(state.iIdx, 1);
+        cats[targetCIdx].items.push(movedItem);
+      }
+      saveToStorage();
+      renderItemsEditor();
+      renderMenuPreview();
+    }
+
+    function onItemDragStart(e, cIdx, iIdx) {
+      e.stopPropagation();
+      dragState = { type: 'item', cIdx, iIdx };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', `item:${cIdx}:${iIdx}`);
+      e.currentTarget.closest('[data-item-row]')?.classList.add('is-dragging');
+    }
+
+    function onItemDragOver(e, targetCIdx, targetIIdx) {
+      if (!dragState || dragState.type !== 'item') return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = 'move';
+      if (dragState.cIdx !== targetCIdx || dragState.iIdx !== targetIIdx) {
+        e.currentTarget.classList.add('drop-target-item');
+      }
+    }
+
+    function onItemDragLeave(e) {
+      e.currentTarget.classList.remove('drop-target-item');
+    }
+
+    function onItemDrop(e, targetCIdx, targetIIdx) {
+      if (!dragState || dragState.type !== 'item') return;
+      e.preventDefault();
+      e.stopPropagation();
+      const { cIdx, iIdx } = dragState;
+      dragState = null;
+      clearDropHighlights();
+      if (cIdx === targetCIdx && iIdx === targetIIdx) return;
+
+      const cats = getActiveDoc().categories;
+      const [moved] = cats[cIdx].items.splice(iIdx, 1);
+      const insertIdx = (cIdx === targetCIdx && iIdx < targetIIdx) ? targetIIdx : targetIIdx;
+      cats[targetCIdx].items.splice(insertIdx, 0, moved);
+      saveToStorage();
+      renderItemsEditor();
+      renderMenuPreview();
+    }
+
+    function onDragEnd() {
+      dragState = null;
+      clearDropHighlights();
+    }
+
+    // ====== 9. 品目・アレルギー・自由タグ・自動英訳エディタ ======
+    function toggleAutoEnMode(checked) { autoEnEnabled = checked; }
 
     async function autoTranslateItemFields(cIdx, iIdx, forceOverwrite = false) {
       const item = getActiveDoc().categories[cIdx]?.items[iIdx];
@@ -1457,7 +1639,6 @@
           if (parsed.nameEn && (forceOverwrite || !item.nameEn)) item.nameEn = parsed.nameEn;
           if (parsed.descEn !== undefined && (forceOverwrite || !item.descEn)) item.descEn = parsed.descEn;
         } else {
-          // APIキー未設定時：オフライン辞書アシスト
           const enName = offlineTranslateToEn(jaName);
           const enDesc = offlineTranslateToEn(jaDesc);
           if (enName && (forceOverwrite || !item.nameEn)) item.nameEn = enName;
@@ -1481,7 +1662,6 @@
       if (!autoEnEnabled) return;
       const item = getActiveDoc().categories[cIdx]?.items[iIdx];
       if (!item) return;
-      // 英語欄が空のときだけ自動補完（手動編集済みは上書きしない）
       if ((item.name && !item.nameEn) || (item.descJa && !item.descEn)) {
         autoTranslateItemFields(cIdx, iIdx, false);
       }
@@ -1517,7 +1697,11 @@
 
       doc.categories.forEach((cat, cIdx) => {
         const block = document.createElement('div');
-        block.className = 'border border-slate-200 rounded-xl overflow-hidden bg-slate-50';
+        block.className = 'border border-slate-200 rounded-xl overflow-hidden bg-slate-50 transition';
+        block.setAttribute('data-cat-block', cIdx);
+        block.ondragover = (e) => onCatDragOver(e, cIdx);
+        block.ondragleave = (e) => onCatDragLeave(e);
+        block.ondrop = (e) => onCatDrop(e, cIdx);
 
         let itemsHtml = '';
         cat.items.forEach((rawItem, iIdx) => {
@@ -1528,19 +1712,16 @@
             ? `<span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${escapeHtml(item.costMemo)}</span>`
             : '';
 
-          // ワンクリック バッジボタン
           const badgeBtns = QUICK_BADGES.map(b => {
             const on = item.badges.includes(b.id);
             return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'badges','${b.id}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${on ? 'bg-amber-500 text-slate-900 border-amber-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${b.label}</button>`;
           }).join('');
 
-          // ワンクリック アレルゲンボタン
           const allergenBtns = ALLERGENS.map(al => {
             const on = item.allergens.includes(al.id);
             return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'allergens','${al.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border transition ${on ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-500 border-slate-300 hover:bg-rose-50'}">${al.label}</button>`;
           }).join('');
 
-          // 自由タグ クイックボタン（登録済みバンク＋この品目のタグ）
           const mergedTags = Array.from(new Set([...customTagBank, ...item.customTags]));
           const customTagBtns = mergedTags.map(tag => {
             const on = item.customTags.includes(tag);
@@ -1548,9 +1729,24 @@
           }).join('');
 
           itemsHtml += `
-            <div class="bg-white border-t border-slate-200 p-2.5 text-xs" id="editor-item-${item.id}">
-              <div class="flex items-center justify-between gap-2 cursor-pointer" onclick="toggleItemExpand('${item.id}')">
-                <div class="flex items-center gap-2 min-w-0">
+            <div class="bg-white border-t border-slate-200 p-2 text-xs transition"
+                 id="editor-item-${item.id}"
+                 data-item-row="${cIdx}-${iIdx}"
+                 ondragover="onItemDragOver(event,${cIdx},${iIdx})"
+                 ondragleave="onItemDragLeave(event)"
+                 ondrop="onItemDrop(event,${cIdx},${iIdx})">
+              <div class="flex items-center justify-between gap-1.5">
+                <!-- 品目ドラッグハンドル -->
+                <div draggable="true"
+                     ondragstart="onItemDragStart(event,${cIdx},${iIdx})"
+                     ondragend="onDragEnd()"
+                     class="drag-handle px-1 py-2 text-slate-300 hover:text-amber-500 shrink-0"
+                     title="上下にドラッグして料理の順番を入れ替え">
+                  <i class="fa-solid fa-grip-vertical"></i>
+                </div>
+
+                <!-- クリックで展開 -->
+                <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" onclick="toggleItemExpand('${item.id}')">
                   ${hasPhoto ? `<img src="${item.photoUrl}" class="w-8 h-8 rounded object-cover border border-slate-200 shrink-0">` : `<div class="w-8 h-8 rounded bg-slate-100 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-image"></i></div>`}
                   <div class="min-w-0">
                     <div class="font-bold text-slate-800 truncate">${item.num ? escapeHtml(item.num) + '. ' : ''}${escapeHtml(item.name)}</div>
@@ -1561,7 +1757,19 @@
                     </div>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'} text-slate-400"></i>
+
+                <!-- 品目 上下移動ボタン＋開閉アイコン -->
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button type="button" onclick="moveItem(${cIdx},${iIdx},-1)" ${iIdx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]" title="1つ上へ">
+                    <i class="fa-solid fa-arrow-up"></i>
+                  </button>
+                  <button type="button" onclick="moveItem(${cIdx},${iIdx},1)" ${iIdx === cat.items.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]" title="1つ下へ">
+                    <i class="fa-solid fa-arrow-down"></i>
+                  </button>
+                  <button type="button" onclick="toggleItemExpand('${item.id}')" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 text-[10px]">
+                    <i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'}"></i>
+                  </button>
+                </div>
               </div>
 
               ${isOpen ? `
@@ -1585,19 +1793,16 @@
                   <input type="text" value="${escapeAttr(item.descJa)}" oninput="updateItem(${cIdx},${iIdx},'descJa',this.value)" onblur="handleJaBlur(${cIdx},${iIdx})" placeholder="日本語説明（入力後、自動で英語表記を生成）" class="w-full border border-slate-300 rounded px-2 py-1">
                   <input type="text" value="${escapeAttr(item.descEn)}" oninput="updateItem(${cIdx},${iIdx},'descEn',this.value)" placeholder="英語・外国語説明" class="w-full border border-slate-300 rounded px-2 py-1">
 
-                  <!-- ワンクリック：おすすめ・辛口等バッジ -->
                   <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1.5">
                     <span class="text-[10px] font-bold text-slate-500 block">ワンクリック マーク（複数選択可）</span>
                     <div class="flex flex-wrap gap-1">${badgeBtns}</div>
                   </div>
 
-                  <!-- ワンクリック：食材別アレルギー表示 -->
                   <div class="bg-rose-50/50 border border-rose-200/70 rounded-lg p-2 space-y-1.5">
                     <span class="text-[10px] font-bold text-rose-800 block"><i class="fa-solid fa-wheat-awn-circle-exclamation mr-1"></i>特定原材料アレルゲン（ワンクリックON/OFF）</span>
                     <div class="flex flex-wrap gap-1">${allergenBtns}</div>
                   </div>
 
-                  <!-- 自由タグ追加（新しく欄を作れる） -->
                   <div class="bg-teal-50/50 border border-teal-200/80 rounded-lg p-2 space-y-1.5">
                     <span class="text-[10px] font-bold text-teal-900 block"><i class="fa-solid fa-tags mr-1"></i>自由タグ（ワンクリック選択 or 新規作成）</span>
                     <div class="flex flex-wrap gap-1">${customTagBtns}</div>
@@ -1607,7 +1812,6 @@
                     </div>
                   </div>
 
-                  <!-- 料理写真アップロード -->
                   <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                       ${hasPhoto ? `<img src="${item.photoUrl}" class="w-10 h-10 rounded object-cover border border-slate-300">` : `<span class="text-[11px] text-slate-400">写真未登録</span>`}
@@ -1634,15 +1838,31 @@
         });
 
         block.innerHTML = `
-          <div class="p-2.5 bg-slate-100 space-y-2">
-            <div class="flex items-center gap-1.5">
-              <input type="text" value="${escapeAttr(cat.titleEn)}" oninput="updateCategory(${cIdx},'titleEn',this.value)" placeholder="英見出し" class="w-24 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
-              <input type="text" value="${escapeAttr(cat.titleJa)}" oninput="updateCategory(${cIdx},'titleJa',this.value)" placeholder="カテゴリー名" class="flex-1 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
-              <select onchange="updateCategory(${cIdx},'column',this.value)" class="text-[11px] border border-slate-300 rounded px-1.5 py-1 bg-white" title="2段組の配置列">
-                <option value="left" ${cat.column !== 'right' ? 'selected' : ''}>左列</option>
-                <option value="right" ${cat.column === 'right' ? 'selected' : ''}>右列</option>
-              </select>
-              <button onclick="deleteCategory(${cIdx})" class="text-slate-400 hover:text-rose-600 px-1"><i class="fa-solid fa-xmark"></i></button>
+          <div class="p-2 bg-slate-100 flex items-center gap-1.5">
+            <!-- カテゴリー ドラッグハンドル -->
+            <div draggable="true"
+                 ondragstart="onCatDragStart(event,${cIdx})"
+                 ondragend="onDragEnd()"
+                 class="drag-handle px-1 py-1 text-slate-400 hover:text-amber-600 shrink-0"
+                 title="上下にドラッグしてカテゴリー位置を移動">
+              <i class="fa-solid fa-grip-vertical"></i>
+            </div>
+            <input type="text" value="${escapeAttr(cat.titleEn)}" oninput="updateCategory(${cIdx},'titleEn',this.value)" placeholder="英見出し" class="w-20 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
+            <input type="text" value="${escapeAttr(cat.titleJa)}" oninput="updateCategory(${cIdx},'titleJa',this.value)" placeholder="カテゴリー名" class="flex-1 min-w-0 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
+            <select onchange="updateCategory(${cIdx},'column',this.value)" class="text-[10px] border border-slate-300 rounded px-1 py-1 bg-white" title="2段組の配置列">
+              <option value="left" ${cat.column !== 'right' ? 'selected' : ''}>左列</option>
+              <option value="right" ${cat.column === 'right' ? 'selected' : ''}>右列</option>
+            </select>
+            <div class="flex items-center shrink-0">
+              <button type="button" onclick="moveCategory(${cIdx},-1)" ${cIdx === 0 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]" title="カテゴリーを上へ">
+                <i class="fa-solid fa-chevron-up"></i>
+              </button>
+              <button type="button" onclick="moveCategory(${cIdx},1)" ${cIdx === doc.categories.length - 1 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]" title="カテゴリーを下へ">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <button type="button" onclick="deleteCategory(${cIdx})" class="w-5 h-6 text-slate-400 hover:text-rose-600 text-xs" title="カテゴリー削除">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
           </div>
           <div>${itemsHtml}</div>
@@ -1737,7 +1957,7 @@
       renderMenuPreview();
     }
 
-    // ====== 9. メニュー表リアルタイム描画 ======
+    // ====== 10. メニュー表リアルタイム描画 ======
     function formatPriceDisplay(price, taxMode) {
       const p = Math.max(0, Number(price) || 0);
       if (taxMode === 'to_excl_10') {
@@ -1761,17 +1981,17 @@
       }).join('');
     }
 
-    function renderAllergenAndTagsHtml(item, tpl, showAllergens) {
+    function renderAllergenAndTagsHtml(item, tpl, textColor, showAllergens) {
       if (!showAllergens) return '';
       const alLabels = (item.allergens || []).map(id => ALLERGENS.find(a => a.id === id)?.label).filter(Boolean);
       const customTags = item.customTags || [];
       if (alLabels.length === 0 && customTags.length === 0) return '';
 
       const alHtml = alLabels.length
-        ? `<span style="font-size:0.65em;border:1px solid ${tpl.border};color:${tpl.muted};padding:0 4px;border-radius:3px;">アレルゲン: ${alLabels.join('・')}</span>`
+        ? `<span style="font-size:0.65em;border:1px solid ${tpl.border};color:${textColor};opacity:0.75;padding:0 4px;border-radius:3px;">アレルゲン: ${alLabels.join('・')}</span>`
         : '';
       const tagHtml = customTags.map(t =>
-        `<span style="font-size:0.65em;background:rgba(128,128,128,0.13);color:${tpl.text};padding:0 5px;border-radius:3px;font-weight:600;">${escapeHtml(t)}</span>`
+        `<span style="font-size:0.65em;background:rgba(128,128,128,0.14);color:${textColor};padding:0 5px;border-radius:3px;font-weight:600;">${escapeHtml(t)}</span>`
       ).join('');
 
       return `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">${alHtml}${tagHtml}</div>`;
@@ -1779,18 +1999,23 @@
 
     function renderCategoryHtml(cat, doc, tpl) {
       const s = doc.settings;
+      const mainText = s.textColor || tpl.text;
+      const isCustomText = s.textColor && s.textColor.toLowerCase() !== tpl.text.toLowerCase();
+      const subText = isCustomText ? mainText : tpl.muted;
+      const subOpacity = isCustomText ? '0.72' : '1';
+
       const gapPx = [3, 5, 8, 12, 16][s.spacing - 1] || 8;
       const photoDim = { sm: 40, md: 56, lg: 74 }[s.photoSize || 'md'] || 56;
       const showAl = s.showAllergens !== false;
 
       let headerStyle = `border-bottom: 1.5px solid ${s.accentColor};`;
       let titleEnColor = s.accentColor;
-      let titleJaColor = tpl.text;
-      let subColor = tpl.muted;
+      let titleJaColor = mainText;
+      let catSubColor = subText;
 
       if (tpl.id === 'izakaya' || tpl.id === 'chinese') {
         headerStyle = `background:${s.accentColor};color:#fff;padding:3px 10px;border-radius:4px;`;
-        titleEnColor = '#fde68a'; titleJaColor = '#fff'; subColor = '#fde68a';
+        titleEnColor = '#fde68a'; titleJaColor = '#fff'; catSubColor = '#fde68a';
       } else if (tpl.id === 'washoku' || tpl.id === 'soba') {
         headerStyle = `border-left:4px solid ${s.accentColor};padding-left:8px;border-bottom:1px solid ${tpl.border};`;
       } else if (tpl.id === 'steak') {
@@ -1805,17 +2030,17 @@
             ${showPic ? `<img src="${item.photoUrl}" style="width:${photoDim}px;height:${photoDim}px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid ${tpl.border};margin-top:2px;">` : ''}
             <div style="flex:1;min-width:0;">
               <div class="flex items-baseline justify-between gap-2">
-                <div style="font-weight:700;font-size:1.02em;line-height:1.3;">
+                <div style="font-weight:700;font-size:1.02em;line-height:1.3;color:${mainText};">
                   ${renderBadgesHtml(item.badges, s.accentColor)}${s.showNumbers && item.num ? `<span style="color:${s.accentColor};margin-right:4px;">${escapeHtml(item.num)}.</span>` : ''}${escapeHtml(item.name)}
-                  ${s.showEnglish && item.nameEn ? `<span style="font-weight:500;font-size:0.8em;color:${tpl.muted};margin-left:6px;font-style:italic;">${escapeHtml(item.nameEn)}</span>` : ''}
+                  ${s.showEnglish && item.nameEn ? `<span style="font-weight:500;font-size:0.8em;color:${subText};opacity:${subOpacity};margin-left:6px;font-style:italic;">${escapeHtml(item.nameEn)}</span>` : ''}
                 </div>
-                <div style="font-weight:700;font-size:1.05em;white-space:nowrap;color:${tpl.id === 'izakaya' ? s.accentColor : tpl.text};">
+                <div style="font-weight:700;font-size:1.05em;white-space:nowrap;color:${tpl.id === 'izakaya' ? s.accentColor : mainText};">
                   ${formatPriceDisplay(item.price, s.taxMode)}
                 </div>
               </div>
-              ${item.descJa ? `<div style="font-size:0.75em;color:${tpl.muted};line-height:1.35;margin-top:1px;">${escapeHtml(item.descJa)}</div>` : ''}
-              ${s.showEnglish && item.descEn ? `<div style="font-size:0.7em;color:${tpl.muted};opacity:0.82;line-height:1.25;">${escapeHtml(item.descEn)}</div>` : ''}
-              ${renderAllergenAndTagsHtml(item, tpl, showAl)}
+              ${item.descJa ? `<div style="font-size:0.75em;color:${subText};opacity:${subOpacity};line-height:1.35;margin-top:1px;">${escapeHtml(item.descJa)}</div>` : ''}
+              ${s.showEnglish && item.descEn ? `<div style="font-size:0.7em;color:${subText};opacity:${isCustomText ? '0.62' : '0.82'};line-height:1.25;">${escapeHtml(item.descEn)}</div>` : ''}
+              ${renderAllergenAndTagsHtml(item, tpl, mainText, showAl)}
             </div>
           </div>
         `;
@@ -1826,7 +2051,7 @@
           <div style="${headerStyle}padding-bottom:3px;margin-bottom:${gapPx + 2}px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
             ${cat.titleEn ? `<span class="cat-en" style="font-size:1.3em;font-weight:700;color:${titleEnColor};">${escapeHtml(cat.titleEn)}</span>` : ''}
             <span style="font-size:1em;font-weight:700;color:${titleJaColor};">${escapeHtml(cat.titleJa)}</span>
-            ${s.showEnglish && cat.subtitleEn ? `<span style="font-size:0.78em;color:${subColor};">${escapeHtml(cat.subtitleEn)}</span>` : ''}
+            ${s.showEnglish && cat.subtitleEn ? `<span style="font-size:0.78em;color:${catSubColor};opacity:${tpl.id === 'izakaya' || tpl.id === 'chinese' ? '1' : subOpacity};">${escapeHtml(cat.subtitleEn)}</span>` : ''}
           </div>
           <div>${itemsHtml}</div>
         </div>
@@ -1834,14 +2059,20 @@
     }
 
     function renderMenuPreview() {
-      const doc = getActiveDoc();
+      const doc = normalizeDoc(getActiveDoc());
       const s = doc.settings;
       const tpl = TEMPLATES.find(t => t.id === s.templateId) || TEMPLATES[0];
       const paper = document.getElementById('menu-paper');
 
-      paper.className = `menu-paper ${s.orientation} theme-${tpl.id}`;
+      const mainText = s.textColor || tpl.text;
+      const isCustomText = s.textColor && s.textColor.toLowerCase() !== tpl.text.toLowerCase();
+      const subText = isCustomText ? mainText : tpl.muted;
+      const subOpacity = isCustomText ? '0.72' : '1';
+      const fontOverrideClass = (s.fontFamily && s.fontFamily !== 'theme') ? `font-override-${s.fontFamily}` : '';
+
+      paper.className = `menu-paper ${s.orientation} theme-${tpl.id} ${fontOverrideClass}`;
       paper.style.backgroundColor = s.bgColor;
-      paper.style.color = tpl.text;
+      paper.style.color = mainText;
       paper.style.fontSize = `${(12.5 * s.fontScale) / 100}px`;
 
       let frameStyle = '';
@@ -1855,7 +2086,7 @@
         <div style="text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid ${tpl.border};">
           ${showLogo ? `<img src="${doc.shopLogo}" style="max-height:54px;max-width:220px;object-fit:contain;margin:0 auto 6px;display:block;">` : ''}
           ${doc.shopTitle ? `<div class="cat-en" style="font-size:1.85em;font-weight:700;color:${s.accentColor};line-height:1.2;">${escapeHtml(doc.shopTitle)}</div>` : ''}
-          ${doc.shopSubtitle ? `<div style="font-size:0.85em;color:${tpl.muted};margin-top:3px;letter-spacing:0.12em;">${escapeHtml(doc.shopSubtitle)}</div>` : ''}
+          ${doc.shopSubtitle ? `<div style="font-size:0.85em;color:${subText};opacity:${subOpacity};margin-top:3px;letter-spacing:0.12em;">${escapeHtml(doc.shopSubtitle)}</div>` : ''}
         </div>
       ` : '';
 
@@ -1877,11 +2108,11 @@
       const qrImgUrl = showQr ? `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(doc.qrUrl.trim())}` : '';
       const footerHtml = (doc.footerNote || showQr) ? `
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid ${tpl.border};display:flex;justify-content:flex-end;align-items:flex-end;gap:16px;">
-          ${doc.footerNote ? `<div style="text-align:right;font-size:0.78em;color:${tpl.muted};white-space:pre-line;line-height:1.5;">${escapeHtml(doc.footerNote)}</div>` : ''}
+          ${doc.footerNote ? `<div style="text-align:right;font-size:0.78em;color:${subText};opacity:${subOpacity};white-space:pre-line;line-height:1.5;">${escapeHtml(doc.footerNote)}</div>` : ''}
           ${showQr ? `
             <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
               <img src="${qrImgUrl}" alt="QR" style="width:62px;height:62px;background:#fff;padding:3px;border-radius:4px;border:1px solid ${tpl.border};">
-              ${doc.qrLabel ? `<span style="font-size:0.68em;color:${tpl.muted};margin-top:3px;font-weight:700;max-width:95px;text-align:center;line-height:1.2;">${escapeHtml(doc.qrLabel)}</span>` : ''}
+              ${doc.qrLabel ? `<span style="font-size:0.68em;color:${subText};opacity:${subOpacity};margin-top:3px;font-weight:700;max-width:95px;text-align:center;line-height:1.2;">${escapeHtml(doc.qrLabel)}</span>` : ''}
             </div>
           ` : ''}
         </div>
@@ -1890,7 +2121,7 @@
       paper.innerHTML = `<div style="${frameStyle}">${headerHtml}${bodyHtml}${footerHtml}</div>`;
     }
 
-    // ====== 10. ズーム＆印刷 ======
+    // ====== 11. ズーム＆印刷 ======
     function changeZoom(delta) {
       currentZoom = Math.max(30, Math.min(130, currentZoom + delta));
       applyZoom();
@@ -1913,7 +2144,7 @@
 
     function printMenu() { window.print(); }
 
-    // ====== 11. ChefCost AI 連携 ======
+    // ====== 12. ChefCost AI 連携 ======
     function openChefCostImportModal() { document.getElementById('chefcost-modal').classList.remove('hidden'); }
     function closeChefCostImportModal() { document.getElementById('chefcost-modal').classList.add('hidden'); }
 
@@ -1951,8 +2182,9 @@
               footerNote: priceMode === 'tax_in_10' ? '※価格はすべて税込表示です。' : '※価格はすべて税抜表示です。',
               settings: {
                 templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3,
-                accentColor: '#6d4c41', bgColor: '#f5efe6', showNumbers: true, showEnglish: false,
-                showPhotos: includePhotos, photoSize: 'lg', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
+                fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6',
+                showNumbers: true, showEnglish: false, showPhotos: includePhotos, photoSize: 'lg',
+                showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
               },
               categories: [newCat]
             };
@@ -1972,7 +2204,7 @@
       event.target.value = '';
     }
 
-    // ====== 12. 既存メニュー表の写真AI自動読込 ======
+    // ====== 13. 既存メニュー表の写真AI自動読込 ======
     async function handleMenuScanUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -2058,7 +2290,7 @@
       }
     }
 
-    // ====== 13. インバウンド向け多言語一括AI翻訳 ======
+    // ====== 14. インバウンド向け多言語一括AI翻訳 ======
     async function runAiTranslateMenu() {
       const apiKey = ensureApiKeyOrPrompt();
       if (!apiKey) return;
@@ -2107,7 +2339,7 @@
       }
     }
 
-    // ====== 14. 設定モーダル（PIN暗号化・バックアップ） ======
+    // ====== 15. 設定モーダル（PIN暗号化・バックアップ） ======
     function openSettingsModal() {
       document.getElementById('gemini-api-key-input').value = '';
       document.getElementById('setup-pin-input').value = '';
@@ -2198,7 +2430,7 @@
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.menuDocs) && data.menuDocs.length > 0) {
             menuDocs = data.menuDocs;
-            menuDocs.forEach(d => (d.categories || []).forEach(c => (c.items || []).forEach(normalizeItem)));
+            menuDocs.forEach(normalizeDoc);
             if (Array.isArray(data.customTagBank)) customTagBank = data.customTagBank;
             activeDocId = menuDocs[0].id;
             saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); closeSettingsModal();
