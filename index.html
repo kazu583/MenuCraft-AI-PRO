@@ -506,7 +506,7 @@
               <span><i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>APIキーなしでも基本機能はすべて使えます</span>
               <button onclick="openSettingsModal()" class="text-indigo-600 hover:underline font-bold">API設定</button>
             </div>
-            <p><strong>使える機能：</strong>14業態着せ替え、全体フォント＆文字色変更、ドラッグ並び替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ、辞書アシスト英訳、一括価格改定、税表示切替、ChefCost連携、A4印刷、自動保存＆JSONバックアップ</p>
+            <p><strong>使える機能：</strong>14業態着せ替え、全体フォント＆文字色変更、ドラッグ並び替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ（追加・削除）、辞書アシスト英訳、一括価格改定、税表示切替、ChefCost連携、A4印刷、自動保存＆JSONバックアップ</p>
             <p><strong>APIキーが必要：</strong>既存メニュー写真からのAI自動抽出、高精度なAI自動英訳＆多言語一括翻訳（<code>gemini-3.8-flash</code> ＋ 混雑時 <code>gemini-3.5-flash-lite</code> 自動切替）</p>
           </div>
         </div>
@@ -1044,7 +1044,7 @@
     let expandedItemId = null;
 
     // ドラッグ＆ドロップ状態管理
-    let dragState = null; // { type: 'category', cIdx } | { type: 'item', cIdx, iIdx }
+    let dragState = null;
 
     function getActiveDoc() {
       return menuDocs.find(d => d.id === activeDocId) || menuDocs[0];
@@ -1561,7 +1561,6 @@
         const [moved] = cats.splice(state.cIdx, 1);
         cats.splice(targetCIdx, 0, moved);
       } else if (state.type === 'item') {
-        // 品目を別カテゴリーの末尾へドロップ移動
         const [movedItem] = cats[state.cIdx].items.splice(state.iIdx, 1);
         cats[targetCIdx].items.push(movedItem);
       }
@@ -1603,8 +1602,7 @@
 
       const cats = getActiveDoc().categories;
       const [moved] = cats[cIdx].items.splice(iIdx, 1);
-      const insertIdx = (cIdx === targetCIdx && iIdx < targetIIdx) ? targetIIdx : targetIIdx;
-      cats[targetCIdx].items.splice(insertIdx, 0, moved);
+      cats[targetCIdx].items.splice(targetIIdx, 0, moved);
       saveToStorage();
       renderItemsEditor();
       renderMenuPreview();
@@ -1615,7 +1613,7 @@
       clearDropHighlights();
     }
 
-    // ====== 9. 品目・アレルギー・自由タグ・自動英訳エディタ ======
+    // ====== 9. 品目・アレルギー・自由タグ（追加＆削除）・自動英訳エディタ ======
     function toggleAutoEnMode(checked) { autoEnEnabled = checked; }
 
     async function autoTranslateItemFields(cIdx, iIdx, forceOverwrite = false) {
@@ -1690,6 +1688,24 @@
       renderMenuPreview();
     }
 
+    // 自由タグの削除（タグ一覧および設定済みの品目から削除）
+    function deleteCustomTag(tag) {
+      if (!confirm(`自由タグ「${tag}」を削除しますか？\n（タグ一覧および設定済みの品目からも削除されます）`)) return;
+      customTagBank = customTagBank.filter(t => t !== tag);
+      menuDocs.forEach(doc => {
+        (doc.categories || []).forEach(cat => {
+          (cat.items || []).forEach(it => {
+            if (Array.isArray(it.customTags)) {
+              it.customTags = it.customTags.filter(t => t !== tag);
+            }
+          });
+        });
+      });
+      saveToStorage();
+      renderItemsEditor();
+      renderMenuPreview();
+    }
+
     function renderItemsEditor() {
       const container = document.getElementById('items-editor-container');
       const doc = getActiveDoc();
@@ -1722,10 +1738,16 @@
             return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'allergens','${al.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border transition ${on ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-500 border-slate-300 hover:bg-rose-50'}">${al.label}</button>`;
           }).join('');
 
+          // 自由タグボタン（選択切替＋右端に「×」削除ボタン）
           const mergedTags = Array.from(new Set([...customTagBank, ...item.customTags]));
           const customTagBtns = mergedTags.map(tag => {
             const on = item.customTags.includes(tag);
-            return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'customTags','${escapeJs(tag)}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${on ? 'bg-teal-600 text-white border-teal-700' : 'bg-white text-slate-500 border-slate-300 hover:bg-teal-50'}">${escapeHtml(tag)}</button>`;
+            return `
+              <span class="inline-flex items-center rounded-full border text-[10px] font-bold overflow-hidden transition ${on ? 'bg-teal-600 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-300'}">
+                <button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'customTags','${escapeJs(tag)}')" class="pl-2 pr-1.5 py-0.5 hover:opacity-80 transition">${escapeHtml(tag)}</button>
+                <button type="button" onclick="deleteCustomTag('${escapeJs(tag)}')" class="pr-1.5 pl-1 py-0.5 border-l ${on ? 'border-teal-500 hover:bg-teal-700 text-teal-100 hover:text-white' : 'border-slate-200 hover:bg-rose-50 text-slate-400 hover:text-rose-600'} transition" title="この自由タグを削除">×</button>
+              </span>
+            `;
           }).join('');
 
           itemsHtml += `
@@ -1804,8 +1826,8 @@
                   </div>
 
                   <div class="bg-teal-50/50 border border-teal-200/80 rounded-lg p-2 space-y-1.5">
-                    <span class="text-[10px] font-bold text-teal-900 block"><i class="fa-solid fa-tags mr-1"></i>自由タグ（ワンクリック選択 or 新規作成）</span>
-                    <div class="flex flex-wrap gap-1">${customTagBtns}</div>
+                    <span class="text-[10px] font-bold text-teal-900 block"><i class="fa-solid fa-tags mr-1"></i>自由タグ（選択 / ×で削除 / 新規作成）</span>
+                    <div class="flex flex-wrap gap-1.5">${customTagBtns || '<span class="text-[10px] text-slate-400">タグはありません</span>'}</div>
                     <div class="flex gap-1.5 pt-1">
                       <input type="text" id="new-tag-${item.id}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}');}" placeholder="自由に入力（例：ナッツ不使用、大盛り無料）" class="flex-1 border border-teal-300 rounded px-2 py-1 bg-white text-[11px] focus:outline-none">
                       <button type="button" onclick="addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}')" class="px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded text-[10px] whitespace-nowrap">＋追加</button>
