@@ -11,68 +11,46 @@
 
     body { font-family: 'Noto Sans JP', sans-serif; background-color: #f1f5f9; }
 
-    /* メニュー用紙プレビュー領域 */
     .menu-paper {
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
       transition: background-color 0.25s, color 0.25s, border-color 0.25s;
       position: relative;
       box-sizing: border-box;
     }
-    .menu-paper.landscape {
-      width: 297mm;
-      min-height: 210mm;
-      padding: 13mm 15mm;
-    }
-    .menu-paper.portrait {
-      width: 210mm;
-      min-height: 297mm;
-      padding: 14mm 15mm;
-    }
+    .menu-paper.landscape { width: 297mm; min-height: 210mm; padding: 13mm 15mm; }
+    .menu-paper.portrait  { width: 210mm; min-height: 297mm; padding: 14mm 15mm; }
 
-    /* テーマ別フォント＆装飾（全14種） */
+    /* テーマ別フォント（全14種） */
     .theme-napoli { font-family: 'Noto Sans JP', sans-serif; }
     .theme-napoli .cat-en { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
-
     .theme-chalkboard { font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; }
     .theme-chalkboard .cat-en { font-family: 'Yomogi', cursive; letter-spacing: 0.06em; }
-
     .theme-cafe { font-family: 'Noto Sans JP', sans-serif; }
     .theme-cafe .cat-en { font-family: 'Playfair Display', serif; font-style: italic; }
-
     .theme-luxury { font-family: 'Noto Serif JP', serif; }
     .theme-luxury .cat-en { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.14em; }
-
     .theme-french { font-family: 'Noto Serif JP', serif; }
     .theme-french .cat-en { font-family: 'Cormorant Garamond', serif; font-style: italic; letter-spacing: 0.1em; }
-
     .theme-bakery { font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; }
     .theme-bakery .cat-en { font-family: 'Playfair Display', serif; letter-spacing: 0.06em; }
-
     .theme-steak { font-family: 'Noto Sans JP', sans-serif; }
     .theme-steak .cat-en { font-family: 'Oswald', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
-
     .theme-chinese { font-family: 'Noto Serif JP', serif; }
     .theme-chinese .cat-en { font-family: 'Kaisei Tokumin', serif; letter-spacing: 0.14em; }
-
     .theme-soba { font-family: 'Kaisei Tokumin', 'Noto Serif JP', serif; }
     .theme-soba .cat-en { font-family: 'Kaisei Tokumin', serif; letter-spacing: 0.22em; }
-
     .theme-washoku { font-family: 'Kaisei Tokumin', 'Noto Serif JP', serif; }
     .theme-washoku .cat-en { font-family: 'Noto Serif JP', serif; letter-spacing: 0.18em; }
-
     .theme-izakaya { font-family: 'Noto Sans JP', sans-serif; }
     .theme-izakaya .cat-en { font-family: 'Kaisei Tokumin', serif; letter-spacing: 0.08em; }
-
     .theme-patisserie { font-family: 'Noto Serif JP', serif; }
     .theme-patisserie .cat-en { font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: 0.08em; }
-
     .theme-pop { font-family: 'M PLUS Rounded 1c', sans-serif; }
     .theme-pop .cat-en { font-family: 'Playfair Display', serif; }
-
     .theme-nordic { font-family: 'Noto Sans JP', sans-serif; }
     .theme-nordic .cat-en { font-family: 'Cinzel', serif; letter-spacing: 0.2em; }
 
-    /* 全体フォント手動上書きクラス */
+    /* 全体フォント手動上書き */
     .font-override-sans, .font-override-sans .cat-en { font-family: 'Noto Sans JP', sans-serif !important; }
     .font-override-serif, .font-override-serif .cat-en { font-family: 'Noto Serif JP', serif !important; }
     .font-override-shippori, .font-override-shippori .cat-en { font-family: 'Shippori Mincho', serif !important; }
@@ -80,56 +58,57 @@
     .font-override-kaisei, .font-override-kaisei .cat-en { font-family: 'Kaisei Tokumin', serif !important; }
     .font-override-yomogi, .font-override-yomogi .cat-en { font-family: 'Yomogi', cursive !important; }
 
-    .menu-item-clickable {
-      cursor: pointer;
-      border-radius: 6px;
-      transition: background-color 0.15s, outline 0.15s;
-    }
-    .menu-item-clickable:hover {
-      outline: 2px dashed #f59e0b;
-      outline-offset: 2px;
-    }
+    .menu-item-clickable { cursor: pointer; border-radius: 6px; transition: background-color 0.15s, outline 0.15s; }
+    .menu-item-clickable:hover { outline: 2px dashed #f59e0b; outline-offset: 2px; }
 
-    /* ドラッグ＆ドロップ視覚フィードバック */
     .drag-handle { cursor: grab; touch-action: none; }
     .drag-handle:active { cursor: grabbing; }
     .is-dragging { opacity: 0.4; }
     .drop-target-cat { outline: 2px solid #f59e0b; outline-offset: 2px; background-color: #fffbeb !important; }
     .drop-target-item { border-top: 3px solid #f59e0b !important; background-color: #fffbeb !important; }
 
-    /* 印刷用スタイル */
     @media print {
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
       .no-print { display: none !important; }
-      #preview-stage {
-        padding: 0 !important;
-        margin: 0 !important;
-        background: transparent !important;
-        overflow: visible !important;
-        display: block !important;
-      }
-      #preview-scale-wrap {
-        transform: none !important;
-        width: auto !important;
-        height: auto !important;
-        margin: 0 !important;
-      }
-      .menu-paper {
-        box-shadow: none !important;
-        margin: 0 !important;
-        width: 100% !important;
-        min-height: auto !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      #preview-stage { padding: 0 !important; margin: 0 !important; background: transparent !important; overflow: visible !important; display: block !important; }
+      #preview-scale-wrap { transform: none !important; width: auto !important; height: auto !important; margin: 0 !important; }
+      .menu-paper { box-shadow: none !important; margin: 0 !important; width: 100% !important; min-height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .menu-item-clickable:hover { outline: none !important; }
     }
   </style>
-  <style id="dynamic-page-style">
-    @page { size: A4 landscape; margin: 0; }
-  </style>
+  <style id="dynamic-page-style">@page { size: A4 landscape; margin: 0; }</style>
 </head>
 <body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- ==================== シリーズ共通 ツール切り替えナビ（印刷非表示） ==================== -->
+  <nav class="bg-slate-950 text-slate-300 border-b border-slate-800 px-4 py-1.5 no-print shrink-0 z-40">
+    <div class="flex items-center justify-between gap-2 overflow-x-auto text-[11px]">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 mr-1 hidden sm:inline">Craft Series</span>
+        <a id="nav-chefcost" href="https://kazu583.github.io/ChefCost-AI/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md hover:bg-slate-800 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-calculator text-emerald-400"></i>
+          <span>ChefCost AI</span>
+          <span class="text-[10px] text-slate-500 hidden md:inline">原価・レシピ</span>
+        </a>
+        <a id="nav-menucraft" href="https://kazu583.github.io/MenuCraft-AI-PRO/" aria-current="page" class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-book-open-reader text-amber-400"></i>
+          <span>MenuCraft AI</span>
+          <span class="text-[10px] text-amber-200/80 hidden md:inline">メニュー表</span>
+        </a>
+        <a id="nav-shiftcraft" href="https://kazu583.github.io/ShiftCraft/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md hover:bg-slate-800 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-calendar-days text-sky-400"></i>
+          <span>ShiftCraft</span>
+          <span class="text-[10px] text-slate-500 hidden md:inline">シフト・人件費</span>
+        </a>
+        <a id="nav-profitcraft" href="https://kazu583.github.io/ProfitCraft/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md hover:bg-slate-800 hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-chart-line text-indigo-400"></i>
+          <span>ProfitCraft</span>
+          <span class="text-[10px] text-slate-500 hidden md:inline">予算・売上管理</span>
+        </a>
+      </div>
+      <span class="text-[10px] text-slate-500 hidden lg:inline shrink-0">飲食店経営オールインワン・ブラウザツール</span>
+    </div>
+  </nav>
 
   <!-- ==================== ヘッダー ==================== -->
   <header class="bg-slate-900 text-white shadow-md no-print shrink-0 z-30">
@@ -149,25 +128,17 @@
               <i class="fa-solid fa-key mr-1"></i>AI未設定
             </span>
           </h1>
-          <p class="text-[11px] text-slate-400 hidden sm:block">14業態デザイン・全体フォント＆文字色・ドラッグ並び替え・ChefCost連携</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">14業態デザイン・全体フォント＆文字色・ドラッグ並び替え・ChefCost直接連携</p>
         </div>
       </div>
 
-      <!-- 複数メニュー切替バー -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex items-center bg-slate-800 rounded-lg border border-slate-700 px-2 py-1">
           <span class="text-[11px] text-slate-400 mr-1.5 hidden md:inline">編集中:</span>
-          <select id="menu-doc-select" onchange="switchMenuDoc(this.value)" class="bg-transparent text-xs font-bold text-amber-300 focus:outline-none pr-1 max-w-[165px]">
-          </select>
-          <button onclick="createNewMenuDoc()" class="ml-1.5 px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-white rounded text-[11px]" title="新規メニュー作成">
-            <i class="fa-solid fa-plus"></i>
-          </button>
-          <button onclick="duplicateCurrentMenuDoc()" class="ml-1 px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-white rounded text-[11px]" title="このメニューを複製">
-            <i class="fa-solid fa-copy"></i>
-          </button>
-          <button onclick="deleteCurrentMenuDoc()" class="ml-1 px-2 py-0.5 bg-slate-700 hover:bg-rose-600 text-slate-300 hover:text-white rounded text-[11px]" title="このメニューを削除">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
+          <select id="menu-doc-select" onchange="switchMenuDoc(this.value)" class="bg-transparent text-xs font-bold text-amber-300 focus:outline-none pr-1 max-w-[165px]"></select>
+          <button onclick="createNewMenuDoc()" class="ml-1.5 px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-white rounded text-[11px]" title="新規メニュー作成"><i class="fa-solid fa-plus"></i></button>
+          <button onclick="duplicateCurrentMenuDoc()" class="ml-1 px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-white rounded text-[11px]" title="このメニューを複製"><i class="fa-solid fa-copy"></i></button>
+          <button onclick="deleteCurrentMenuDoc()" class="ml-1 px-2 py-0.5 bg-slate-700 hover:bg-rose-600 text-slate-300 hover:text-white rounded text-[11px]" title="このメニューを削除"><i class="fa-solid fa-trash-can"></i></button>
         </div>
 
         <button onclick="openChefCostImportModal()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center transition">
@@ -188,9 +159,8 @@
   <!-- ==================== メイン2カラム ==================== -->
   <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-    <!-- 左サイドパネル：操作・編集 -->
+    <!-- 左サイドパネル -->
     <aside class="w-full lg:w-[420px] xl:w-[450px] bg-white border-r border-slate-200 flex flex-col shrink-0 no-print h-[48vh] lg:h-auto">
-      <!-- パネルタブ -->
       <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-50 text-xs font-bold shrink-0">
         <button onclick="switchSideTab('design')" id="stab-design" class="py-2.5 text-center border-b-2 border-amber-500 text-slate-900 bg-white transition">
           <i class="fa-solid fa-palette block text-sm mb-0.5 text-amber-500"></i>デザイン
@@ -206,16 +176,12 @@
         </button>
       </div>
 
-      <!-- タブ中身スクロール領域 -->
       <div class="flex-1 overflow-y-auto p-4 space-y-5">
 
-        <!-- ===== TAB 1: デザイン着せ替え（14パターン＋業種フィルター） ===== -->
+        <!-- TAB 1: デザイン -->
         <div id="spanel-design" class="space-y-5">
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">1. 業態別デザイン（全14パターン）</label>
-            </div>
-            <!-- デザインカテゴリーフィルター -->
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">1. 業態別デザイン（全14パターン）</label>
             <div class="flex flex-wrap gap-1 text-[11px] font-bold">
               <button onclick="setTemplateFilter('all')" id="tflt-all" class="px-2.5 py-1 rounded-full bg-slate-900 text-white transition">すべて</button>
               <button onclick="setTemplateFilter('western')" id="tflt-western" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">洋食・フレンチ</button>
@@ -234,7 +200,6 @@
               <input type="text" id="input-shop-subtitle" oninput="updateDocMeta('shopSubtitle', this.value)" placeholder="サブタイトル（例：薪窯ナポリピッツァ）" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-500">
             </div>
 
-            <!-- 店舗ロゴ挿入 -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-stamp text-amber-500 mr-1.5"></i>店舗ロゴ画像</span>
@@ -243,9 +208,7 @@
                     <i class="fa-solid fa-upload mr-1"></i>画像選択
                     <input type="file" id="shop-logo-input" accept="image/*" class="hidden" onchange="handleShopLogoUpload(event)">
                   </label>
-                  <button onclick="removeShopLogo()" id="btn-remove-logo" class="hidden px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold rounded transition">
-                    削除
-                  </button>
+                  <button onclick="removeShopLogo()" id="btn-remove-logo" class="hidden px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold rounded transition">削除</button>
                 </div>
               </div>
               <div id="shop-logo-preview-wrap" class="hidden flex items-center gap-3 pt-1">
@@ -260,7 +223,6 @@
             </div>
           </div>
 
-          <!-- 料理写真の表示設定 -->
           <div class="pt-3 border-t border-slate-200 space-y-2.5">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">3. 料理写真の表示スタイル</label>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5 text-xs">
@@ -279,7 +241,6 @@
             </div>
           </div>
 
-          <!-- Instagram・LINE等のQRコード自動挿入 -->
           <div class="pt-3 border-t border-slate-200 space-y-2.5">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">4. SNS・予約QRコード自動挿入</label>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5 text-xs">
@@ -293,18 +254,13 @@
           </div>
         </div>
 
-        <!-- ===== TAB 2: 細かい調整＆一括価格改定 ===== -->
+        <!-- TAB 2: 調整・価格 -->
         <div id="spanel-tune" class="hidden space-y-5">
-          <!-- 用紙＆レイアウト -->
           <div class="space-y-3">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">用紙サイズ・レイアウト</label>
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              <button onclick="updateSetting('orientation', 'landscape')" id="btn-ori-landscape" class="py-2 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition">
-                <i class="fa-regular fa-file-lines fa-rotate-90 mr-1"></i> A4 横（2段組）
-              </button>
-              <button onclick="updateSetting('orientation', 'portrait')" id="btn-ori-portrait" class="py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition">
-                <i class="fa-regular fa-file-lines mr-1"></i> A4 縦（1〜2段）
-              </button>
+              <button onclick="updateSetting('orientation', 'landscape')" id="btn-ori-landscape" class="py-2 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition"><i class="fa-regular fa-file-lines fa-rotate-90 mr-1"></i> A4 横（2段組）</button>
+              <button onclick="updateSetting('orientation', 'portrait')" id="btn-ori-portrait" class="py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition"><i class="fa-regular fa-file-lines mr-1"></i> A4 縦（1〜2段）</button>
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
               <button onclick="updateSetting('columns', 2)" id="btn-col-2" class="py-1.5 px-3 rounded-lg border border-slate-300 bg-white transition">2段組レイアウト</button>
@@ -312,17 +268,12 @@
             </div>
           </div>
 
-          <!-- フォント・文字サイズ・行間・カラー -->
           <div class="pt-3 border-t border-slate-200 space-y-3">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">フォント・文字サイズ・カラー</label>
-              <button onclick="resetColorsAndFontToTheme()" class="text-[11px] font-bold text-slate-500 hover:text-amber-600 transition" title="フォントと色を現在のデザイン初期値に戻す">
-                <i class="fa-solid fa-rotate-left mr-0.5"></i>初期値に戻す
-              </button>
+              <button onclick="resetColorsAndFontToTheme()" class="text-[11px] font-bold text-slate-500 hover:text-amber-600 transition"><i class="fa-solid fa-rotate-left mr-0.5"></i>初期値に戻す</button>
             </div>
-
             <div class="space-y-2.5 text-xs">
-              <!-- ページ全体のフォント選択 -->
               <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1">
                 <span class="font-bold text-slate-700 block"><i class="fa-solid fa-font text-amber-500 mr-1"></i>ページ全体のフォント</span>
                 <select id="select-font-family" onchange="updateSetting('fontFamily', this.value)" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white text-xs font-medium">
@@ -335,24 +286,14 @@
                   <option value="yomogi">手書き風（黒板・バル・手作り感）</option>
                 </select>
               </div>
-
               <div>
-                <div class="flex justify-between mb-1">
-                  <span>文字サイズ</span>
-                  <span id="val-font-scale" class="font-bold text-amber-600">100%</span>
-                </div>
+                <div class="flex justify-between mb-1"><span>文字サイズ</span><span id="val-font-scale" class="font-bold text-amber-600">100%</span></div>
                 <input type="range" id="range-font-scale" min="75" max="130" value="100" oninput="updateSetting('fontScale', Number(this.value))" class="w-full accent-amber-500">
               </div>
-
               <div>
-                <div class="flex justify-between mb-1">
-                  <span>行間・余白</span>
-                  <span id="val-spacing" class="font-bold text-amber-600">標準</span>
-                </div>
+                <div class="flex justify-between mb-1"><span>行間・余白</span><span id="val-spacing" class="font-bold text-amber-600">標準</span></div>
                 <input type="range" id="range-spacing" min="1" max="5" value="3" oninput="updateSetting('spacing', Number(this.value))" class="w-full accent-amber-500">
               </div>
-
-              <!-- 3色カラーピッカー（文字色・アクセント色・背景色） -->
               <div class="grid grid-cols-3 gap-2 pt-1">
                 <label class="flex flex-col items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 cursor-pointer hover:border-amber-400 transition">
                   <span class="text-[11px] font-bold text-slate-600">文字色</span>
@@ -370,20 +311,16 @@
             </div>
           </div>
 
-          <!-- 表示項目＆税表示切替 -->
           <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">表示オプション・税表示</label>
             <label class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
-              <span>メニュー番号を表示</span>
-              <input type="checkbox" id="chk-show-num" onchange="updateSetting('showNumbers', this.checked)" class="accent-amber-500 w-4 h-4">
+              <span>メニュー番号を表示</span><input type="checkbox" id="chk-show-num" onchange="updateSetting('showNumbers', this.checked)" class="accent-amber-500 w-4 h-4">
             </label>
             <label class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
-              <span>外国語名・外国語説明を表示</span>
-              <input type="checkbox" id="chk-show-en" onchange="updateSetting('showEnglish', this.checked)" class="accent-amber-500 w-4 h-4">
+              <span>外国語名・外国語説明を表示</span><input type="checkbox" id="chk-show-en" onchange="updateSetting('showEnglish', this.checked)" class="accent-amber-500 w-4 h-4">
             </label>
             <label class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
-              <span>アレルゲン・自由タグを表示</span>
-              <input type="checkbox" id="chk-show-allergens" onchange="updateSetting('showAllergens', this.checked)" class="accent-amber-500 w-4 h-4">
+              <span>アレルゲン・自由タグを表示</span><input type="checkbox" id="chk-show-allergens" onchange="updateSetting('showAllergens', this.checked)" class="accent-amber-500 w-4 h-4">
             </label>
             <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5">
               <span class="font-bold text-slate-700 block">価格の税表示モード</span>
@@ -399,11 +336,8 @@
             </div>
           </div>
 
-          <!-- 一括価格改定ツール -->
           <div class="pt-3 border-t border-slate-200 space-y-2.5">
-            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">
-              <i class="fa-solid fa-yen-sign text-amber-500 mr-1"></i>全品一括 価格改定ツール
-            </label>
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block"><i class="fa-solid fa-yen-sign text-amber-500 mr-1"></i>全品一括 価格改定ツール</label>
             <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2.5 text-xs">
               <div class="flex items-center gap-2">
                 <select id="bulk-price-type" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold">
@@ -412,16 +346,14 @@
                   <option value="pct">一律 ＋％（10円単位丸め）</option>
                 </select>
                 <input type="number" id="bulk-price-val" value="50" min="1" class="w-20 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-right font-bold">
-                <button onclick="applyBulkPriceChange()" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition">
-                  一括適用
-                </button>
+                <button onclick="applyBulkPriceChange()" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition">一括適用</button>
               </div>
               <p class="text-[11px] text-amber-900/80">※値上げや消費税改定時に全品目の価格を一括更新できます。</p>
             </div>
           </div>
         </div>
 
-        <!-- ===== TAB 3: 品目＆料理写真＆並び替え・アレルギー・自動英訳 ===== -->
+        <!-- TAB 3: 品目・写真 -->
         <div id="spanel-items" class="hidden space-y-3">
           <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
             <label class="flex items-center gap-2 cursor-pointer font-bold text-indigo-950">
@@ -430,21 +362,15 @@
             </label>
             <span id="auto-en-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200">辞書アシスト</span>
           </div>
-
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-500">
-              <i class="fa-solid fa-grip-vertical text-amber-500 mr-1"></i>ドラッグまたは▲▼で上下並び替え
-            </span>
-            <button onclick="addNewCategory()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition shrink-0">
-              ＋ カテゴリー追加
-            </button>
+            <span class="text-[11px] font-bold text-slate-500"><i class="fa-solid fa-grip-vertical text-amber-500 mr-1"></i>ドラッグまたは▲▼で上下並び替え</span>
+            <button onclick="addNewCategory()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition shrink-0">＋ カテゴリー追加</button>
           </div>
           <div id="items-editor-container" class="space-y-4"></div>
         </div>
 
-        <!-- ===== TAB 4: AI読込・業種別サンプル・多言語翻訳 ===== -->
+        <!-- TAB 4: AI読込・翻訳 -->
         <div id="spanel-scan" class="hidden space-y-5">
-          <!-- 1. 写真AI自動読込 -->
           <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-4 text-center space-y-3">
             <i class="fa-solid fa-camera-retro text-2xl text-amber-500"></i>
             <div>
@@ -463,7 +389,6 @@
             </div>
           </div>
 
-          <!-- 2. 業種別サンプルメニュー（8業種） -->
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
             <div>
               <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-store text-amber-500 mr-1.5"></i>2. 業種別サンプルメニューを読み込む（全8業種）</p>
@@ -472,7 +397,6 @@
             <div id="sample-presets-grid" class="grid grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- 3. インバウンド向け多言語一括AI翻訳 -->
           <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-3">
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-language text-indigo-600 text-lg"></i>
@@ -481,55 +405,50 @@
                 <p class="text-[11px] text-indigo-800/80">現在のメニュー全品目を指定言語へ一括翻訳し、外国語欄に自動反映します。</p>
               </div>
             </div>
-
             <div class="space-y-2 text-xs">
               <select id="translate-target-lang" class="w-full border border-indigo-300 rounded-lg px-3 py-2 bg-white font-bold text-slate-700">
                 <option value="English">英語（English）に一括翻訳</option>
                 <option value="Simplified Chinese">中国語・簡体字（简体中文）に一括翻訳</option>
                 <option value="Korean">韓国語（한국어）に一括翻訳</option>
               </select>
-
               <label class="flex items-center gap-2 cursor-pointer text-[11px] text-indigo-900">
                 <input type="checkbox" id="chk-translate-dup" checked class="accent-indigo-600 w-3.5 h-3.5">
                 <span>元のメニューを残すため、複製してから翻訳する</span>
               </label>
-
               <button onclick="runAiTranslateMenu()" id="btn-run-translate" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-lg shadow transition">
                 <i class="fa-solid fa-globe mr-1.5"></i> AIで全品目を一括翻訳する
               </button>
             </div>
           </div>
 
-          <!-- APIキー未設定時の注意書き -->
           <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-[11px] text-slate-600 space-y-1.5">
             <div class="font-bold text-slate-800 flex items-center justify-between">
               <span><i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>APIキーなしでも基本機能はすべて使えます</span>
               <button onclick="openSettingsModal()" class="text-indigo-600 hover:underline font-bold">API設定</button>
             </div>
-            <p><strong>使える機能：</strong>14業態着せ替え、全体フォント＆文字色変更、ドラッグ並び替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ（追加・削除）、辞書アシスト英訳、一括価格改定、税表示切替、ChefCost連携、A4印刷、自動保存＆JSONバックアップ</p>
+            <p><strong>使える機能：</strong>14業態着せ替え、全体フォント＆文字色変更、ドラッグ並び替え、8業種サンプル、料理写真＆ロゴ・QR挿入、アレルギー＆自由タグ、辞書アシスト英訳、一括価格改定、ChefCost連携（直接引用＆JSON）、A4印刷、自動保存＆バックアップ</p>
             <p><strong>APIキーが必要：</strong>既存メニュー写真からのAI自動抽出、高精度なAI自動英訳＆多言語一括翻訳（<code>gemini-3.8-flash</code> ＋ 混雑時 <code>gemini-3.5-flash-lite</code> 自動切替）</p>
           </div>
         </div>
 
       </div>
 
-      <!-- ==================== 控えめなPR枠（印刷非表示） ==================== -->
+      <!-- 控えめなシリーズ連携フッター枠（印刷非表示） -->
       <div class="border-t border-slate-200 bg-slate-50/90 px-3.5 py-2 shrink-0 no-print">
         <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 shrink-0">PR</span>
-            <span class="truncate">飲食店向けツール：原価計算は <strong>ChefCost AI</strong> と連携して時短管理</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 shrink-0">連携</span>
+            <span class="truncate">原価計算 <strong>ChefCost AI</strong> と同ブラウザで直接連携</span>
           </div>
-          <a href="https://kazu583.github.io/ChefCost-AI/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800 font-bold whitespace-nowrap shrink-0">
-            開く <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-          </a>
+          <button onclick="openChefCostImportModal()" class="text-indigo-600 hover:text-indigo-800 font-bold whitespace-nowrap shrink-0">
+            引用する <i class="fa-solid fa-bolt text-[9px]"></i>
+          </button>
         </div>
       </div>
     </aside>
 
     <!-- 右メインエリア：リアルタイムプレビュー -->
     <main id="preview-stage" class="flex-1 bg-slate-200/80 overflow-auto p-4 sm:p-8 flex flex-col items-center">
-      <!-- ズームコントロール -->
       <div class="no-print mb-4 flex items-center gap-2 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm border border-slate-300 text-xs">
         <button onclick="changeZoom(-10)" class="w-6 h-6 rounded-full hover:bg-slate-100"><i class="fa-solid fa-minus"></i></button>
         <span id="zoom-label" class="font-bold w-12 text-center">70%</span>
@@ -537,8 +456,6 @@
         <span class="text-slate-300">|</span>
         <button onclick="fitZoom()" class="text-slate-600 hover:text-slate-900 font-bold px-1.5">画面に合わせる</button>
       </div>
-
-      <!-- スケールラッパー -->
       <div id="preview-scale-wrap" class="origin-top transition-transform duration-150">
         <div id="menu-paper" class="menu-paper landscape"></div>
       </div>
@@ -554,14 +471,12 @@
           <i class="fa-solid fa-link text-amber-400"></i>
           <h3 class="text-base font-bold">ChefCost AI データ連携（メニュー自動生成）</h3>
         </div>
-        <button onclick="closeChefCostImportModal()" class="text-indigo-200 hover:text-white text-xl px-2">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="closeChefCostImportModal()" class="text-indigo-200 hover:text-white text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="p-6 space-y-4 text-xs text-slate-600">
         <p class="leading-relaxed">
-          <strong>ChefCost AI</strong> から書き出したバックアップファイル（<code>chefcost_backup_xxxx.json</code>）を読み込むと、登録済みのグランドメニューから<strong>料理名・販売価格・料理写真</strong>をそのまま取り込んでメニュー表を自動作成します。
+          <strong>ChefCost AI</strong> に登録済みのグランドメニューから、<strong>料理名・販売価格・料理写真・原価率メモ</strong>をそのまま取り込んでメニュー表を自動作成します。
         </p>
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
@@ -572,7 +487,6 @@
               <option value="as_is">税抜価格のまま取り込む</option>
             </select>
           </div>
-
           <div>
             <label class="font-bold text-slate-700 block mb-1">2. 取り込み先</label>
             <select id="cc-target-mode" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white text-xs font-medium">
@@ -580,19 +494,41 @@
               <option value="append">現在開いているメニュー表にカテゴリーを追加する</option>
             </select>
           </div>
-
           <label class="flex items-center gap-2 cursor-pointer pt-1">
             <input type="checkbox" id="cc-include-photos" checked class="accent-indigo-600 w-4 h-4">
             <span class="font-medium text-slate-700">レシピに登録されている完成写真も一緒に取り込む</span>
           </label>
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="closeChefCostImportModal()" class="px-4 py-2 border border-slate-300 rounded-lg font-bold text-slate-600 hover:bg-slate-50">閉じる</button>
-          <label class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow cursor-pointer transition inline-flex items-center">
-            <i class="fa-solid fa-file-import mr-1.5"></i> ChefCostのJSONファイルを選択
+        <!-- 方法A：同ブラウザ localStorage 直接引用 -->
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-emerald-950 flex items-center">
+              <i class="fa-solid fa-bolt text-emerald-600 mr-1.5"></i>方法A：同じブラウザからワンクリック直接引用
+            </span>
+            <span id="cc-local-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">確認中...</span>
+          </div>
+          <p id="cc-local-summary-text" class="text-[11px] text-emerald-900/80 leading-relaxed"></p>
+          <button id="btn-cc-local-import" onclick="importFromChefCostLocalStorage()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold text-xs rounded-lg shadow transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>ChefCost AI のデータを今すぐ自動引用する</span>
+          </button>
+        </div>
+
+        <!-- 方法B：JSON読み込み -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-slate-700">方法B：JSONバックアップファイルから読み込む</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">別端末・別ブラウザの <code>chefcost_backup_xxxx.json</code> を使う場合はこちら</div>
+          </div>
+          <label class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow cursor-pointer transition inline-flex items-center shrink-0">
+            <i class="fa-solid fa-file-import mr-1.5"></i> JSONファイルを選択
             <input type="file" accept=".json" class="hidden" onchange="importFromChefCostJson(event)">
           </label>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button onclick="closeChefCostImportModal()" class="px-4 py-2 border border-slate-300 rounded-lg font-bold text-slate-600 hover:bg-slate-50">閉じる</button>
         </div>
       </div>
     </div>
@@ -606,18 +542,13 @@
           <i class="fa-solid fa-shield-halved text-amber-400"></i>
           <h3 class="text-base font-bold">データ管理・バックアップ・PIN暗号化API設定</h3>
         </div>
-        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white text-xl px-2">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="p-6 space-y-5 text-sm">
-        <!-- 1. Gemini APIキー PIN暗号化 -->
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-bold text-slate-800 flex items-center">
-              <i class="fa-solid fa-lock text-amber-500 mr-2"></i>1. Gemini APIキー設定（PINによるAES暗号化）
-            </h4>
+            <h4 class="font-bold text-slate-800 flex items-center"><i class="fa-solid fa-lock text-amber-500 mr-2"></i>1. Gemini APIキー設定（PINによるAES暗号化）</h4>
             <span id="api-key-status" class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-600">未設定</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
@@ -625,7 +556,6 @@
             使用モデル：<code>gemini-3.8-flash</code>（混雑時は <code>gemini-3.5-flash-lite</code> へ自動切替・ChefCost AI同一仕様）
           </p>
 
-          <!-- ロック中 -->
           <div id="api-locked-panel" class="hidden bg-amber-50 border border-amber-300 rounded-lg p-3 space-y-2">
             <p class="text-xs font-bold text-amber-900">暗号化されたAPIキーが保護されています。PINでロック解除してください。</p>
             <div class="flex flex-wrap gap-2">
@@ -635,7 +565,6 @@
             </div>
           </div>
 
-          <!-- ロック解除中 -->
           <div id="api-unlocked-panel" class="hidden bg-emerald-50 border border-emerald-300 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>ロック解除中（写真AI読込・自動英訳・多言語翻訳が有効）</span>
             <div class="flex gap-2">
@@ -644,7 +573,6 @@
             </div>
           </div>
 
-          <!-- 新規登録 -->
           <div id="api-setup-panel" class="space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <input type="password" id="gemini-api-key-input" placeholder="AIzaSy... から始まるGemini APIキー" class="sm:col-span-7 text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white font-mono">
@@ -658,23 +586,16 @@
           </div>
         </div>
 
-        <!-- 2. バックアップ書き出し・復元 -->
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-          <h4 class="font-bold text-slate-800 flex items-center">
-            <i class="fa-solid fa-file-export text-indigo-600 mr-2"></i>2. 全メニューデータのバックアップ・復元
-          </h4>
+          <h4 class="font-bold text-slate-800 flex items-center"><i class="fa-solid fa-file-export text-indigo-600 mr-2"></i>2. 全メニューデータのバックアップ・復元</h4>
           <p class="text-xs text-slate-500">作成済みの全メニュー表（料理写真・ロゴ・QR・自由タグ・フォント設定含む）をJSONファイルとして保存・別端末へ復元できます（※APIキーは含まれません）。</p>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportBackupJson()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg">
-              <i class="fa-solid fa-download mr-1.5"></i>バックアップ保存 (.json)
-            </button>
+            <button onclick="exportBackupJson()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg"><i class="fa-solid fa-download mr-1.5"></i>バックアップ保存 (.json)</button>
             <label class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-lg cursor-pointer">
               <i class="fa-solid fa-upload mr-1.5"></i>バックアップ復元
               <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)">
             </label>
-            <button onclick="resetToDefaultData()" class="px-3 py-2 border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold text-xs rounded-lg ml-auto">
-              初期サンプルに戻す
-            </button>
+            <button onclick="resetToDefaultData()" class="px-3 py-2 border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold text-xs rounded-lg ml-auto">初期サンプルに戻す</button>
           </div>
         </div>
       </div>
@@ -682,42 +603,46 @@
   </div>
 
   <script>
-    // ====== 0. Gemini モデル設定（ChefCost AI と同一仕様） ======
+    // ====== 0. シリーズURL設定＆Geminiモデル設定 ======
+    const SERIES_URLS = {
+      chefcost: 'https://kazu583.github.io/ChefCost-AI/',
+      menucraft: 'https://kazu583.github.io/MenuCraft-AI-PRO/',
+      shiftcraft: 'https://kazu583.github.io/ShiftCraft/',
+      profitcraft: 'https://kazu583.github.io/ProfitCraft/'
+    };
+
+    const CHEFCOST_LS_RECIPES_KEY = 'chefcost_recipes_v1';
+    const CHEFCOST_LS_SUMMARY_KEY = 'chefcost_summary_v1';
+
     const GEMINI_MODEL_PRIMARY = 'gemini-3.8-flash';
     const GEMINI_MODEL_FALLBACK = 'gemini-3.5-flash-lite';
+
+    function applySeriesNavUrls() {
+      [['nav-chefcost', SERIES_URLS.chefcost], ['nav-menucraft', SERIES_URLS.menucraft], ['nav-shiftcraft', SERIES_URLS.shiftcraft], ['nav-profitcraft', SERIES_URLS.profitcraft]]
+        .forEach(([id, url]) => { const el = document.getElementById(id); if (el && url) el.href = url; });
+    }
 
     async function callGeminiWithFallback(apiKey, parts, onStatusUpdate) {
       const executeCall = async (modelName) => {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
+          body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } })
         });
-        if (!res.ok) {
-          const err = new Error(`HTTP ${res.status}`);
-          err.status = res.status;
-          throw err;
-        }
+        if (!res.ok) { const err = new Error(`HTTP ${res.status}`); err.status = res.status; throw err; }
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!text) throw new Error('EMPTY_RESPONSE');
         return JSON.parse(text);
       };
-
       const isOverloaded = (e) => e && (e.status === 503 || e.status === 429);
-
-      try {
-        return await executeCall(GEMINI_MODEL_PRIMARY);
-      } catch (err1) {
+      try { return await executeCall(GEMINI_MODEL_PRIMARY); }
+      catch (err1) {
         if (isOverloaded(err1)) {
           if (onStatusUpdate) onStatusUpdate('混雑中・2秒後に再試行中...');
           await new Promise(r => setTimeout(r, 2000));
-          try {
-            return await executeCall(GEMINI_MODEL_PRIMARY);
-          } catch (err2) {
+          try { return await executeCall(GEMINI_MODEL_PRIMARY); }
+          catch (err2) {
             if (isOverloaded(err2)) {
               if (onStatusUpdate) onStatusUpdate('軽量モデルへ自動切替中...');
               return await executeCall(GEMINI_MODEL_FALLBACK);
@@ -729,7 +654,7 @@
       }
     }
 
-    // ====== 1. 14業態デザインテンプレート定義 ======
+    // ====== 1. 14業態デザインテンプレート ======
     const TEMPLATES = [
       { id: 'napoli',     group: 'western', name: 'クラシック・ナポリ', desc: '石窯ピッツァ・王道',     bg: '#faf7f2', text: '#1f2937', accent: '#991b1b', muted: '#6b7280', border: '#d6d3d1', preview: 'linear-gradient(135deg,#faf7f2 60%,#991b1b 60%)' },
       { id: 'french',     group: 'western', name: 'フレンチ・ビストロ', desc: 'ネイビー＆ゴールド装飾', bg: '#fcfbf7', text: '#1e293b', accent: '#1e3a5f', muted: '#64748b', border: '#cbd5e1', preview: 'linear-gradient(135deg,#fcfbf7 60%,#1e3a5f 60%)' },
@@ -755,65 +680,50 @@
     ];
 
     const ALLERGENS = [
-      { id: 'egg',    label: '卵',   en: 'Egg' },
-      { id: 'milk',   label: '乳',   en: 'Milk' },
-      { id: 'wheat',  label: '小麦', en: 'Wheat' },
-      { id: 'shrimp', label: 'えび', en: 'Shrimp' },
-      { id: 'crab',   label: 'かに', en: 'Crab' },
-      { id: 'soba',   label: 'そば', en: 'Buckwheat' },
-      { id: 'peanut', label: '落花生', en: 'Peanut' },
-      { id: 'walnut', label: 'くるみ', en: 'Walnut' }
+      { id: 'egg', label: '卵' }, { id: 'milk', label: '乳' }, { id: 'wheat', label: '小麦' }, { id: 'shrimp', label: 'えび' },
+      { id: 'crab', label: 'かに' }, { id: 'soba', label: 'そば' }, { id: 'peanut', label: '落花生' }, { id: 'walnut', label: 'くるみ' }
     ];
 
     const JA_EN_DICT = [
-      ['トマトソース', 'Tomato Sauce'], ['フレッシュトマト', 'Fresh Tomato'], ['ミニトマト', 'Cherry Tomato'],
-      ['水牛モッツァレラ', 'Buffalo Mozzarella'], ['燻製モッツァレラ', 'Smoked Mozzarella'], ['モッツァレラ', 'Mozzarella'],
-      ['パルミジャーノ', 'Parmigiano'], ['リコッタチーズ', 'Ricotta Cheese'], ['ゴルゴンゾーラ', 'Gorgonzola'],
-      ['クリームチーズ', 'Cream Cheese'], ['チーズ', 'Cheese'], ['バジル', 'Basil'], ['ルッコラ', 'Arugula'],
-      ['生ハム', 'Prosciutto'], ['辛口サラミ', 'Spicy Salami'], ['サラミ', 'Salami'], ['ベーコン', 'Bacon'], ['ハム', 'Ham'],
-      ['自家製ソーセージ', 'Homemade Sausage'], ['ソーセージ', 'Sausage'], ['アンチョビ', 'Anchovy'],
-      ['オリーブ', 'Olive'], ['ケッパー', 'Caper'], ['ニンニク', 'Garlic'], ['にんにく', 'Garlic'],
-      ['オレガノ', 'Oregano'], ['黒コショウ', 'Black Pepper'], ['黒胡椒', 'Black Pepper'], ['唐辛子', 'Chili Pepper'],
-      ['キノコ', 'Mushroom'], ['きのこ', 'Mushroom'], ['トリュフ', 'Truffle'], ['玉ねぎ', 'Onion'], ['タマネギ', 'Onion'], ['オニオン', 'Onion'],
-      ['エビ', 'Shrimp'], ['海老', 'Shrimp'], ['カニ', 'Crab'], ['ホタテ', 'Scallop'], ['サーモン', 'Salmon'], ['マグロ', 'Tuna'], ['ツナ', 'Tuna'],
-      ['黒毛和牛', 'Kuroge Wagyu Beef'], ['和牛', 'Wagyu Beef'], ['サーロイン', 'Sirloin'], ['リブロース', 'Ribeye'], ['ヒレ', 'Tenderloin'],
-      ['牛肉', 'Beef'], ['豚バラ', 'Pork Belly'], ['豚肉', 'Pork'], ['鶏もも', 'Chicken Thigh'], ['鶏肉', 'Chicken'], ['鴨肉', 'Duck'],
-      ['卵', 'Egg'], ['半熟卵', 'Soft-Boiled Egg'], ['生クリーム', 'Fresh Cream'], ['バター', 'Butter'], ['ハチミツ', 'Honey'], ['はちみつ', 'Honey'],
-      ['十割そば', '100% Buckwheat Soba'], ['二八そば', '80/20 Buckwheat Soba'], ['天ぷら', 'Tempura'], ['ざるそば', 'Chilled Soba'],
-      ['だし', 'Dashi Broth'], ['出汁', 'Dashi Broth'], ['醤油', 'Soy Sauce'], ['味噌', 'Miso'], ['わさび', 'Wasabi'], ['ねぎ', 'Green Onion'], ['ネギ', 'Green Onion'],
-      ['生姜', 'Ginger'], ['山椒', 'Sansho Pepper'], ['花椒', 'Sichuan Pepper'], ['ラー油', 'Chili Oil'], ['ゴマ', 'Sesame'], ['胡麻', 'Sesame'],
-      ['麻婆豆腐', 'Mapo Tofu'], ['餃子', 'Gyoza Dumplings'], ['炒飯', 'Fried Rice'], ['小籠包', 'Xiaolongbao'], ['エビチリ', 'Chili Shrimp'],
-      ['クロワッサン', 'Croissant'], ['バゲット', 'Baguette'], ['食パン', 'Sliced Bread'], ['あんぱん', 'Sweet Red Bean Bun'], ['カレーパン', 'Curry Bread'],
-      ['メロンパン', 'Melonpan'], ['フランス産', 'French'], ['北海道産', 'Hokkaido'], ['国産', 'Domestic'], ['自家製', 'Homemade'],
-      ['熟成', 'Aged'], ['炭火焼き', 'Charcoal-Grilled'], ['薪窯', 'Wood-Fired'], ['季節の野菜', 'Seasonal Vegetables'], ['季節のフルーツ', 'Seasonal Fruits'],
-      ['赤ワインソース', 'Red Wine Sauce'], ['デミグラスソース', 'Demi-Glace Sauce'], ['サラダ', 'Salad'], ['スープ', 'Soup'],
-      ['ドリンク付き', 'with Drink'], ['大盛り無料', 'Free Large Portion'], ['数量限定', 'Limited Quantity'],
-      ['チーズなし', 'No Cheese'], ['辛口', 'Spicy'], ['濃厚', 'Rich'], ['さっぱり', 'Refreshing'], ['香ばしい', 'Aromatic']
+      ['トマトソース','Tomato Sauce'],['フレッシュトマト','Fresh Tomato'],['ミニトマト','Cherry Tomato'],['水牛モッツァレラ','Buffalo Mozzarella'],
+      ['燻製モッツァレラ','Smoked Mozzarella'],['モッツァレラ','Mozzarella'],['パルミジャーノ','Parmigiano'],['リコッタチーズ','Ricotta Cheese'],
+      ['ゴルゴンゾーラ','Gorgonzola'],['クリームチーズ','Cream Cheese'],['チーズ','Cheese'],['バジル','Basil'],['ルッコラ','Arugula'],
+      ['生ハム','Prosciutto'],['辛口サラミ','Spicy Salami'],['サラミ','Salami'],['ベーコン','Bacon'],['ハム','Ham'],['自家製ソーセージ','Homemade Sausage'],
+      ['ソーセージ','Sausage'],['アンチョビ','Anchovy'],['オリーブ','Olive'],['ケッパー','Caper'],['ニンニク','Garlic'],['にんにく','Garlic'],
+      ['オレガノ','Oregano'],['黒コショウ','Black Pepper'],['黒胡椒','Black Pepper'],['唐辛子','Chili Pepper'],['キノコ','Mushroom'],['きのこ','Mushroom'],
+      ['トリュフ','Truffle'],['玉ねぎ','Onion'],['タマネギ','Onion'],['オニオン','Onion'],['エビ','Shrimp'],['海老','Shrimp'],['カニ','Crab'],
+      ['ホタテ','Scallop'],['サーモン','Salmon'],['マグロ','Tuna'],['ツナ','Tuna'],['黒毛和牛','Kuroge Wagyu Beef'],['和牛','Wagyu Beef'],
+      ['サーロイン','Sirloin'],['リブロース','Ribeye'],['ヒレ','Tenderloin'],['牛肉','Beef'],['豚バラ','Pork Belly'],['豚肉','Pork'],
+      ['鶏もも','Chicken Thigh'],['鶏肉','Chicken'],['鴨肉','Duck'],['卵','Egg'],['半熟卵','Soft-Boiled Egg'],['生クリーム','Fresh Cream'],
+      ['バター','Butter'],['ハチミツ','Honey'],['はちみつ','Honey'],['十割そば','100% Buckwheat Soba'],['二八そば','80/20 Buckwheat Soba'],
+      ['天ぷら','Tempura'],['ざるそば','Chilled Soba'],['だし','Dashi Broth'],['出汁','Dashi Broth'],['醤油','Soy Sauce'],['味噌','Miso'],
+      ['わさび','Wasabi'],['ねぎ','Green Onion'],['ネギ','Green Onion'],['生姜','Ginger'],['山椒','Sansho Pepper'],['花椒','Sichuan Pepper'],
+      ['ラー油','Chili Oil'],['ゴマ','Sesame'],['胡麻','Sesame'],['麻婆豆腐','Mapo Tofu'],['餃子','Gyoza Dumplings'],['炒飯','Fried Rice'],
+      ['小籠包','Xiaolongbao'],['エビチリ','Chili Shrimp'],['クロワッサン','Croissant'],['バゲット','Baguette'],['食パン','Sliced Bread'],
+      ['あんぱん','Sweet Red Bean Bun'],['カレーパン','Curry Bread'],['メロンパン','Melonpan'],['フランス産','French'],['北海道産','Hokkaido'],
+      ['国産','Domestic'],['自家製','Homemade'],['熟成','Aged'],['炭火焼き','Charcoal-Grilled'],['薪窯','Wood-Fired'],['季節の野菜','Seasonal Vegetables'],
+      ['赤ワインソース','Red Wine Sauce'],['デミグラスソース','Demi-Glace Sauce'],['サラダ','Salad'],['スープ','Soup'],['ドリンク付き','with Drink'],
+      ['大盛り無料','Free Large Portion'],['数量限定','Limited Quantity'],['チーズなし','No Cheese'],['辛口','Spicy'],['濃厚','Rich']
     ];
 
     function offlineTranslateToEn(jaText) {
       let s = (jaText || '').trim();
       if (!s) return '';
       const matched = [];
-      JA_EN_DICT.forEach(([ja, en]) => {
-        if (s.includes(ja)) {
-          matched.push(en);
-          s = s.replaceAll(ja, '');
-        }
-      });
+      JA_EN_DICT.forEach(([ja, en]) => { if (s.includes(ja)) { matched.push(en); s = s.replaceAll(ja, ''); } });
       return matched.length > 0 ? matched.join(', ') : '';
     }
 
-    // ====== 2. 8業種サンプルメニュープリセット ======
+    // ====== 2. 8業種サンプルメニュー ======
     const SAMPLE_PRESETS = [
-      { key: 'pizza',    icon: '🍕', label: 'ピッツァ',     sub: 'ナポリ29品', tpl: 'napoli' },
-      { key: 'french',   icon: '🍷', label: 'フレンチ',     sub: 'ビストロ',   tpl: 'french' },
-      { key: 'bakery',   icon: '🥐', label: 'パン屋',       sub: 'ベーカリー', tpl: 'bakery' },
-      { key: 'steak',    icon: '🥩', label: 'ステーキ',     sub: 'グリル＆肉', tpl: 'steak' },
-      { key: 'chinese',  icon: '🥟', label: '中華料理',     sub: '本格・点心', tpl: 'chinese' },
-      { key: 'soba',     icon: '🥢', label: '蕎麦屋',       sub: '手打ち蕎麦', tpl: 'soba' },
-      { key: 'cafe',     icon: '☕', label: 'カフェ',       sub: '珈琲＆軽食', tpl: 'cafe' },
-      { key: 'izakaya',  icon: '🍺', label: '居酒屋',       sub: '酒場＆焼鳥', tpl: 'izakaya' }
+      { key: 'pizza',   icon: '🍕', label: 'ピッツァ', sub: 'ナポリ29品', tpl: 'napoli' },
+      { key: 'french',  icon: '🍷', label: 'フレンチ', sub: 'ビストロ',   tpl: 'french' },
+      { key: 'bakery',  icon: '🥐', label: 'パン屋',   sub: 'ベーカリー', tpl: 'bakery' },
+      { key: 'steak',   icon: '🥩', label: 'ステーキ', sub: 'グリル＆肉', tpl: 'steak' },
+      { key: 'chinese', icon: '🥟', label: '中華料理', sub: '本格・点心', tpl: 'chinese' },
+      { key: 'soba',    icon: '🥢', label: '蕎麦屋',   sub: '手打ち蕎麦', tpl: 'soba' },
+      { key: 'cafe',    icon: '☕', label: 'カフェ',   sub: '珈琲＆軽食', tpl: 'cafe' },
+      { key: 'izakaya', icon: '🍺', label: '居酒屋',   sub: '酒場＆焼鳥', tpl: 'izakaya' }
     ];
 
     function makeItem(id, num, name, nameEn, descJa, descEn, price, badges = [], allergens = [], customTags = []) {
@@ -872,7 +782,7 @@
 
       if (key === 'steak') return {
         id: 'doc-st-' + Date.now(), docName: 'ステーキハウス グリルメニュー', shopTitle: 'IRON & FLAME STEAKHOUSE', shopSubtitle: 'CHARCOAL GRILLED AGED BEEF',
-        shopLogo: '', qrUrl: '', qrLabel: 'WEB予約はこちら', footerNote: '※焼き加減（レア・ミディアムレア・ミディアム・ウェルダン）をお選びください。価格は税込です。',
+        shopLogo: '', qrUrl: '', qrLabel: 'WEB予約はこちら', footerNote: '※焼き加減をお選びください。価格は税込です。',
         settings: baseSettings('portrait', 1),
         categories: [
           { id: 'c1', titleEn: 'SIGNATURE STEAKS', titleJa: '炭火熟成ステーキ', subtitleEn: 'Charcoal Grilled', column: 'left', items: [
@@ -883,14 +793,14 @@
           ]},
           { id: 'c2', titleEn: 'SIDES & SALADS', titleJa: 'サイド＆サラダ', subtitleEn: 'Sides', column: 'left', items: [
             makeItem('s5','','トリュフ香るマッシュポテト','Truffle Mashed Potatoes','滑らかな北海道産じゃがいもと黒トリュフオイル','Creamy Potatoes with Black Truffle Oil',780,[],['milk']),
-            makeItem('s6','','ロメインレタスのクラシックシーザーサラダ','Classic Caesar Salad','削りたてパルミジャーノと厚切りベーコン','Fresh Parmigiano & Thick-Cut Bacon',1080,[],['egg','milk','wheat'])
+            makeItem('s6','','クラシックシーザーサラダ','Classic Caesar Salad','削りたてパルミジャーノと厚切りベーコン','Fresh Parmigiano & Thick-Cut Bacon',1080,[],['egg','milk','wheat'])
           ]}
         ]
       };
 
       if (key === 'chinese') return {
         id: 'doc-ch-' + Date.now(), docName: '本格中華・点心メニュー', shopTitle: '龍鳳楼 - LONG FENG', shopSubtitle: 'AUTHENTIC SICHUAN & DIM SUM',
-        shopLogo: '', qrUrl: '', qrLabel: 'テイクアウト予約', footerNote: '※辛さの調整（控えめ・激辛）承ります。価格はすべて税込表記です。',
+        shopLogo: '', qrUrl: '', qrLabel: 'テイクアウト予約', footerNote: '※辛さの調整承ります。価格はすべて税込表記です。',
         settings: baseSettings('landscape', 2),
         categories: [
           { id: 'c1', titleEn: '名物料理', titleJa: '四川・一品料理', subtitleEn: 'Signature Dishes', column: 'left', items: [
@@ -926,7 +836,7 @@
 
       if (key === 'cafe') return {
         id: 'doc-cf-' + Date.now(), docName: 'カフェ・コーヒー＆ランチ', shopTitle: 'KNOT COFFEE & ROASTERY', shopSubtitle: 'SPECIALTY COFFEE & ALL-DAY CAFÉ',
-        shopLogo: '', qrUrl: '', qrLabel: '公式Instagram', footerNote: '※フードとセットでドリンク¥150引き。オーツミルク・ソイミルク変更＋¥80。',
+        shopLogo: '', qrUrl: '', qrLabel: '公式Instagram', footerNote: '※フードとセットでドリンク¥150引き。オーツミルク変更＋¥80。',
         settings: baseSettings('portrait', 1),
         categories: [
           { id: 'c1', titleEn: 'COFFEE & LATTE', titleJa: 'スペシャルティ珈琲', subtitleEn: 'Espresso & Pour Over', column: 'left', items: [
@@ -960,12 +870,9 @@
       };
     }
 
-    // 初期ピッツァメニュー（全29品目）
     function createDefaultPizzaDoc() {
       return {
-        id: 'doc-pizza-1',
-        docName: 'ピッツァ グランドメニュー',
-        shopTitle: '', shopSubtitle: '', shopLogo: '',
+        id: 'doc-pizza-1', docName: 'ピッツァ グランドメニュー', shopTitle: '', shopSubtitle: '', shopLogo: '',
         qrUrl: '', qrLabel: '公式Instagram',
         footerNote: '◆メニューは全て箱代・消費税込みの価格です。\n◆お電話でのご予約も承っております。',
         settings: {
@@ -1034,21 +941,10 @@
     const STORAGE_KEY_ENC_API = 'menucraft_encrypted_api_v1';
     const SESSION_KEY_UNLOCKED_API = 'menucraft_session_unlocked_api';
 
-    let menuDocs = [];
-    let activeDocId = '';
-    let customTagBank = ['グルテンフリー', 'ヴィーガン', '数量限定', '大盛り無料'];
-    let templateFilter = 'all';
-    let autoEnEnabled = true;
-    let currentZoom = 70;
-    let scanPhotoDataUrl = '';
-    let expandedItemId = null;
+    let menuDocs = [], activeDocId = '', customTagBank = ['グルテンフリー', 'ヴィーガン', '数量限定', '大盛り無料'];
+    let templateFilter = 'all', autoEnEnabled = true, currentZoom = 70, scanPhotoDataUrl = '', expandedItemId = null, dragState = null;
 
-    // ドラッグ＆ドロップ状態管理
-    let dragState = null;
-
-    function getActiveDoc() {
-      return menuDocs.find(d => d.id === activeDocId) || menuDocs[0];
-    }
+    function getActiveDoc() { return menuDocs.find(d => d.id === activeDocId) || menuDocs[0]; }
 
     function normalizeItem(it) {
       if (!Array.isArray(it.badges)) it.badges = it.badge ? [it.badge] : [];
@@ -1066,37 +962,29 @@
       return doc;
     }
 
-    // ====== 3. PIN暗号化（PBKDF2 + AES-GCM） ======
+    // ====== 3. PIN暗号化 ======
     function bufToBase64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
     function base64ToBuf(b64) { return Uint8Array.from(atob(b64), c => c.charCodeAt(0)); }
-
     async function deriveAesKeyFromPin(pin, saltBytes) {
       const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']);
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
-        baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-      );
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     }
-
     async function encryptApiKeyWithPin(plainApiKey, pin) {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
       const aesKey = await deriveAesKeyFromPin(pin, salt);
       const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(plainApiKey));
       return JSON.stringify({ salt: bufToBase64(salt), iv: bufToBase64(iv), cipher: bufToBase64(cipherBuf) });
     }
-
     async function decryptApiKeyWithPin(encJson, pin) {
       const p = JSON.parse(encJson);
       const aesKey = await deriveAesKeyFromPin(pin, base64ToBuf(p.salt));
       const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: base64ToBuf(p.iv) }, aesKey, base64ToBuf(p.cipher));
       return new TextDecoder().decode(plainBuf);
     }
-
     function getActiveApiKey() { return sessionStorage.getItem(SESSION_KEY_UNLOCKED_API) || ''; }
     function hasEncryptedApiKey() { return Boolean(localStorage.getItem(STORAGE_KEY_ENC_API)); }
 
-    // ====== 4. 画像自動軽量化 ======
+    // ====== 4. 画像軽量化 ======
     function compressImageFile(file, maxWidth = 480, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1108,19 +996,14 @@
             const canvas = document.createElement('canvas');
             canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-
     function compressLogoFile(file, maxWidth = 360) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1131,15 +1014,12 @@
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
             const canvas = document.createElement('canvas');
             canvas.width = w; canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/png'));
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
@@ -1152,41 +1032,26 @@
         menuDocs.forEach(normalizeDoc);
         activeDocId = localStorage.getItem(STORAGE_KEY_ACTIVE) || menuDocs[0].id;
         if (!menuDocs.some(d => d.id === activeDocId)) activeDocId = menuDocs[0].id;
-
         const savedTags = localStorage.getItem(STORAGE_KEY_CUSTOM_TAGS);
-        if (savedTags) {
-          const parsedTags = JSON.parse(savedTags);
-          if (Array.isArray(parsedTags)) customTagBank = parsedTags;
-        }
-      } catch (e) {
-        menuDocs = [createDefaultPizzaDoc()];
-        activeDocId = menuDocs[0].id;
-      }
+        if (savedTags) { const pt = JSON.parse(savedTags); if (Array.isArray(pt)) customTagBank = pt; }
+      } catch (e) { menuDocs = [createDefaultPizzaDoc()]; activeDocId = menuDocs[0].id; }
     }
-
     function saveToStorage() {
       try {
         localStorage.setItem(STORAGE_KEY_DOCS, JSON.stringify(menuDocs));
         localStorage.setItem(STORAGE_KEY_ACTIVE, activeDocId);
         localStorage.setItem(STORAGE_KEY_CUSTOM_TAGS, JSON.stringify(customTagBank));
-      } catch (e) {
-        alert('端末の保存容量が上限に近づいています。不要なメニューや写真を削除するか、JSONバックアップをご利用ください。');
-      }
+      } catch (e) { alert('端末の保存容量が上限に近づいています。不要なメニューや写真を削除するか、JSONバックアップをご利用ください。'); }
     }
 
     // ====== 6. 初期化＆ドキュメント管理 ======
     function initApp() {
+      applySeriesNavUrls();
       loadFromStorage();
       document.getElementById('chk-auto-en').checked = autoEnEnabled;
-      renderDocSelector();
-      renderTemplateGrid();
-      renderSamplePresetsGrid();
-      syncControlsFromDoc();
-      renderItemsEditor();
-      renderMenuPreview();
-      updateApiKeyBadge();
-      fitZoom();
-      window.addEventListener('resize', fitZoom);
+      renderDocSelector(); renderTemplateGrid(); renderSamplePresetsGrid();
+      syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview(); updateApiKeyBadge();
+      fitZoom(); window.addEventListener('resize', fitZoom);
     }
 
     function renderSamplePresetsGrid() {
@@ -1196,135 +1061,73 @@
         const btn = document.createElement('button');
         btn.onclick = () => loadSamplePreset(p.key);
         btn.className = 'text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 transition flex items-center gap-2';
-        btn.innerHTML = `
-          <span class="text-xl leading-none">${p.icon}</span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-800 truncate">${p.label}</div>
-            <div class="text-[10px] text-slate-500 truncate">${p.sub}</div>
-          </div>
-        `;
+        btn.innerHTML = `<span class="text-xl leading-none">${p.icon}</span><div class="min-w-0"><div class="text-xs font-bold text-slate-800 truncate">${p.label}</div><div class="text-[10px] text-slate-500 truncate">${p.sub}</div></div>`;
         grid.appendChild(btn);
       });
     }
 
     function loadSamplePreset(key) {
       const doc = normalizeDoc(buildPresetDoc(key));
-      menuDocs.push(doc);
-      activeDocId = doc.id;
-      expandedItemId = null;
-      saveToStorage();
-      renderDocSelector();
-      syncControlsFromDoc();
-      renderTemplateGrid();
-      renderItemsEditor();
-      renderMenuPreview();
-      fitZoom();
-      switchSideTab('design');
+      menuDocs.push(doc); activeDocId = doc.id; expandedItemId = null;
+      saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); fitZoom(); switchSideTab('design');
     }
 
     function renderDocSelector() {
-      const sel = document.getElementById('menu-doc-select');
-      sel.innerHTML = '';
+      const sel = document.getElementById('menu-doc-select'); sel.innerHTML = '';
       menuDocs.forEach(d => {
         const opt = document.createElement('option');
-        opt.value = d.id;
-        opt.textContent = d.docName || '無題メニュー';
-        opt.selected = d.id === activeDocId;
+        opt.value = d.id; opt.textContent = d.docName || '無題メニュー'; opt.selected = d.id === activeDocId;
         sel.appendChild(opt);
       });
     }
 
     function switchMenuDoc(id) {
-      activeDocId = id;
-      expandedItemId = null;
-      saveToStorage();
-      syncControlsFromDoc();
-      renderTemplateGrid();
-      renderItemsEditor();
-      renderMenuPreview();
-      fitZoom();
+      activeDocId = id; expandedItemId = null; saveToStorage();
+      syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); fitZoom();
     }
 
     function createNewMenuDoc() {
       const name = prompt('新しいメニュー表の名前を入力してください（例：ドリンクメニュー、ランチ）', 'ランチメニュー');
       if (!name) return;
       const newDoc = {
-        id: 'doc-' + Date.now(),
-        docName: name.trim(),
-        shopTitle: name.trim(),
-        shopSubtitle: 'LUNCH & DRINK',
-        shopLogo: '', qrUrl: '', qrLabel: '公式Instagram',
-        footerNote: '※価格はすべて税込表示です。',
-        settings: {
-          templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3,
-          fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6',
-          showNumbers: false, showEnglish: true, showPhotos: true, photoSize: 'md',
-          showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
-        },
-        categories: [
-          {
-            id: 'cat-' + Date.now(), titleEn: 'MAIN MENU', titleJa: 'メイン料理', subtitleEn: '', column: 'left',
-            items: [
-              makeItem('item-' + Date.now(),'1','本日のパスタランチ',"Today's Pasta",'サラダ・スープ・ドリンク付き','with Salad, Soup & Drink',1380,['recommend'],['wheat'])
-            ]
-          }
-        ]
+        id: 'doc-' + Date.now(), docName: name.trim(), shopTitle: name.trim(), shopSubtitle: 'LUNCH & DRINK',
+        shopLogo: '', qrUrl: '', qrLabel: '公式Instagram', footerNote: '※価格はすべて税込表示です。',
+        settings: { templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3, fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6', showNumbers: false, showEnglish: true, showPhotos: true, photoSize: 'md', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is' },
+        categories: [{ id: 'cat-' + Date.now(), titleEn: 'MAIN MENU', titleJa: 'メイン料理', subtitleEn: '', column: 'left', items: [makeItem('item-' + Date.now(),'1','本日のパスタランチ',"Today's Pasta",'サラダ・スープ・ドリンク付き','with Salad, Soup & Drink',1380,['recommend'],['wheat'])] }]
       };
-      menuDocs.push(newDoc);
-      activeDocId = newDoc.id;
-      saveToStorage();
-      renderDocSelector();
-      syncControlsFromDoc();
-      renderTemplateGrid();
-      renderItemsEditor();
-      renderMenuPreview();
-      fitZoom();
+      menuDocs.push(newDoc); activeDocId = newDoc.id; saveToStorage();
+      renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); fitZoom();
     }
 
     function duplicateCurrentMenuDoc(customSuffix = ' (コピー)') {
-      const cur = getActiveDoc();
-      const copy = JSON.parse(JSON.stringify(cur));
-      copy.id = 'doc-' + Date.now();
-      copy.docName = (cur.docName || 'メニュー') + customSuffix;
-      menuDocs.push(copy);
-      activeDocId = copy.id;
-      saveToStorage();
-      renderDocSelector();
-      syncControlsFromDoc();
-      renderItemsEditor();
-      renderMenuPreview();
+      const cur = getActiveDoc(), copy = JSON.parse(JSON.stringify(cur));
+      copy.id = 'doc-' + Date.now(); copy.docName = (cur.docName || 'メニュー') + customSuffix;
+      menuDocs.push(copy); activeDocId = copy.id; saveToStorage();
+      renderDocSelector(); syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview();
       return copy;
     }
 
     function deleteCurrentMenuDoc() {
       if (menuDocs.length <= 1) return alert('最後の1件は削除できません。');
       if (!confirm(`「${getActiveDoc().docName}」を削除しますか？`)) return;
-      menuDocs = menuDocs.filter(d => d.id !== activeDocId);
-      activeDocId = menuDocs[0].id;
-      saveToStorage();
-      renderDocSelector();
-      syncControlsFromDoc();
-      renderTemplateGrid();
-      renderItemsEditor();
-      renderMenuPreview();
+      menuDocs = menuDocs.filter(d => d.id !== activeDocId); activeDocId = menuDocs[0].id;
+      saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview();
     }
 
     function switchSideTab(tab) {
       ['design', 'tune', 'items', 'scan'].forEach(t => {
         document.getElementById(`spanel-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`stab-${t}`);
-        btn.className = (t === tab)
+        document.getElementById(`stab-${t}`).className = (t === tab)
           ? 'py-2.5 text-center border-b-2 border-amber-500 text-slate-900 bg-white transition'
           : 'py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
       });
     }
 
-    // ====== 7. デザイン・フォント・カラー設定操作 ======
+    // ====== 7. デザイン・フォント・カラー設定 ======
     function setTemplateFilter(group) {
       templateFilter = group;
       ['all', 'western', 'cafe', 'asian', 'bar'].forEach(g => {
-        const b = document.getElementById(`tflt-${g}`);
-        b.className = (g === group)
+        document.getElementById(`tflt-${g}`).className = (g === group)
           ? 'px-2.5 py-1 rounded-full bg-slate-900 text-white transition'
           : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
       });
@@ -1332,63 +1135,38 @@
     }
 
     function renderTemplateGrid() {
-      const grid = document.getElementById('template-grid');
-      const curTpl = getActiveDoc().settings.templateId;
+      const grid = document.getElementById('template-grid'), curTpl = getActiveDoc().settings.templateId;
       grid.innerHTML = '';
-      const list = templateFilter === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.group === templateFilter);
-      list.forEach(tpl => {
-        const active = tpl.id === curTpl;
-        const btn = document.createElement('button');
+      (templateFilter === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.group === templateFilter)).forEach(tpl => {
+        const active = tpl.id === curTpl, btn = document.createElement('button');
         btn.onclick = () => applyTemplate(tpl.id);
         btn.className = `text-left p-2 rounded-xl border-2 transition flex items-center gap-2 ${active ? 'border-amber-500 bg-amber-50/60 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}`;
-        btn.innerHTML = `
-          <div class="w-7 h-7 rounded-lg shrink-0 border border-slate-300 shadow-inner" style="background:${tpl.preview}"></div>
-          <div class="min-w-0">
-            <div class="text-[11px] font-bold text-slate-800 truncate">${tpl.name}</div>
-            <div class="text-[10px] text-slate-500 truncate">${tpl.desc}</div>
-          </div>
-        `;
+        btn.innerHTML = `<div class="w-7 h-7 rounded-lg shrink-0 border border-slate-300 shadow-inner" style="background:${tpl.preview}"></div><div class="min-w-0"><div class="text-[11px] font-bold text-slate-800 truncate">${tpl.name}</div><div class="text-[10px] text-slate-500 truncate">${tpl.desc}</div></div>`;
         grid.appendChild(btn);
       });
     }
 
     function applyTemplate(tplId) {
-      const tpl = TEMPLATES.find(t => t.id === tplId);
-      if (!tpl) return;
+      const tpl = TEMPLATES.find(t => t.id === tplId); if (!tpl) return;
       const doc = getActiveDoc();
-      doc.settings.templateId = tpl.id;
-      doc.settings.textColor = tpl.text;
-      doc.settings.accentColor = tpl.accent;
-      doc.settings.bgColor = tpl.bg;
-      saveToStorage();
-      renderTemplateGrid();
-      syncControlsFromDoc();
-      renderMenuPreview();
+      doc.settings.templateId = tpl.id; doc.settings.textColor = tpl.text; doc.settings.accentColor = tpl.accent; doc.settings.bgColor = tpl.bg;
+      saveToStorage(); renderTemplateGrid(); syncControlsFromDoc(); renderMenuPreview();
     }
 
     function resetColorsAndFontToTheme() {
-      const doc = getActiveDoc();
-      const tpl = TEMPLATES.find(t => t.id === doc.settings.templateId) || TEMPLATES[0];
-      doc.settings.fontFamily = 'theme';
-      doc.settings.textColor = tpl.text;
-      doc.settings.accentColor = tpl.accent;
-      doc.settings.bgColor = tpl.bg;
-      saveToStorage();
-      syncControlsFromDoc();
-      renderMenuPreview();
+      const doc = getActiveDoc(), tpl = TEMPLATES.find(t => t.id === doc.settings.templateId) || TEMPLATES[0];
+      doc.settings.fontFamily = 'theme'; doc.settings.textColor = tpl.text; doc.settings.accentColor = tpl.accent; doc.settings.bgColor = tpl.bg;
+      saveToStorage(); syncControlsFromDoc(); renderMenuPreview();
     }
 
     function syncControlsFromDoc() {
-      const doc = normalizeDoc(getActiveDoc());
-      const s = doc.settings;
-
+      const doc = normalizeDoc(getActiveDoc()), s = doc.settings;
       document.getElementById('input-doc-name').value = doc.docName || '';
       document.getElementById('input-shop-title').value = doc.shopTitle || '';
       document.getElementById('input-shop-subtitle').value = doc.shopSubtitle || '';
       document.getElementById('input-footer-note').value = doc.footerNote || '';
       document.getElementById('input-qr-url').value = doc.qrUrl || '';
       document.getElementById('input-qr-label').value = doc.qrLabel || '';
-
       document.getElementById('select-font-family').value = s.fontFamily || 'theme';
       document.getElementById('range-font-scale').value = s.fontScale;
       document.getElementById('val-font-scale').textContent = s.fontScale + '%';
@@ -1397,7 +1175,6 @@
       document.getElementById('color-text').value = s.textColor;
       document.getElementById('color-accent').value = s.accentColor;
       document.getElementById('color-bg').value = s.bgColor;
-
       document.getElementById('chk-show-num').checked = s.showNumbers;
       document.getElementById('chk-show-en').checked = s.showEnglish;
       document.getElementById('chk-show-allergens').checked = s.showAllergens !== false;
@@ -1412,305 +1189,138 @@
       if (hasLogo) document.getElementById('shop-logo-preview').src = doc.shopLogo;
 
       ['sm', 'md', 'lg'].forEach(sz => {
-        const b = document.getElementById(`btn-psize-${sz}`);
-        b.className = (s.photoSize || 'md') === sz ? 'px-2.5 py-1 rounded bg-white text-slate-900 shadow-sm' : 'px-2.5 py-1 rounded text-slate-500';
+        document.getElementById(`btn-psize-${sz}`).className = (s.photoSize || 'md') === sz ? 'px-2.5 py-1 rounded bg-white text-slate-900 shadow-sm' : 'px-2.5 py-1 rounded text-slate-500';
       });
-
-      document.getElementById('btn-ori-landscape').className = s.orientation === 'landscape'
-        ? 'py-2 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition'
-        : 'py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
-      document.getElementById('btn-ori-portrait').className = s.orientation === 'portrait'
-        ? 'py-2 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition'
-        : 'py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
-
-      document.getElementById('btn-col-2').className = s.columns === 2
-        ? 'py-1.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition'
-        : 'py-1.5 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
-      document.getElementById('btn-col-1').className = s.columns === 1
-        ? 'py-1.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition'
-        : 'py-1.5 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
-
+      const onCls = 'py-2 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition', offCls = 'py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
+      document.getElementById('btn-ori-landscape').className = s.orientation === 'landscape' ? onCls : offCls;
+      document.getElementById('btn-ori-portrait').className = s.orientation === 'portrait' ? onCls : offCls;
+      document.getElementById('btn-col-2').className = s.columns === 2 ? 'py-1.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition' : 'py-1.5 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
+      document.getElementById('btn-col-1').className = s.columns === 1 ? 'py-1.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 transition' : 'py-1.5 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 transition';
       document.getElementById('dynamic-page-style').textContent = `@page { size: A4 ${s.orientation}; margin: 0; }`;
     }
 
     function updateDocMeta(field, val) {
-      const doc = getActiveDoc();
-      doc[field] = val;
+      const doc = getActiveDoc(); doc[field] = val;
       if (field === 'docName') renderDocSelector();
-      if (field === 'qrUrl' && val.trim() && !doc.settings.showQr) {
-        doc.settings.showQr = true;
-        document.getElementById('chk-show-qr').checked = true;
-      }
-      saveToStorage();
-      renderMenuPreview();
+      if (field === 'qrUrl' && val.trim() && !doc.settings.showQr) { doc.settings.showQr = true; document.getElementById('chk-show-qr').checked = true; }
+      saveToStorage(); renderMenuPreview();
     }
 
     function updateSetting(key, val) {
-      const doc = getActiveDoc();
-      doc.settings[key] = val;
-      saveToStorage();
-      syncControlsFromDoc();
-      renderMenuPreview();
+      getActiveDoc().settings[key] = val; saveToStorage(); syncControlsFromDoc(); renderMenuPreview();
       if (key === 'orientation') fitZoom();
     }
 
     async function handleShopLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files?.[0]; if (!file) return;
       try {
-        const dataUrl = await compressLogoFile(file, 360);
-        const doc = getActiveDoc();
-        doc.shopLogo = dataUrl;
-        doc.settings.showLogo = true;
-        saveToStorage();
-        syncControlsFromDoc();
-        renderMenuPreview();
-      } catch (e) {
-        alert('ロゴ画像の読み込みに失敗しました。');
-      }
+        const doc = getActiveDoc(); doc.shopLogo = await compressLogoFile(file, 360); doc.settings.showLogo = true;
+        saveToStorage(); syncControlsFromDoc(); renderMenuPreview();
+      } catch (e) { alert('ロゴ画像の読み込みに失敗しました。'); }
       event.target.value = '';
     }
-
-    function removeShopLogo() {
-      getActiveDoc().shopLogo = '';
-      saveToStorage();
-      syncControlsFromDoc();
-      renderMenuPreview();
-    }
+    function removeShopLogo() { getActiveDoc().shopLogo = ''; saveToStorage(); syncControlsFromDoc(); renderMenuPreview(); }
 
     function applyBulkPriceChange() {
-      const type = document.getElementById('bulk-price-type').value;
-      const val = Number(document.getElementById('bulk-price-val').value) || 0;
+      const type = document.getElementById('bulk-price-type').value, val = Number(document.getElementById('bulk-price-val').value) || 0;
       if (val <= 0) return;
-      getActiveDoc().categories.forEach(cat => {
-        cat.items.forEach(item => {
-          let p = Number(item.price) || 0;
-          if (type === 'add') p += val;
-          else if (type === 'sub') p = Math.max(0, p - val);
-          else if (type === 'pct') p = Math.round((p * (1 + val / 100)) / 10) * 10;
-          item.price = p;
-        });
-      });
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-      alert('全品目の価格を一括更新しました！');
+      getActiveDoc().categories.forEach(cat => cat.items.forEach(item => {
+        let p = Number(item.price) || 0;
+        if (type === 'add') p += val; else if (type === 'sub') p = Math.max(0, p - val); else if (type === 'pct') p = Math.round((p * (1 + val / 100)) / 10) * 10;
+        item.price = p;
+      }));
+      saveToStorage(); renderItemsEditor(); renderMenuPreview(); alert('全品目の価格を一括更新しました！');
     }
 
-    // ====== 8. カテゴリー＆品目の上下移動・ドラッグ＆ドロップ ======
+    // ====== 8. ドラッグ＆ドロップ並び替え ======
     function moveCategory(cIdx, delta) {
-      const cats = getActiveDoc().categories;
-      const target = cIdx + delta;
+      const cats = getActiveDoc().categories, target = cIdx + delta;
       if (target < 0 || target >= cats.length) return;
-      const [moved] = cats.splice(cIdx, 1);
-      cats.splice(target, 0, moved);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      cats.splice(target, 0, cats.splice(cIdx, 1)[0]);
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
-
     function moveItem(cIdx, iIdx, delta) {
-      const items = getActiveDoc().categories[cIdx]?.items;
-      if (!items) return;
-      const target = iIdx + delta;
-      if (target < 0 || target >= items.length) return;
-      const [moved] = items.splice(iIdx, 1);
-      items.splice(target, 0, moved);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      const items = getActiveDoc().categories[cIdx]?.items; if (!items) return;
+      const target = iIdx + delta; if (target < 0 || target >= items.length) return;
+      items.splice(target, 0, items.splice(iIdx, 1)[0]);
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
-
-    function clearDropHighlights() {
-      document.querySelectorAll('.drop-target-cat, .drop-target-item, .is-dragging').forEach(el => {
-        el.classList.remove('drop-target-cat', 'drop-target-item', 'is-dragging');
-      });
-    }
-
-    function onCatDragStart(e, cIdx) {
-      dragState = { type: 'category', cIdx };
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', `cat:${cIdx}`);
-      e.currentTarget.closest('[data-cat-block]')?.classList.add('is-dragging');
-    }
-
-    function onCatDragOver(e, targetCIdx) {
-      if (!dragState) return;
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'move';
-      if (dragState.type === 'category' && dragState.cIdx !== targetCIdx) {
-        e.currentTarget.classList.add('drop-target-cat');
-      }
-    }
-
-    function onCatDragLeave(e) {
-      e.currentTarget.classList.remove('drop-target-cat');
-    }
-
+    function clearDropHighlights() { document.querySelectorAll('.drop-target-cat, .drop-target-item, .is-dragging').forEach(el => el.classList.remove('drop-target-cat', 'drop-target-item', 'is-dragging')); }
+    function onCatDragStart(e, cIdx) { dragState = { type: 'category', cIdx }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', `cat:${cIdx}`); e.currentTarget.closest('[data-cat-block]')?.classList.add('is-dragging'); }
+    function onCatDragOver(e, targetCIdx) { if (!dragState) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (dragState.type === 'category' && dragState.cIdx !== targetCIdx) e.currentTarget.classList.add('drop-target-cat'); }
+    function onCatDragLeave(e) { e.currentTarget.classList.remove('drop-target-cat'); }
     function onCatDrop(e, targetCIdx) {
-      e.preventDefault();
-      e.stopPropagation();
-      const state = dragState;
-      dragState = null;
-      clearDropHighlights();
-      if (!state) return;
-
+      e.preventDefault(); e.stopPropagation(); const state = dragState; dragState = null; clearDropHighlights(); if (!state) return;
       const cats = getActiveDoc().categories;
-      if (state.type === 'category') {
-        if (state.cIdx === targetCIdx) return;
-        const [moved] = cats.splice(state.cIdx, 1);
-        cats.splice(targetCIdx, 0, moved);
-      } else if (state.type === 'item') {
-        const [movedItem] = cats[state.cIdx].items.splice(state.iIdx, 1);
-        cats[targetCIdx].items.push(movedItem);
-      }
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      if (state.type === 'category') { if (state.cIdx === targetCIdx) return; cats.splice(targetCIdx, 0, cats.splice(state.cIdx, 1)[0]); }
+      else if (state.type === 'item') { cats[targetCIdx].items.push(cats[state.cIdx].items.splice(state.iIdx, 1)[0]); }
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
-
-    function onItemDragStart(e, cIdx, iIdx) {
-      e.stopPropagation();
-      dragState = { type: 'item', cIdx, iIdx };
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', `item:${cIdx}:${iIdx}`);
-      e.currentTarget.closest('[data-item-row]')?.classList.add('is-dragging');
-    }
-
-    function onItemDragOver(e, targetCIdx, targetIIdx) {
-      if (!dragState || dragState.type !== 'item') return;
-      e.preventDefault();
-      e.stopPropagation();
-      e.dataTransfer.dropEffect = 'move';
-      if (dragState.cIdx !== targetCIdx || dragState.iIdx !== targetIIdx) {
-        e.currentTarget.classList.add('drop-target-item');
-      }
-    }
-
-    function onItemDragLeave(e) {
-      e.currentTarget.classList.remove('drop-target-item');
-    }
-
+    function onItemDragStart(e, cIdx, iIdx) { e.stopPropagation(); dragState = { type: 'item', cIdx, iIdx }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', `item:${cIdx}:${iIdx}`); e.currentTarget.closest('[data-item-row]')?.classList.add('is-dragging'); }
+    function onItemDragOver(e, targetCIdx, targetIIdx) { if (!dragState || dragState.type !== 'item') return; e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'move'; if (dragState.cIdx !== targetCIdx || dragState.iIdx !== targetIIdx) e.currentTarget.classList.add('drop-target-item'); }
+    function onItemDragLeave(e) { e.currentTarget.classList.remove('drop-target-item'); }
     function onItemDrop(e, targetCIdx, targetIIdx) {
       if (!dragState || dragState.type !== 'item') return;
-      e.preventDefault();
-      e.stopPropagation();
-      const { cIdx, iIdx } = dragState;
-      dragState = null;
-      clearDropHighlights();
+      e.preventDefault(); e.stopPropagation(); const { cIdx, iIdx } = dragState; dragState = null; clearDropHighlights();
       if (cIdx === targetCIdx && iIdx === targetIIdx) return;
-
       const cats = getActiveDoc().categories;
-      const [moved] = cats[cIdx].items.splice(iIdx, 1);
-      cats[targetCIdx].items.splice(targetIIdx, 0, moved);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      cats[targetCIdx].items.splice(targetIIdx, 0, cats[cIdx].items.splice(iIdx, 1)[0]);
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
+    function onDragEnd() { dragState = null; clearDropHighlights(); }
 
-    function onDragEnd() {
-      dragState = null;
-      clearDropHighlights();
-    }
-
-    // ====== 9. 品目・アレルギー・自由タグ（追加＆削除）・自動英訳エディタ ======
+    // ====== 9. 品目・アレルギー・自由タグ・自動英訳 ======
     function toggleAutoEnMode(checked) { autoEnEnabled = checked; }
-
     async function autoTranslateItemFields(cIdx, iIdx, forceOverwrite = false) {
-      const item = getActiveDoc().categories[cIdx]?.items[iIdx];
-      if (!item) return;
-      const jaName = (item.name || '').trim();
-      const jaDesc = (item.descJa || '').trim();
+      const item = getActiveDoc().categories[cIdx]?.items[iIdx]; if (!item) return;
+      const jaName = (item.name || '').trim(), jaDesc = (item.descJa || '').trim();
       if (!jaName && !jaDesc) return;
-
-      const apiKey = getActiveApiKey();
-      const btn = document.getElementById(`btn-en-${item.id}`);
+      const apiKey = getActiveApiKey(), btn = document.getElementById(`btn-en-${item.id}`);
       if (btn) { btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; btn.disabled = true; }
-
       try {
         if (apiKey) {
-          const prompt = `飲食店メニューの自然な英語表記へ翻訳しJSONのみで返してください。
-料理名: ${jaName}
-説明文: ${jaDesc}
-出力形式: {"nameEn": "英語料理名", "descEn": "英語説明文(元が空なら空文字)"}`;
-          const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }]);
+          const parsed = await callGeminiWithFallback(apiKey, [{ text: `飲食店メニューの自然な英語表記へ翻訳しJSONのみで返してください。\n料理名: ${jaName}\n説明文: ${jaDesc}\n出力形式: {"nameEn": "英語料理名", "descEn": "英語説明文(元が空なら空文字)"}` }]);
           if (parsed.nameEn && (forceOverwrite || !item.nameEn)) item.nameEn = parsed.nameEn;
           if (parsed.descEn !== undefined && (forceOverwrite || !item.descEn)) item.descEn = parsed.descEn;
         } else {
-          const enName = offlineTranslateToEn(jaName);
-          const enDesc = offlineTranslateToEn(jaDesc);
+          const enName = offlineTranslateToEn(jaName), enDesc = offlineTranslateToEn(jaDesc);
           if (enName && (forceOverwrite || !item.nameEn)) item.nameEn = enName;
           if (enDesc && (forceOverwrite || !item.descEn)) item.descEn = enDesc;
-          else if (forceOverwrite && !enName && !enDesc) {
-            alert('辞書にない表現です。Gemini APIキーを設定するとどんな日本語でも自然な英語へ自動翻訳できます。');
-          }
+          else if (forceOverwrite && !enName && !enDesc) alert('辞書にない表現です。Gemini APIキーを設定するとどんな日本語でも自然な英語へ自動翻訳できます。');
         }
-        saveToStorage();
-        renderItemsEditor();
-        renderMenuPreview();
-      } catch (e) {
-        if (forceOverwrite) alert('自動英訳に失敗しました。APIキーや通信状況をご確認ください。');
-      } finally {
-        const b2 = document.getElementById(`btn-en-${item.id}`);
-        if (b2) { b2.innerHTML = '<i class="fa-solid fa-language mr-0.5"></i>英訳'; b2.disabled = false; }
-      }
+        saveToStorage(); renderItemsEditor(); renderMenuPreview();
+      } catch (e) { if (forceOverwrite) alert('自動英訳に失敗しました。APIキーや通信状況をご確認ください。'); }
+      finally { const b2 = document.getElementById(`btn-en-${item.id}`); if (b2) { b2.innerHTML = '<i class="fa-solid fa-language mr-0.5"></i>英訳'; b2.disabled = false; } }
     }
-
     function handleJaBlur(cIdx, iIdx) {
       if (!autoEnEnabled) return;
       const item = getActiveDoc().categories[cIdx]?.items[iIdx];
-      if (!item) return;
-      if ((item.name && !item.nameEn) || (item.descJa && !item.descEn)) {
-        autoTranslateItemFields(cIdx, iIdx, false);
-      }
+      if (item && ((item.name && !item.nameEn) || (item.descJa && !item.descEn))) autoTranslateItemFields(cIdx, iIdx, false);
     }
-
     function toggleItemArrayVal(cIdx, iIdx, arrayKey, val) {
-      const item = normalizeItem(getActiveDoc().categories[cIdx].items[iIdx]);
-      const idx = item[arrayKey].indexOf(val);
-      if (idx >= 0) item[arrayKey].splice(idx, 1);
-      else item[arrayKey].push(val);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      const item = normalizeItem(getActiveDoc().categories[cIdx].items[iIdx]), idx = item[arrayKey].indexOf(val);
+      if (idx >= 0) item[arrayKey].splice(idx, 1); else item[arrayKey].push(val);
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
-
     function addCustomTagToItem(cIdx, iIdx, inputId) {
-      const inp = document.getElementById(inputId);
-      const val = (inp?.value || '').trim();
-      if (!val) return;
+      const inp = document.getElementById(inputId), val = (inp?.value || '').trim(); if (!val) return;
       const item = normalizeItem(getActiveDoc().categories[cIdx].items[iIdx]);
       if (!item.customTags.includes(val)) item.customTags.push(val);
       if (!customTagBank.includes(val)) customTagBank.push(val);
-      inp.value = '';
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      inp.value = ''; saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
-
-    // 自由タグの削除（タグ一覧および設定済みの品目から削除）
     function deleteCustomTag(tag) {
       if (!confirm(`自由タグ「${tag}」を削除しますか？\n（タグ一覧および設定済みの品目からも削除されます）`)) return;
       customTagBank = customTagBank.filter(t => t !== tag);
-      menuDocs.forEach(doc => {
-        (doc.categories || []).forEach(cat => {
-          (cat.items || []).forEach(it => {
-            if (Array.isArray(it.customTags)) {
-              it.customTags = it.customTags.filter(t => t !== tag);
-            }
-          });
-        });
-      });
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
+      menuDocs.forEach(doc => (doc.categories || []).forEach(cat => (cat.items || []).forEach(it => {
+        if (Array.isArray(it.customTags)) it.customTags = it.customTags.filter(t => t !== tag);
+      })));
+      saveToStorage(); renderItemsEditor(); renderMenuPreview();
     }
 
     function renderItemsEditor() {
-      const container = document.getElementById('items-editor-container');
-      const doc = getActiveDoc();
+      const container = document.getElementById('items-editor-container'), doc = getActiveDoc();
       container.innerHTML = '';
-
       doc.categories.forEach((cat, cIdx) => {
         const block = document.createElement('div');
         block.className = 'border border-slate-200 rounded-xl overflow-hidden bg-slate-50 transition';
@@ -1721,53 +1331,20 @@
 
         let itemsHtml = '';
         cat.items.forEach((rawItem, iIdx) => {
-          const item = normalizeItem(rawItem);
-          const isOpen = expandedItemId === item.id;
-          const hasPhoto = Boolean(item.photoUrl);
-          const costBadge = item.costMemo
-            ? `<span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${escapeHtml(item.costMemo)}</span>`
-            : '';
-
-          const badgeBtns = QUICK_BADGES.map(b => {
-            const on = item.badges.includes(b.id);
-            return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'badges','${b.id}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${on ? 'bg-amber-500 text-slate-900 border-amber-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${b.label}</button>`;
-          }).join('');
-
-          const allergenBtns = ALLERGENS.map(al => {
-            const on = item.allergens.includes(al.id);
-            return `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'allergens','${al.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border transition ${on ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-500 border-slate-300 hover:bg-rose-50'}">${al.label}</button>`;
-          }).join('');
-
-          // 自由タグボタン（選択切替＋右端に「×」削除ボタン）
+          const item = normalizeItem(rawItem), isOpen = expandedItemId === item.id, hasPhoto = Boolean(item.photoUrl);
+          const costBadge = item.costMemo ? `<span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${escapeHtml(item.costMemo)}</span>` : '';
+          const badgeBtns = QUICK_BADGES.map(b => `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'badges','${b.id}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${item.badges.includes(b.id) ? 'bg-amber-500 text-slate-900 border-amber-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${b.label}</button>`).join('');
+          const allergenBtns = ALLERGENS.map(al => `<button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'allergens','${al.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold border transition ${item.allergens.includes(al.id) ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-500 border-slate-300 hover:bg-rose-50'}">${al.label}</button>`).join('');
           const mergedTags = Array.from(new Set([...customTagBank, ...item.customTags]));
           const customTagBtns = mergedTags.map(tag => {
             const on = item.customTags.includes(tag);
-            return `
-              <span class="inline-flex items-center rounded-full border text-[10px] font-bold overflow-hidden transition ${on ? 'bg-teal-600 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-300'}">
-                <button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'customTags','${escapeJs(tag)}')" class="pl-2 pr-1.5 py-0.5 hover:opacity-80 transition">${escapeHtml(tag)}</button>
-                <button type="button" onclick="deleteCustomTag('${escapeJs(tag)}')" class="pr-1.5 pl-1 py-0.5 border-l ${on ? 'border-teal-500 hover:bg-teal-700 text-teal-100 hover:text-white' : 'border-slate-200 hover:bg-rose-50 text-slate-400 hover:text-rose-600'} transition" title="この自由タグを削除">×</button>
-              </span>
-            `;
+            return `<span class="inline-flex items-center rounded-full border text-[10px] font-bold overflow-hidden transition ${on ? 'bg-teal-600 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-300'}"><button type="button" onclick="toggleItemArrayVal(${cIdx},${iIdx},'customTags','${escapeJs(tag)}')" class="pl-2 pr-1.5 py-0.5 hover:opacity-80 transition">${escapeHtml(tag)}</button><button type="button" onclick="deleteCustomTag('${escapeJs(tag)}')" class="pr-1.5 pl-1 py-0.5 border-l ${on ? 'border-teal-500 hover:bg-teal-700 text-teal-100 hover:text-white' : 'border-slate-200 hover:bg-rose-50 text-slate-400 hover:text-rose-600'} transition" title="この自由タグを削除">×</button></span>`;
           }).join('');
 
           itemsHtml += `
-            <div class="bg-white border-t border-slate-200 p-2 text-xs transition"
-                 id="editor-item-${item.id}"
-                 data-item-row="${cIdx}-${iIdx}"
-                 ondragover="onItemDragOver(event,${cIdx},${iIdx})"
-                 ondragleave="onItemDragLeave(event)"
-                 ondrop="onItemDrop(event,${cIdx},${iIdx})">
+            <div class="bg-white border-t border-slate-200 p-2 text-xs transition" id="editor-item-${item.id}" data-item-row="${cIdx}-${iIdx}" ondragover="onItemDragOver(event,${cIdx},${iIdx})" ondragleave="onItemDragLeave(event)" ondrop="onItemDrop(event,${cIdx},${iIdx})">
               <div class="flex items-center justify-between gap-1.5">
-                <!-- 品目ドラッグハンドル -->
-                <div draggable="true"
-                     ondragstart="onItemDragStart(event,${cIdx},${iIdx})"
-                     ondragend="onDragEnd()"
-                     class="drag-handle px-1 py-2 text-slate-300 hover:text-amber-500 shrink-0"
-                     title="上下にドラッグして料理の順番を入れ替え">
-                  <i class="fa-solid fa-grip-vertical"></i>
-                </div>
-
-                <!-- クリックで展開 -->
+                <div draggable="true" ondragstart="onItemDragStart(event,${cIdx},${iIdx})" ondragend="onDragEnd()" class="drag-handle px-1 py-2 text-slate-300 hover:text-amber-500 shrink-0" title="上下にドラッグして並び替え"><i class="fa-solid fa-grip-vertical"></i></div>
                 <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" onclick="toggleItemExpand('${item.id}')">
                   ${hasPhoto ? `<img src="${item.photoUrl}" class="w-8 h-8 rounded object-cover border border-slate-200 shrink-0">` : `<div class="w-8 h-8 rounded bg-slate-100 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-image"></i></div>`}
                   <div class="min-w-0">
@@ -1779,61 +1356,38 @@
                     </div>
                   </div>
                 </div>
-
-                <!-- 品目 上下移動ボタン＋開閉アイコン -->
                 <div class="flex items-center gap-0.5 shrink-0">
-                  <button type="button" onclick="moveItem(${cIdx},${iIdx},-1)" ${iIdx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]" title="1つ上へ">
-                    <i class="fa-solid fa-arrow-up"></i>
-                  </button>
-                  <button type="button" onclick="moveItem(${cIdx},${iIdx},1)" ${iIdx === cat.items.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]" title="1つ下へ">
-                    <i class="fa-solid fa-arrow-down"></i>
-                  </button>
-                  <button type="button" onclick="toggleItemExpand('${item.id}')" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 text-[10px]">
-                    <i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'}"></i>
-                  </button>
+                  <button type="button" onclick="moveItem(${cIdx},${iIdx},-1)" ${iIdx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-arrow-up"></i></button>
+                  <button type="button" onclick="moveItem(${cIdx},${iIdx},1)" ${iIdx === cat.items.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-arrow-down"></i></button>
+                  <button type="button" onclick="toggleItemExpand('${item.id}')" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 text-[10px]"><i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'}"></i></button>
                 </div>
               </div>
-
               ${isOpen ? `
                 <div class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">
                   <div class="grid grid-cols-4 gap-2">
                     <input type="text" value="${escapeAttr(item.num)}" oninput="updateItem(${cIdx},${iIdx},'num',this.value)" placeholder="番号" class="border border-slate-300 rounded px-2 py-1">
                     <input type="text" value="${escapeAttr(item.name)}" oninput="updateItem(${cIdx},${iIdx},'name',this.value)" onblur="handleJaBlur(${cIdx},${iIdx})" placeholder="料理名（日本語）" class="col-span-3 border border-slate-300 rounded px-2 py-1 font-bold">
                   </div>
-
                   <div class="grid grid-cols-12 gap-1.5 items-center">
-                    <input type="text" value="${escapeAttr(item.nameEn)}" oninput="updateItem(${cIdx},${iIdx},'nameEn',this.value)" placeholder="英語・外国語名（自動生成可）" class="col-span-6 border border-slate-300 rounded px-2 py-1">
+                    <input type="text" value="${escapeAttr(item.nameEn)}" oninput="updateItem(${cIdx},${iIdx},'nameEn',this.value)" placeholder="英語・外国語名" class="col-span-6 border border-slate-300 rounded px-2 py-1">
                     <div class="col-span-4 flex items-center border border-slate-300 rounded px-2 py-1 bg-white">
                       <span class="text-slate-400 mr-1">¥</span>
                       <input type="number" value="${item.price}" oninput="updateItem(${cIdx},${iIdx},'price',Number(this.value))" class="w-full text-right font-bold focus:outline-none">
                     </div>
-                    <button type="button" id="btn-en-${item.id}" onclick="autoTranslateItemFields(${cIdx},${iIdx},true)" class="col-span-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-bold text-[10px] transition" title="日本語から英語を自動生成">
-                      <i class="fa-solid fa-language mr-0.5"></i>英訳
-                    </button>
+                    <button type="button" id="btn-en-${item.id}" onclick="autoTranslateItemFields(${cIdx},${iIdx},true)" class="col-span-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-bold text-[10px] transition"><i class="fa-solid fa-language mr-0.5"></i>英訳</button>
                   </div>
-
                   <input type="text" value="${escapeAttr(item.descJa)}" oninput="updateItem(${cIdx},${iIdx},'descJa',this.value)" onblur="handleJaBlur(${cIdx},${iIdx})" placeholder="日本語説明（入力後、自動で英語表記を生成）" class="w-full border border-slate-300 rounded px-2 py-1">
                   <input type="text" value="${escapeAttr(item.descEn)}" oninput="updateItem(${cIdx},${iIdx},'descEn',this.value)" placeholder="英語・外国語説明" class="w-full border border-slate-300 rounded px-2 py-1">
-
-                  <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1.5">
-                    <span class="text-[10px] font-bold text-slate-500 block">ワンクリック マーク（複数選択可）</span>
-                    <div class="flex flex-wrap gap-1">${badgeBtns}</div>
-                  </div>
-
-                  <div class="bg-rose-50/50 border border-rose-200/70 rounded-lg p-2 space-y-1.5">
-                    <span class="text-[10px] font-bold text-rose-800 block"><i class="fa-solid fa-wheat-awn-circle-exclamation mr-1"></i>特定原材料アレルゲン（ワンクリックON/OFF）</span>
-                    <div class="flex flex-wrap gap-1">${allergenBtns}</div>
-                  </div>
-
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1.5"><span class="text-[10px] font-bold text-slate-500 block">ワンクリック マーク（複数選択可）</span><div class="flex flex-wrap gap-1">${badgeBtns}</div></div>
+                  <div class="bg-rose-50/50 border border-rose-200/70 rounded-lg p-2 space-y-1.5"><span class="text-[10px] font-bold text-rose-800 block"><i class="fa-solid fa-wheat-awn-circle-exclamation mr-1"></i>特定原材料アレルゲン</span><div class="flex flex-wrap gap-1">${allergenBtns}</div></div>
                   <div class="bg-teal-50/50 border border-teal-200/80 rounded-lg p-2 space-y-1.5">
                     <span class="text-[10px] font-bold text-teal-900 block"><i class="fa-solid fa-tags mr-1"></i>自由タグ（選択 / ×で削除 / 新規作成）</span>
                     <div class="flex flex-wrap gap-1.5">${customTagBtns || '<span class="text-[10px] text-slate-400">タグはありません</span>'}</div>
                     <div class="flex gap-1.5 pt-1">
-                      <input type="text" id="new-tag-${item.id}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}');}" placeholder="自由に入力（例：ナッツ不使用、大盛り無料）" class="flex-1 border border-teal-300 rounded px-2 py-1 bg-white text-[11px] focus:outline-none">
+                      <input type="text" id="new-tag-${item.id}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}');}" placeholder="自由に入力（例：大盛り無料）" class="flex-1 border border-teal-300 rounded px-2 py-1 bg-white text-[11px] focus:outline-none">
                       <button type="button" onclick="addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}')" class="px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded text-[10px] whitespace-nowrap">＋追加</button>
                     </div>
                   </div>
-
                   <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                       ${hasPhoto ? `<img src="${item.photoUrl}" class="w-10 h-10 rounded object-cover border border-slate-300">` : `<span class="text-[11px] text-slate-400">写真未登録</span>`}
@@ -1847,149 +1401,57 @@
                       ${hasPhoto ? `<button onclick="removeItemPhoto(${cIdx},${iIdx})" class="px-2 py-1 bg-rose-100 text-rose-700 font-bold rounded text-[11px]">削除</button>` : ''}
                     </div>
                   </div>
-
-                  <div class="flex justify-end">
-                    <button onclick="deleteItem(${cIdx},${iIdx})" class="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded font-bold text-[11px]">
-                      <i class="fa-solid fa-trash-can mr-1"></i>この品目を削除
-                    </button>
-                  </div>
+                  <div class="flex justify-end"><button onclick="deleteItem(${cIdx},${iIdx})" class="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded font-bold text-[11px]"><i class="fa-solid fa-trash-can mr-1"></i>この品目を削除</button></div>
                 </div>
               ` : ''}
-            </div>
-          `;
+            </div>`;
         });
 
         block.innerHTML = `
           <div class="p-2 bg-slate-100 flex items-center gap-1.5">
-            <!-- カテゴリー ドラッグハンドル -->
-            <div draggable="true"
-                 ondragstart="onCatDragStart(event,${cIdx})"
-                 ondragend="onDragEnd()"
-                 class="drag-handle px-1 py-1 text-slate-400 hover:text-amber-600 shrink-0"
-                 title="上下にドラッグしてカテゴリー位置を移動">
-              <i class="fa-solid fa-grip-vertical"></i>
-            </div>
+            <div draggable="true" ondragstart="onCatDragStart(event,${cIdx})" ondragend="onDragEnd()" class="drag-handle px-1 py-1 text-slate-400 hover:text-amber-600 shrink-0"><i class="fa-solid fa-grip-vertical"></i></div>
             <input type="text" value="${escapeAttr(cat.titleEn)}" oninput="updateCategory(${cIdx},'titleEn',this.value)" placeholder="英見出し" class="w-20 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
             <input type="text" value="${escapeAttr(cat.titleJa)}" oninput="updateCategory(${cIdx},'titleJa',this.value)" placeholder="カテゴリー名" class="flex-1 min-w-0 text-xs font-bold border border-slate-300 rounded px-2 py-1 bg-white">
-            <select onchange="updateCategory(${cIdx},'column',this.value)" class="text-[10px] border border-slate-300 rounded px-1 py-1 bg-white" title="2段組の配置列">
+            <select onchange="updateCategory(${cIdx},'column',this.value)" class="text-[10px] border border-slate-300 rounded px-1 py-1 bg-white">
               <option value="left" ${cat.column !== 'right' ? 'selected' : ''}>左列</option>
               <option value="right" ${cat.column === 'right' ? 'selected' : ''}>右列</option>
             </select>
             <div class="flex items-center shrink-0">
-              <button type="button" onclick="moveCategory(${cIdx},-1)" ${cIdx === 0 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]" title="カテゴリーを上へ">
-                <i class="fa-solid fa-chevron-up"></i>
-              </button>
-              <button type="button" onclick="moveCategory(${cIdx},1)" ${cIdx === doc.categories.length - 1 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]" title="カテゴリーを下へ">
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <button type="button" onclick="deleteCategory(${cIdx})" class="w-5 h-6 text-slate-400 hover:text-rose-600 text-xs" title="カテゴリー削除">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
+              <button type="button" onclick="moveCategory(${cIdx},-1)" ${cIdx === 0 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-chevron-up"></i></button>
+              <button type="button" onclick="moveCategory(${cIdx},1)" ${cIdx === doc.categories.length - 1 ? 'disabled' : ''} class="w-5 h-6 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-chevron-down"></i></button>
+              <button type="button" onclick="deleteCategory(${cIdx})" class="w-5 h-6 text-slate-400 hover:text-rose-600 text-xs"><i class="fa-solid fa-xmark"></i></button>
             </div>
           </div>
           <div>${itemsHtml}</div>
-          <div class="p-2 bg-slate-50 border-t border-slate-200">
-            <button onclick="addNewItem(${cIdx})" class="w-full py-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 rounded-lg transition">
-              ＋ このカテゴリーに品目を追加
-            </button>
-          </div>
-        `;
+          <div class="p-2 bg-slate-50 border-t border-slate-200"><button onclick="addNewItem(${cIdx})" class="w-full py-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 rounded-lg transition">＋ このカテゴリーに品目を追加</button></div>`;
         container.appendChild(block);
       });
     }
 
-    function toggleItemExpand(itemId) {
-      expandedItemId = (expandedItemId === itemId) ? null : itemId;
-      renderItemsEditor();
-    }
-
+    function toggleItemExpand(itemId) { expandedItemId = (expandedItemId === itemId) ? null : itemId; renderItemsEditor(); }
     function jumpToItemEditor(itemId) {
-      expandedItemId = itemId;
-      switchSideTab('items');
-      renderItemsEditor();
-      setTimeout(() => {
-        const el = document.getElementById(`editor-item-${itemId}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
+      expandedItemId = itemId; switchSideTab('items'); renderItemsEditor();
+      setTimeout(() => { document.getElementById(`editor-item-${itemId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
     }
-
-    function updateCategory(cIdx, field, val) {
-      getActiveDoc().categories[cIdx][field] = val;
-      saveToStorage();
-      renderMenuPreview();
-    }
-
-    function addNewCategory() {
-      getActiveDoc().categories.push({
-        id: 'cat-' + Date.now(), titleEn: 'SPECIAL', titleJa: '新規カテゴリー', subtitleEn: '', column: 'right', items: []
-      });
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-    }
-
-    function deleteCategory(cIdx) {
-      if (!confirm('このカテゴリーと中の品目を削除しますか？')) return;
-      getActiveDoc().categories.splice(cIdx, 1);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-    }
-
-    function updateItem(cIdx, iIdx, field, val) {
-      getActiveDoc().categories[cIdx].items[iIdx][field] = val;
-      saveToStorage();
-      renderMenuPreview();
-    }
-
+    function updateCategory(cIdx, field, val) { getActiveDoc().categories[cIdx][field] = val; saveToStorage(); renderMenuPreview(); }
+    function addNewCategory() { getActiveDoc().categories.push({ id: 'cat-' + Date.now(), titleEn: 'SPECIAL', titleJa: '新規カテゴリー', subtitleEn: '', column: 'right', items: [] }); saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
+    function deleteCategory(cIdx) { if (!confirm('このカテゴリーと中の品目を削除しますか？')) return; getActiveDoc().categories.splice(cIdx, 1); saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
+    function updateItem(cIdx, iIdx, field, val) { getActiveDoc().categories[cIdx].items[iIdx][field] = val; saveToStorage(); renderMenuPreview(); }
     async function handleItemPhotoUpload(event, cIdx, iIdx) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        getActiveDoc().categories[cIdx].items[iIdx].photoUrl = await compressImageFile(file, 480, 0.78);
-        saveToStorage();
-        renderItemsEditor();
-        renderMenuPreview();
-      } catch (e) {
-        alert('料理写真の読み込みに失敗しました。');
-      }
+      const file = event.target.files?.[0]; if (!file) return;
+      try { getActiveDoc().categories[cIdx].items[iIdx].photoUrl = await compressImageFile(file, 480, 0.78); saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
+      catch (e) { alert('料理写真の読み込みに失敗しました。'); }
       event.target.value = '';
     }
-
-    function removeItemPhoto(cIdx, iIdx) {
-      getActiveDoc().categories[cIdx].items[iIdx].photoUrl = '';
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-    }
-
-    function addNewItem(cIdx) {
-      const newId = 'item-' + Date.now();
-      getActiveDoc().categories[cIdx].items.push(makeItem(newId,'','新しいメニュー','','','',1000,[],[],[]));
-      expandedItemId = newId;
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-    }
-
-    function deleteItem(cIdx, iIdx) {
-      getActiveDoc().categories[cIdx].items.splice(iIdx, 1);
-      saveToStorage();
-      renderItemsEditor();
-      renderMenuPreview();
-    }
+    function removeItemPhoto(cIdx, iIdx) { getActiveDoc().categories[cIdx].items[iIdx].photoUrl = ''; saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
+    function addNewItem(cIdx) { const newId = 'item-' + Date.now(); getActiveDoc().categories[cIdx].items.push(makeItem(newId,'','新しいメニュー','','','',1000,[],[],[])); expandedItemId = newId; saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
+    function deleteItem(cIdx, iIdx) { getActiveDoc().categories[cIdx].items.splice(iIdx, 1); saveToStorage(); renderItemsEditor(); renderMenuPreview(); }
 
     // ====== 10. メニュー表リアルタイム描画 ======
     function formatPriceDisplay(price, taxMode) {
       const p = Math.max(0, Number(price) || 0);
-      if (taxMode === 'to_excl_10') {
-        const excl = Math.round(p / 1.1);
-        return `¥${excl.toLocaleString()}<span style="font-size:0.7em;opacity:0.75;"> (税抜)</span>`;
-      }
-      if (taxMode === 'both_10') {
-        const excl = Math.round(p / 1.1);
-        return `¥${excl.toLocaleString()}<span style="font-size:0.68em;opacity:0.75;"> (税込¥${p.toLocaleString()})</span>`;
-      }
+      if (taxMode === 'to_excl_10') return `¥${Math.round(p / 1.1).toLocaleString()}<span style="font-size:0.7em;opacity:0.75;"> (税抜)</span>`;
+      if (taxMode === 'both_10') return `¥${Math.round(p / 1.1).toLocaleString()}<span style="font-size:0.68em;opacity:0.75;"> (税込¥${p.toLocaleString()})</span>`;
       return `¥${p.toLocaleString()}`;
     }
 
@@ -1997,9 +1459,7 @@
       if (!Array.isArray(badges) || badges.length === 0) return '';
       return badges.map(id => {
         const def = QUICK_BADGES.find(b => b.id === id);
-        if (!def) return '';
-        const bg = def.bg || accent;
-        return `<span style="background:${bg};color:${def.color};font-size:0.66em;padding:1px 5px;border-radius:3px;margin-right:4px;font-weight:700;vertical-align:middle;">${def.label}</span>`;
+        return def ? `<span style="background:${def.bg || accent};color:${def.color};font-size:0.66em;padding:1px 5px;border-radius:3px;margin-right:4px;font-weight:700;vertical-align:middle;">${def.label}</span>` : '';
       }).join('');
     }
 
@@ -2008,45 +1468,25 @@
       const alLabels = (item.allergens || []).map(id => ALLERGENS.find(a => a.id === id)?.label).filter(Boolean);
       const customTags = item.customTags || [];
       if (alLabels.length === 0 && customTags.length === 0) return '';
-
-      const alHtml = alLabels.length
-        ? `<span style="font-size:0.65em;border:1px solid ${tpl.border};color:${textColor};opacity:0.75;padding:0 4px;border-radius:3px;">アレルゲン: ${alLabels.join('・')}</span>`
-        : '';
-      const tagHtml = customTags.map(t =>
-        `<span style="font-size:0.65em;background:rgba(128,128,128,0.14);color:${textColor};padding:0 5px;border-radius:3px;font-weight:600;">${escapeHtml(t)}</span>`
-      ).join('');
-
+      const alHtml = alLabels.length ? `<span style="font-size:0.65em;border:1px solid ${tpl.border};color:${textColor};opacity:0.75;padding:0 4px;border-radius:3px;">アレルゲン: ${alLabels.join('・')}</span>` : '';
+      const tagHtml = customTags.map(t => `<span style="font-size:0.65em;background:rgba(128,128,128,0.14);color:${textColor};padding:0 5px;border-radius:3px;font-weight:600;">${escapeHtml(t)}</span>`).join('');
       return `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">${alHtml}${tagHtml}</div>`;
     }
 
     function renderCategoryHtml(cat, doc, tpl) {
-      const s = doc.settings;
-      const mainText = s.textColor || tpl.text;
+      const s = doc.settings, mainText = s.textColor || tpl.text;
       const isCustomText = s.textColor && s.textColor.toLowerCase() !== tpl.text.toLowerCase();
-      const subText = isCustomText ? mainText : tpl.muted;
-      const subOpacity = isCustomText ? '0.72' : '1';
-
-      const gapPx = [3, 5, 8, 12, 16][s.spacing - 1] || 8;
-      const photoDim = { sm: 40, md: 56, lg: 74 }[s.photoSize || 'md'] || 56;
+      const subText = isCustomText ? mainText : tpl.muted, subOpacity = isCustomText ? '0.72' : '1';
+      const gapPx = [3, 5, 8, 12, 16][s.spacing - 1] || 8, photoDim = { sm: 40, md: 56, lg: 74 }[s.photoSize || 'md'] || 56;
       const showAl = s.showAllergens !== false;
 
-      let headerStyle = `border-bottom: 1.5px solid ${s.accentColor};`;
-      let titleEnColor = s.accentColor;
-      let titleJaColor = mainText;
-      let catSubColor = subText;
-
-      if (tpl.id === 'izakaya' || tpl.id === 'chinese') {
-        headerStyle = `background:${s.accentColor};color:#fff;padding:3px 10px;border-radius:4px;`;
-        titleEnColor = '#fde68a'; titleJaColor = '#fff'; catSubColor = '#fde68a';
-      } else if (tpl.id === 'washoku' || tpl.id === 'soba') {
-        headerStyle = `border-left:4px solid ${s.accentColor};padding-left:8px;border-bottom:1px solid ${tpl.border};`;
-      } else if (tpl.id === 'steak') {
-        headerStyle = `border-bottom:2px solid ${s.accentColor};border-top:1px solid ${tpl.border};padding:4px 0;`;
-      }
+      let headerStyle = `border-bottom: 1.5px solid ${s.accentColor};`, titleEnColor = s.accentColor, titleJaColor = mainText, catSubColor = subText;
+      if (tpl.id === 'izakaya' || tpl.id === 'chinese') { headerStyle = `background:${s.accentColor};color:#fff;padding:3px 10px;border-radius:4px;`; titleEnColor = '#fde68a'; titleJaColor = '#fff'; catSubColor = '#fde68a'; }
+      else if (tpl.id === 'washoku' || tpl.id === 'soba') headerStyle = `border-left:4px solid ${s.accentColor};padding-left:8px;border-bottom:1px solid ${tpl.border};`;
+      else if (tpl.id === 'steak') headerStyle = `border-bottom:2px solid ${s.accentColor};border-top:1px solid ${tpl.border};padding:4px 0;`;
 
       const itemsHtml = cat.items.map(raw => {
-        const item = normalizeItem(raw);
-        const showPic = (s.showPhotos !== false) && Boolean(item.photoUrl);
+        const item = normalizeItem(raw), showPic = (s.showPhotos !== false) && Boolean(item.photoUrl);
         return `
           <div class="menu-item-clickable flex items-start gap-2.5" style="margin-bottom:${gapPx}px;padding:2px 3px;" onclick="jumpToItemEditor('${item.id}')">
             ${showPic ? `<img src="${item.photoUrl}" style="width:${photoDim}px;height:${photoDim}px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid ${tpl.border};margin-top:2px;">` : ''}
@@ -2056,16 +1496,13 @@
                   ${renderBadgesHtml(item.badges, s.accentColor)}${s.showNumbers && item.num ? `<span style="color:${s.accentColor};margin-right:4px;">${escapeHtml(item.num)}.</span>` : ''}${escapeHtml(item.name)}
                   ${s.showEnglish && item.nameEn ? `<span style="font-weight:500;font-size:0.8em;color:${subText};opacity:${subOpacity};margin-left:6px;font-style:italic;">${escapeHtml(item.nameEn)}</span>` : ''}
                 </div>
-                <div style="font-weight:700;font-size:1.05em;white-space:nowrap;color:${tpl.id === 'izakaya' ? s.accentColor : mainText};">
-                  ${formatPriceDisplay(item.price, s.taxMode)}
-                </div>
+                <div style="font-weight:700;font-size:1.05em;white-space:nowrap;color:${tpl.id === 'izakaya' ? s.accentColor : mainText};">${formatPriceDisplay(item.price, s.taxMode)}</div>
               </div>
               ${item.descJa ? `<div style="font-size:0.75em;color:${subText};opacity:${subOpacity};line-height:1.35;margin-top:1px;">${escapeHtml(item.descJa)}</div>` : ''}
               ${s.showEnglish && item.descEn ? `<div style="font-size:0.7em;color:${subText};opacity:${isCustomText ? '0.62' : '0.82'};line-height:1.25;">${escapeHtml(item.descEn)}</div>` : ''}
               ${renderAllergenAndTagsHtml(item, tpl, mainText, showAl)}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
       return `
@@ -2076,20 +1513,16 @@
             ${s.showEnglish && cat.subtitleEn ? `<span style="font-size:0.78em;color:${catSubColor};opacity:${tpl.id === 'izakaya' || tpl.id === 'chinese' ? '1' : subOpacity};">${escapeHtml(cat.subtitleEn)}</span>` : ''}
           </div>
           <div>${itemsHtml}</div>
-        </div>
-      `;
+        </div>`;
     }
 
     function renderMenuPreview() {
-      const doc = normalizeDoc(getActiveDoc());
-      const s = doc.settings;
+      const doc = normalizeDoc(getActiveDoc()), s = doc.settings;
       const tpl = TEMPLATES.find(t => t.id === s.templateId) || TEMPLATES[0];
       const paper = document.getElementById('menu-paper');
-
       const mainText = s.textColor || tpl.text;
       const isCustomText = s.textColor && s.textColor.toLowerCase() !== tpl.text.toLowerCase();
-      const subText = isCustomText ? mainText : tpl.muted;
-      const subOpacity = isCustomText ? '0.72' : '1';
+      const subText = isCustomText ? mainText : tpl.muted, subOpacity = isCustomText ? '0.72' : '1';
       const fontOverrideClass = (s.fontFamily && s.fontFamily !== 'theme') ? `font-override-${s.fontFamily}` : '';
 
       paper.className = `menu-paper ${s.orientation} theme-${tpl.id} ${fontOverrideClass}`;
@@ -2109,19 +1542,13 @@
           ${showLogo ? `<img src="${doc.shopLogo}" style="max-height:54px;max-width:220px;object-fit:contain;margin:0 auto 6px;display:block;">` : ''}
           ${doc.shopTitle ? `<div class="cat-en" style="font-size:1.85em;font-weight:700;color:${s.accentColor};line-height:1.2;">${escapeHtml(doc.shopTitle)}</div>` : ''}
           ${doc.shopSubtitle ? `<div style="font-size:0.85em;color:${subText};opacity:${subOpacity};margin-top:3px;letter-spacing:0.12em;">${escapeHtml(doc.shopSubtitle)}</div>` : ''}
-        </div>
-      ` : '';
+        </div>` : '';
 
       let bodyHtml = '';
       if (s.columns === 2) {
         const leftCats = doc.categories.filter(c => c.column !== 'right');
         const rightCats = doc.categories.filter(c => c.column === 'right');
-        bodyHtml = `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12mm;align-items:start;">
-            <div>${leftCats.map(c => renderCategoryHtml(c, doc, tpl)).join('')}</div>
-            <div>${rightCats.map(c => renderCategoryHtml(c, doc, tpl)).join('')}</div>
-          </div>
-        `;
+        bodyHtml = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12mm;align-items:start;"><div>${leftCats.map(c => renderCategoryHtml(c, doc, tpl)).join('')}</div><div>${rightCats.map(c => renderCategoryHtml(c, doc, tpl)).join('')}</div></div>`;
       } else {
         bodyHtml = `<div>${doc.categories.map(c => renderCategoryHtml(c, doc, tpl)).join('')}</div>`;
       }
@@ -2131,105 +1558,119 @@
       const footerHtml = (doc.footerNote || showQr) ? `
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid ${tpl.border};display:flex;justify-content:flex-end;align-items:flex-end;gap:16px;">
           ${doc.footerNote ? `<div style="text-align:right;font-size:0.78em;color:${subText};opacity:${subOpacity};white-space:pre-line;line-height:1.5;">${escapeHtml(doc.footerNote)}</div>` : ''}
-          ${showQr ? `
-            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-              <img src="${qrImgUrl}" alt="QR" style="width:62px;height:62px;background:#fff;padding:3px;border-radius:4px;border:1px solid ${tpl.border};">
-              ${doc.qrLabel ? `<span style="font-size:0.68em;color:${subText};opacity:${subOpacity};margin-top:3px;font-weight:700;max-width:95px;text-align:center;line-height:1.2;">${escapeHtml(doc.qrLabel)}</span>` : ''}
-            </div>
-          ` : ''}
-        </div>
-      ` : '';
+          ${showQr ? `<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><img src="${qrImgUrl}" alt="QR" style="width:62px;height:62px;background:#fff;padding:3px;border-radius:4px;border:1px solid ${tpl.border};">${doc.qrLabel ? `<span style="font-size:0.68em;color:${subText};opacity:${subOpacity};margin-top:3px;font-weight:700;max-width:95px;text-align:center;line-height:1.2;">${escapeHtml(doc.qrLabel)}</span>` : ''}</div>` : ''}
+        </div>` : '';
 
       paper.innerHTML = `<div style="${frameStyle}">${headerHtml}${bodyHtml}${footerHtml}</div>`;
     }
 
     // ====== 11. ズーム＆印刷 ======
-    function changeZoom(delta) {
-      currentZoom = Math.max(30, Math.min(130, currentZoom + delta));
-      applyZoom();
-    }
-
+    function changeZoom(delta) { currentZoom = Math.max(30, Math.min(130, currentZoom + delta)); applyZoom(); }
     function fitZoom() {
-      const stage = document.getElementById('preview-stage');
-      const paper = document.getElementById('menu-paper');
+      const stage = document.getElementById('preview-stage'), paper = document.getElementById('menu-paper');
       if (!stage || !paper) return;
-      const availW = stage.clientWidth - 48;
-      const paperW = paper.offsetWidth || 1122;
-      currentZoom = Math.max(32, Math.min(95, Math.floor((availW / paperW) * 100)));
+      currentZoom = Math.max(32, Math.min(95, Math.floor(((stage.clientWidth - 48) / (paper.offsetWidth || 1122)) * 100)));
       applyZoom();
     }
-
-    function applyZoom() {
-      document.getElementById('preview-scale-wrap').style.transform = `scale(${currentZoom / 100})`;
-      document.getElementById('zoom-label').textContent = currentZoom + '%';
-    }
-
+    function applyZoom() { document.getElementById('preview-scale-wrap').style.transform = `scale(${currentZoom / 100})`; document.getElementById('zoom-label').textContent = currentZoom + '%'; }
     function printMenu() { window.print(); }
 
-    // ====== 12. ChefCost AI 連携 ======
-    function openChefCostImportModal() { document.getElementById('chefcost-modal').classList.remove('hidden'); }
+    // ====== 12. ChefCost AI 連携（localStorage 直接引用 ＋ JSON読込） ======
+    function getChefCostLocalData() {
+      try {
+        const rawRecipes = localStorage.getItem(CHEFCOST_LS_RECIPES_KEY);
+        const rawSummary = localStorage.getItem(CHEFCOST_LS_SUMMARY_KEY);
+        const recipes = rawRecipes ? JSON.parse(rawRecipes) : [];
+        const summary = rawSummary ? JSON.parse(rawSummary) : null;
+        const grandMenus = Array.isArray(recipes) ? recipes.filter(r => r && r.type === 'menu') : [];
+        return { grandMenus, summary };
+      } catch (e) {
+        return { grandMenus: [], summary: null };
+      }
+    }
+
+    function openChefCostImportModal() {
+      const { grandMenus, summary } = getChefCostLocalData();
+      const badge = document.getElementById('cc-local-status-badge');
+      const text = document.getElementById('cc-local-summary-text');
+      const btn = document.getElementById('btn-cc-local-import');
+
+      if (grandMenus.length > 0) {
+        badge.textContent = `${grandMenus.length}品 検出済`;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white';
+        const avgRate = summary?.weightedCostRate != null ? `（加重平均原価率 ${Number(summary.weightedCostRate).toFixed(1)}%）` : '';
+        text.innerHTML = `同じブラウザ内に保存されている ChefCost AI のグランドメニュー <strong>${grandMenus.length}品</strong> ${avgRate} を検出しました。ボタン1つでそのまま引用できます。`;
+        btn.disabled = false;
+      } else {
+        badge.textContent = 'データ未検出';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600';
+        text.innerHTML = `このブラウザ内に <code>${CHEFCOST_LS_RECIPES_KEY}</code> の販売メニューが見つかりませんでした。同じブラウザで ChefCost AI を開いて保存するか、下のJSON読込をご利用ください。`;
+        btn.disabled = true;
+      }
+      document.getElementById('chefcost-modal').classList.remove('hidden');
+    }
     function closeChefCostImportModal() { document.getElementById('chefcost-modal').classList.add('hidden'); }
 
-    function importFromChefCostJson(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    function applyChefCostGrandMenus(grandMenus, sourceLabel) {
       const priceMode = document.getElementById('cc-price-mode').value;
       const targetMode = document.getElementById('cc-target-mode').value;
       const includePhotos = document.getElementById('cc-include-photos').checked;
 
+      const importedItems = grandMenus.map((rec, idx) => {
+        const exclPrice = Number(rec.sellingPrice) || 0;
+        const finalPrice = (priceMode === 'tax_in_10') ? Math.round((exclPrice * 1.1) / 10) * 10 : exclPrice;
+        const cost = Number(rec.totalCost) || 0;
+        const rate = exclPrice > 0 ? ((cost / exclPrice) * 100).toFixed(1) : '-';
+        const it = makeItem('cc-' + Date.now() + '-' + idx, String(idx + 1), rec.name || '名称未設定メニュー', '', '', '', finalPrice);
+        it.photoUrl = includePhotos ? (rec.photoUrl || '') : '';
+        it.costMemo = `原価¥${Math.round(cost)} / ${rate}%`;
+        return it;
+      });
+
+      const newCat = { id: 'cat-cc-' + Date.now(), titleEn: 'GRAND MENU', titleJa: 'ChefCost 連携メニュー', subtitleEn: '', column: 'left', items: importedItems };
+      if (targetMode === 'new_doc') {
+        const newDoc = {
+          id: 'doc-cc-' + Date.now(), docName: `ChefCost連携 (${new Date().toISOString().slice(5, 10)})`,
+          shopTitle: 'GRAND MENU', shopSubtitle: '', shopLogo: '', qrUrl: '', qrLabel: '公式Instagram',
+          footerNote: priceMode === 'tax_in_10' ? '※価格はすべて税込表示です。' : '※価格はすべて税抜表示です。',
+          settings: { templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3, fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6', showNumbers: true, showEnglish: false, showPhotos: includePhotos, photoSize: 'lg', showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is' },
+          categories: [newCat]
+        };
+        menuDocs.push(newDoc); activeDocId = newDoc.id;
+      } else {
+        const doc = getActiveDoc(); doc.categories.push(newCat);
+        if (includePhotos) doc.settings.showPhotos = true;
+      }
+
+      saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); fitZoom(); closeChefCostImportModal();
+      alert(`${sourceLabel} から ${importedItems.length} 品目のグランドメニューを取り込みました！`);
+    }
+
+    function importFromChefCostLocalStorage() {
+      const { grandMenus } = getChefCostLocalData();
+      if (grandMenus.length === 0) return alert('取り込めるグランドメニューが見つかりませんでした。');
+      applyChefCostGrandMenus(grandMenus, 'ChefCost AI（ブラウザ保存データ）');
+    }
+
+    function importFromChefCostJson(event) {
+      const file = event.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
           const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data.savedRecipes)) return alert('ChefCost AI のバックアップJSON形式ではないようです。');
-          const grandMenus = data.savedRecipes.filter(r => r.type === 'menu');
+          const list = Array.isArray(data.savedRecipes) ? data.savedRecipes : (Array.isArray(data) ? data : null);
+          if (!list) return alert('ChefCost AI のバックアップJSON形式ではないようです。');
+          const grandMenus = list.filter(r => r && r.type === 'menu');
           if (grandMenus.length === 0) return alert('グランドメニューが見つかりませんでした。');
-
-          const importedItems = grandMenus.map((rec, idx) => {
-            const exclPrice = Number(rec.sellingPrice) || 0;
-            const finalPrice = (priceMode === 'tax_in_10') ? Math.round((exclPrice * 1.1) / 10) * 10 : exclPrice;
-            const cost = Number(rec.totalCost) || 0;
-            const rate = exclPrice > 0 ? ((cost / exclPrice) * 100).toFixed(1) : '-';
-            const it = makeItem('cc-' + Date.now() + '-' + idx, String(idx + 1), rec.name || '名称未設定メニュー', '', '', '', finalPrice);
-            it.photoUrl = includePhotos ? (rec.photoUrl || '') : '';
-            it.costMemo = `原価¥${Math.round(cost)} / ${rate}%`;
-            return it;
-          });
-
-          const newCat = { id: 'cat-cc-' + Date.now(), titleEn: 'GRAND MENU', titleJa: 'ChefCost 連携メニュー', subtitleEn: '', column: 'left', items: importedItems };
-          if (targetMode === 'new_doc') {
-            const newDoc = {
-              id: 'doc-cc-' + Date.now(), docName: `ChefCost連携 (${new Date().toISOString().slice(5, 10)})`,
-              shopTitle: 'GRAND MENU', shopSubtitle: '', shopLogo: '', qrUrl: '', qrLabel: '公式Instagram',
-              footerNote: priceMode === 'tax_in_10' ? '※価格はすべて税込表示です。' : '※価格はすべて税抜表示です。',
-              settings: {
-                templateId: 'cafe', orientation: 'portrait', columns: 1, fontScale: 100, spacing: 3,
-                fontFamily: 'theme', textColor: '#3e2723', accentColor: '#6d4c41', bgColor: '#f5efe6',
-                showNumbers: true, showEnglish: false, showPhotos: includePhotos, photoSize: 'lg',
-                showLogo: true, showQr: false, showAllergens: true, taxMode: 'as_is'
-              },
-              categories: [newCat]
-            };
-            menuDocs.push(newDoc);
-            activeDocId = newDoc.id;
-          } else {
-            const doc = getActiveDoc();
-            doc.categories.push(newCat);
-            if (includePhotos) doc.settings.showPhotos = true;
-          }
-
-          saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); fitZoom(); closeChefCostImportModal();
-          alert(`ChefCost AI から ${importedItems.length} 品目を取り込みました！`);
+          applyChefCostGrandMenus(grandMenus, 'ChefCost AI（JSONファイル）');
         } catch (err) { alert('JSONファイルの読み込みに失敗しました。'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      reader.readAsText(file); event.target.value = '';
     }
 
-    // ====== 13. 既存メニュー表の写真AI自動読込 ======
+    // ====== 13. AI写真読込＆多言語翻訳 ======
     async function handleMenuScanUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files?.[0]; if (!file) return;
       try {
         scanPhotoDataUrl = await compressImageFile(file, 1400, 0.85);
         document.getElementById('scan-preview-img').src = scanPhotoDataUrl;
@@ -2240,240 +1681,137 @@
     function ensureApiKeyOrPrompt() {
       const apiKey = getActiveApiKey();
       if (!apiKey) {
-        alert(hasEncryptedApiKey()
-          ? 'APIキーがPINロック中です。右上の「データ・API設定」からロック解除してください。'
-          : 'このAI機能を使うにはGemini APIキーの設定が必要です。右上の「データ・API設定」から登録してください。');
-        openSettingsModal();
-        return null;
+        alert(hasEncryptedApiKey() ? 'APIキーがPINロック中です。右上の「データ・API設定」からロック解除してください。' : 'このAI機能を使うにはGemini APIキーの設定が必要です。右上の「データ・API設定」から登録してください。');
+        openSettingsModal(); return null;
       }
       return apiKey;
     }
 
     async function runAiMenuScan() {
-      const apiKey = ensureApiKeyOrPrompt();
-      if (!apiKey || !scanPhotoDataUrl) return;
-      const btn = document.getElementById('btn-run-scan');
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI解析中...';
-      btn.disabled = true;
-
+      const apiKey = ensureApiKeyOrPrompt(); if (!apiKey || !scanPhotoDataUrl) return;
+      const btn = document.getElementById('btn-run-scan'), orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI解析中...'; btn.disabled = true;
       try {
-        const mimeType = scanPhotoDataUrl.split(';')[0].split(':')[1];
-        const base64Data = scanPhotoDataUrl.split(',')[1];
-        const prompt = `添付された飲食店のメニュー表写真から全カテゴリーと全品目を正確に読み取り、JSON形式のみで出力してください。
-出力形式:
-{
-  "docName": "読み取ったメニュー名",
-  "shopTitle": "店名やタイトル(なければ空文字)",
-  "footerNote": "注記(あれば)",
-  "categories": [
-    {
-      "titleEn": "英語見出し(なければ空文字)",
-      "titleJa": "日本語カテゴリー名",
-      "subtitleEn": "英語サブタイトル(なければ空文字)",
-      "column": "left または right",
-      "items": [
-        { "num": "番号", "name": "料理名", "nameEn": "英語名", "descJa": "日本語説明", "descEn": "英語説明", "price": 1200, "badges": ["recommend"], "allergens": ["wheat","milk"] }
-      ]
-    }
-  ]
-}`;
-        const parsed = await callGeminiWithFallback(
-          apiKey,
-          [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }],
-          (msg) => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; }
-        );
-
+        const mimeType = scanPhotoDataUrl.split(';')[0].split(':')[1], base64Data = scanPhotoDataUrl.split(',')[1];
+        const prompt = `添付された飲食店のメニュー表写真から全カテゴリーと全品目を正確に読み取り、JSON形式のみで出力してください。\n{"docName":"メニュー名","shopTitle":"店名(なければ空文字)","footerNote":"注記","categories":[{"titleEn":"英見出し","titleJa":"カテゴリー名","subtitleEn":"英副題","column":"left または right","items":[{"num":"番号","name":"料理名","nameEn":"英語名","descJa":"日本語説明","descEn":"英語説明","price":1200,"badges":["recommend"],"allergens":["wheat","milk"]}]}]}`;
+        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; });
         if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) throw new Error('NO_CATEGORIES');
         const newDoc = {
-          id: 'doc-scan-' + Date.now(),
-          docName: parsed.docName || 'AI読込メニュー',
-          shopTitle: parsed.shopTitle || '', shopSubtitle: '', shopLogo: '', qrUrl: '', qrLabel: '公式Instagram',
-          footerNote: parsed.footerNote || '',
+          id: 'doc-scan-' + Date.now(), docName: parsed.docName || 'AI読込メニュー', shopTitle: parsed.shopTitle || '', shopSubtitle: '', shopLogo: '', qrUrl: '', qrLabel: '公式Instagram', footerNote: parsed.footerNote || '',
           settings: JSON.parse(JSON.stringify(getActiveDoc().settings)),
           categories: parsed.categories.map((c, ci) => ({
-            id: 'cat-' + Date.now() + '-' + ci,
-            titleEn: c.titleEn || '', titleJa: c.titleJa || 'メニュー', subtitleEn: c.subtitleEn || '',
-            column: c.column === 'right' ? 'right' : 'left',
-            items: (c.items || []).map((it, ii) => makeItem(
-              'it-' + Date.now() + '-' + ci + '-' + ii, it.num || '', it.name || '', it.nameEn || '',
-              it.descJa || '', it.descEn || '', Number(it.price) || 0,
-              Array.isArray(it.badges) ? it.badges : [], Array.isArray(it.allergens) ? it.allergens : [], []
-            ))
+            id: 'cat-' + Date.now() + '-' + ci, titleEn: c.titleEn || '', titleJa: c.titleJa || 'メニュー', subtitleEn: c.subtitleEn || '', column: c.column === 'right' ? 'right' : 'left',
+            items: (c.items || []).map((it, ii) => makeItem('it-' + Date.now() + '-' + ci + '-' + ii, it.num || '', it.name || '', it.nameEn || '', it.descJa || '', it.descEn || '', Number(it.price) || 0, Array.isArray(it.badges) ? it.badges : [], Array.isArray(it.allergens) ? it.allergens : [], []))
           }))
         };
-        menuDocs.push(newDoc); activeDocId = newDoc.id;
-        saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview(); switchSideTab('design');
+        menuDocs.push(newDoc); activeDocId = newDoc.id; saveToStorage();
+        renderDocSelector(); syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview(); switchSideTab('design');
         alert('メニュー表のAI読み取りが完了しました！');
-      } catch (err) {
-        alert(`AI読み取り中にエラーが発生しました${err?.status ? ` (HTTP ${err.status})` : ''}。APIキーや通信状況をご確認ください。`);
-      } finally {
-        btn.innerHTML = orig; btn.disabled = false;
-      }
+      } catch (err) { alert(`AI読み取り中にエラーが発生しました${err?.status ? ` (HTTP ${err.status})` : ''}。APIキーや通信状況をご確認ください。`); }
+      finally { btn.innerHTML = orig; btn.disabled = false; }
     }
 
-    // ====== 14. インバウンド向け多言語一括AI翻訳 ======
     async function runAiTranslateMenu() {
-      const apiKey = ensureApiKeyOrPrompt();
-      if (!apiKey) return;
-      const targetLang = document.getElementById('translate-target-lang').value;
-      const shouldDup = document.getElementById('chk-translate-dup').checked;
+      const apiKey = ensureApiKeyOrPrompt(); if (!apiKey) return;
+      const targetLang = document.getElementById('translate-target-lang').value, shouldDup = document.getElementById('chk-translate-dup').checked;
       const langSuffixMap = { 'English': ' (英語)', 'Simplified Chinese': ' (中国語)', 'Korean': ' (韓国語)' };
-      const btn = document.getElementById('btn-run-translate');
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> 一括翻訳中...';
-      btn.disabled = true;
-
+      const btn = document.getElementById('btn-run-translate'), orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> 一括翻訳中...'; btn.disabled = true;
       try {
         const targetDoc = shouldDup ? duplicateCurrentMenuDoc(langSuffixMap[targetLang] || ' (翻訳)') : getActiveDoc();
-        const payload = targetDoc.categories.map(c => ({
-          id: c.id, titleJa: c.titleJa,
-          items: c.items.map(it => ({ id: it.id, name: it.name, descJa: it.descJa }))
-        }));
-        const prompt = `飲食店メニューの翻訳プロとして、以下の日本語メニューJSONを自然な「${targetLang}」へ翻訳しJSONのみで返してください。元のidは保持してください。
-入力: ${JSON.stringify(payload)}
-出力形式: {"categories":[{"id":"元のid","subtitleTranslated":"翻訳カテゴリー名","items":[{"id":"元のid","nameTranslated":"翻訳料理名","descTranslated":"翻訳説明(元が空なら空文字)"}]}]}`;
-
-        const parsed = await callGeminiWithFallback(
-          apiKey, [{ text: prompt }],
-          (msg) => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; }
-        );
+        const payload = targetDoc.categories.map(c => ({ id: c.id, titleJa: c.titleJa, items: c.items.map(it => ({ id: it.id, name: it.name, descJa: it.descJa })) }));
+        const prompt = `飲食店メニューの翻訳プロとして、以下の日本語メニューJSONを自然な「${targetLang}」へ翻訳しJSONのみで返してください。元のidは保持してください。\n入力: ${JSON.stringify(payload)}\n出力形式: {"categories":[{"id":"元のid","subtitleTranslated":"翻訳カテゴリー名","items":[{"id":"元のid","nameTranslated":"翻訳料理名","descTranslated":"翻訳説明(元が空なら空文字)"}]}]}`;
+        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; });
         if (!Array.isArray(parsed.categories)) throw new Error('INVALID_TRANSLATION');
-
         parsed.categories.forEach(tc => {
-          const cat = targetDoc.categories.find(c => c.id === tc.id);
-          if (!cat) return;
+          const cat = targetDoc.categories.find(c => c.id === tc.id); if (!cat) return;
           if (tc.subtitleTranslated) cat.subtitleEn = tc.subtitleTranslated;
           (tc.items || []).forEach(ti => {
-            const item = cat.items.find(i => i.id === ti.id);
-            if (!item) return;
+            const item = cat.items.find(i => i.id === ti.id); if (!item) return;
             if (ti.nameTranslated) item.nameEn = ti.nameTranslated;
             if (ti.descTranslated !== undefined) item.descEn = ti.descTranslated;
           });
         });
-        targetDoc.settings.showEnglish = true;
-        saveToStorage(); syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview();
+        targetDoc.settings.showEnglish = true; saveToStorage(); syncControlsFromDoc(); renderItemsEditor(); renderMenuPreview();
         alert(`${targetLang} への一括翻訳が完了しました！`);
-      } catch (err) {
-        alert(`AI翻訳中にエラーが発生しました${err?.status ? ` (HTTP ${err.status})` : ''}。時間をおいて再度お試しください。`);
-      } finally {
-        btn.innerHTML = orig; btn.disabled = false;
-      }
+      } catch (err) { alert(`AI翻訳中にエラーが発生しました${err?.status ? ` (HTTP ${err.status})` : ''}。時間をおいて再度お試しください。`); }
+      finally { btn.innerHTML = orig; btn.disabled = false; }
     }
 
-    // ====== 15. 設定モーダル（PIN暗号化・バックアップ） ======
+    // ====== 14. 設定モーダル（PIN暗号化・バックアップ） ======
     function openSettingsModal() {
       document.getElementById('gemini-api-key-input').value = '';
       document.getElementById('setup-pin-input').value = '';
       document.getElementById('unlock-pin-input').value = '';
-      updateApiKeyBadge();
-      document.getElementById('settings-modal').classList.remove('hidden');
+      updateApiKeyBadge(); document.getElementById('settings-modal').classList.remove('hidden');
     }
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
 
     function updateApiKeyBadge() {
-      const hasEnc = hasEncryptedApiKey();
-      const unlocked = Boolean(getActiveApiKey());
-      const badge = document.getElementById('api-key-status');
-      const hBadge = document.getElementById('header-lock-badge');
-      const autoEnBadge = document.getElementById('auto-en-mode-badge');
-
+      const hasEnc = hasEncryptedApiKey(), unlocked = Boolean(getActiveApiKey());
+      const badge = document.getElementById('api-key-status'), hBadge = document.getElementById('header-lock-badge'), autoEnBadge = document.getElementById('auto-en-mode-badge');
       document.getElementById('api-locked-panel').classList.toggle('hidden', !(hasEnc && !unlocked));
       document.getElementById('api-unlocked-panel').classList.toggle('hidden', !unlocked);
       document.getElementById('api-setup-panel').classList.toggle('hidden', hasEnc || unlocked);
-
       if (unlocked) {
-        badge.textContent = 'ロック解除中（AI有効）';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        badge.textContent = 'ロック解除中（AI有効）'; badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
         hBadge.innerHTML = '<i class="fa-solid fa-lock-open text-emerald-400 mr-1"></i>AI解除中';
         if (autoEnBadge) { autoEnBadge.textContent = 'Gemini AI自動英訳'; autoEnBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800'; }
       } else if (hasEnc) {
-        badge.textContent = 'PINロック中';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800';
+        badge.textContent = 'PINロック中'; badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800';
         hBadge.innerHTML = '<i class="fa-solid fa-lock text-amber-400 mr-1"></i>AIロック中';
         if (autoEnBadge) { autoEnBadge.textContent = '辞書アシスト'; autoEnBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200'; }
       } else {
-        badge.textContent = '未設定';
-        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-600';
+        badge.textContent = '未設定'; badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-600';
         hBadge.innerHTML = '<i class="fa-solid fa-key mr-1"></i>AI未設定';
         if (autoEnBadge) { autoEnBadge.textContent = '辞書アシスト'; autoEnBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-white text-indigo-700 border border-indigo-200'; }
       }
     }
 
     async function saveApiKeyWithPin() {
-      const key = document.getElementById('gemini-api-key-input').value.trim();
-      const pin = document.getElementById('setup-pin-input').value.trim();
+      const key = document.getElementById('gemini-api-key-input').value.trim(), pin = document.getElementById('setup-pin-input').value.trim();
       if (!key) return alert('APIキーを入力してください。');
       if (pin.length < 4) return alert('PINは4桁以上で設定してください。');
-      try {
-        localStorage.setItem(STORAGE_KEY_ENC_API, await encryptApiKeyWithPin(key, pin));
-        sessionStorage.setItem(SESSION_KEY_UNLOCKED_API, key);
-        updateApiKeyBadge();
-        alert('APIキーをPINで暗号化して保存しました！');
-      } catch (e) { alert('暗号化に失敗しました。HTTPS環境でお試しください。'); }
+      try { localStorage.setItem(STORAGE_KEY_ENC_API, await encryptApiKeyWithPin(key, pin)); sessionStorage.setItem(SESSION_KEY_UNLOCKED_API, key); updateApiKeyBadge(); alert('APIキーをPINで暗号化して保存しました！'); }
+      catch (e) { alert('暗号化に失敗しました。HTTPS環境でお試しください。'); }
     }
-
     async function unlockApiKeyWithPin() {
-      const pin = document.getElementById('unlock-pin-input').value.trim();
-      const enc = localStorage.getItem(STORAGE_KEY_ENC_API);
+      const pin = document.getElementById('unlock-pin-input').value.trim(), enc = localStorage.getItem(STORAGE_KEY_ENC_API);
       if (!enc || !pin) return;
-      try {
-        sessionStorage.setItem(SESSION_KEY_UNLOCKED_API, await decryptApiKeyWithPin(enc, pin));
-        updateApiKeyBadge();
-        alert('ロックを解除しました！');
-      } catch (e) { alert('PINが正しくありません。'); }
+      try { sessionStorage.setItem(SESSION_KEY_UNLOCKED_API, await decryptApiKeyWithPin(enc, pin)); updateApiKeyBadge(); alert('ロックを解除しました！'); }
+      catch (e) { alert('PINが正しくありません。'); }
     }
-
     function lockApiKeyNow() { sessionStorage.removeItem(SESSION_KEY_UNLOCKED_API); updateApiKeyBadge(); }
-
-    function clearApiKey() {
-      localStorage.removeItem(STORAGE_KEY_ENC_API);
-      sessionStorage.removeItem(SESSION_KEY_UNLOCKED_API);
-      updateApiKeyBadge();
-      alert('APIキーを削除しました。');
-    }
+    function clearApiKey() { localStorage.removeItem(STORAGE_KEY_ENC_API); sessionStorage.removeItem(SESSION_KEY_UNLOCKED_API); updateApiKeyBadge(); alert('APIキーを削除しました。'); }
 
     function exportBackupJson() {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), menuDocs, customTagBank }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `menucraft_backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `menucraft_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
     }
-
     function importBackupJson(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.menuDocs) && data.menuDocs.length > 0) {
-            menuDocs = data.menuDocs;
-            menuDocs.forEach(normalizeDoc);
+            menuDocs = data.menuDocs; menuDocs.forEach(normalizeDoc);
             if (Array.isArray(data.customTagBank)) customTagBank = data.customTagBank;
-            activeDocId = menuDocs[0].id;
-            saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); closeSettingsModal();
+            activeDocId = menuDocs[0].id; saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); closeSettingsModal();
             alert('バックアップを復元しました！');
           } else alert('ファイル形式が正しくありません。');
         } catch (err) { alert('読み込みに失敗しました。'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      reader.readAsText(file); event.target.value = '';
     }
-
     function resetToDefaultData() {
       if (!confirm('初期サンプルデータに戻しますか？現在のデータは上書きされます。')) return;
-      menuDocs = [createDefaultPizzaDoc()];
-      activeDocId = menuDocs[0].id;
-      saveToStorage(); renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); closeSettingsModal();
+      menuDocs = [createDefaultPizzaDoc()]; activeDocId = menuDocs[0].id; saveToStorage();
+      renderDocSelector(); syncControlsFromDoc(); renderTemplateGrid(); renderItemsEditor(); renderMenuPreview(); closeSettingsModal();
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;'); }
     function escapeJs(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
 
