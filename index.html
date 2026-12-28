@@ -468,6 +468,45 @@
 
   </div>
 
+  <!-- ==================== フッター（印刷非表示） ==================== -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 no-print shrink-0">
+    <div class="px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <span><span class="font-bold text-white">飲食店向け経営ツールシリーズ</span><span class="text-slate-600 mx-1.5">|</span>データはこのブラウザ内に保存されます</span>
+      <button onclick="openTermsModal()" class="text-slate-400 hover:text-amber-300 underline underline-offset-2 transition">利用規約・免責・プライバシー</button>
+    </div>
+  </footer>
+
+  <!-- ==================== 利用規約・免責・プライバシーモーダル ==================== -->
+  <div id="terms-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+        <h3 class="text-base font-bold"><i class="fa-solid fa-file-lines text-amber-400 mr-2"></i>利用規約・免責・プライバシー</h3>
+        <button onclick="closeTermsModal()" class="text-slate-400 hover:text-white text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs text-slate-600 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-slate-800 mb-1">データの保存場所について</h4>
+          <p>本ツールで作成したメニュー表・写真等のデータは、お使いのブラウザ内（localStorage）にのみ保存され、運営者のサーバーへ送信されることはありません。そのため、同じ端末・同じブラウザを共有するとデータが残ります。店舗や利用者を切り替える際は、バックアップ保存後に初期化を行ってください。</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-800 mb-1">AI機能と外部送信について</h4>
+          <p>AI機能（メニュー写真の読み取り・翻訳等）を使用した場合、入力内容（写真を含む）がGoogleのGemini APIへ送信されます。送信されたデータの取り扱いはGoogleの利用規約・プライバシーポリシーに従います。APIキーは利用者ご自身で発行し、PINで暗号化してブラウザ内に保存されます。APIの利用料は利用者の負担となります。</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-800 mb-1">バックアップファイルについて</h4>
+          <p>バックアップJSONにはAPIキーは含まれませんが、メニュー内容・写真等の業務データは平文（暗号化なし）で記録されます。保管場所や送付先の管理は利用者の責任で行ってください。</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-800 mb-1">免責事項</h4>
+          <p>本ツールは無料で提供されるものであり、動作の完全性や、翻訳・AI解析等の結果の正確性を保証するものではありません。データの管理（バックアップ・初期化・共有端末での取り扱いを含む）は利用者自身の責任で行ってください。本ツールの利用により生じた損害について、運営者は責任を負いません。</p>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button onclick="closeTermsModal()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg transition">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== ChefCost AI 連携モーダル ==================== -->
   <div id="chefcost-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
     <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
@@ -581,7 +620,7 @@
           <div id="api-setup-panel" class="space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <input type="password" id="gemini-api-key-input" placeholder="AIzaSy... から始まるGemini APIキー" class="sm:col-span-7 text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white font-mono">
-              <input type="password" id="setup-pin-input" inputmode="numeric" placeholder="暗証番号PIN (4桁以上)" class="sm:col-span-5 text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white font-mono">
+              <input type="password" id="setup-pin-input" inputmode="numeric" placeholder="暗証番号PIN (6桁以上)" class="sm:col-span-5 text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white font-mono">
             </div>
             <div class="flex justify-end">
               <button onclick="saveApiKeyWithPin()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg">
@@ -593,7 +632,12 @@
 
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
           <h4 class="font-bold text-slate-800 flex items-center"><i class="fa-solid fa-file-export text-indigo-600 mr-2"></i>2. 全メニューデータのバックアップ・復元</h4>
-          <p class="text-xs text-slate-500">作成済みの全メニュー表（料理写真・ロゴ・QR・自由タグ・フォント設定含む）をJSONファイルとして保存・別端末へ復元できます（※APIキーは含まれません）。</p>
+          <p class="text-xs text-slate-500">作成済みの全メニュー表（料理写真・ロゴ・QR・自由タグ・フォント設定含む）をJSONファイルとして保存・別端末へ復元できます（※APIキーは含まれません。ただしメニュー内容・写真等の業務データは平文で入るため、送付先・保管場所にはご注意ください）。</p>
+          <div class="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-900 space-y-1">
+            <div class="font-bold"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i>共有端末で使う場合の注意</div>
+            <p>データはこのブラウザ内に保存されます。同じ端末・同じブラウザを別店舗や他の人と共有すると、入力したデータがそのまま残って見えてしまいます。</p>
+            <p>店舗や利用者を切り替える前に、バックアップを保存してから「業務データをすべて初期化」を実行してください。共有端末では、使い終わったらAPIキーのPIN再ロック（「今すぐロック」）もお忘れなく。</p>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="exportBackupJson()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg"><i class="fa-solid fa-download mr-1.5"></i>バックアップ保存 (.json)</button>
             <label class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-lg cursor-pointer">
@@ -601,6 +645,7 @@
               <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)">
             </label>
             <button onclick="resetToDefaultData()" class="px-3 py-2 border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold text-xs rounded-lg ml-auto">初期サンプルに戻す</button>
+            <button onclick="clearAllBusinessData()" class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-lg"><i class="fa-solid fa-trash-can mr-1"></i>業務データをすべて初期化</button>
           </div>
         </div>
       </div>
@@ -635,9 +680,9 @@
 
     async function callGeminiWithFallback(apiKey, parts, onStatusUpdate) {
       const executeCall = async (modelName) => {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } })
         });
         if (!res.ok) { const err = new Error(`HTTP ${res.status}`); err.status = res.status; throw err; }
@@ -971,8 +1016,12 @@
     function normalizeDoc(doc) {
       const tpl = TEMPLATES.find(t => t.id === doc.settings?.templateId) || TEMPLATES[0];
       if (!doc.settings) doc.settings = {};
-      if (!doc.settings.fontFamily) doc.settings.fontFamily = 'theme';
-      if (!doc.settings.textColor) doc.settings.textColor = tpl.text;
+      const isHexColor = v => typeof v === 'string' && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v.trim());
+      if (!['theme', 'sans', 'serif', 'shippori', 'rounded', 'kaisei', 'yomogi'].includes(doc.settings.fontFamily)) doc.settings.fontFamily = 'theme';
+      if (!isHexColor(doc.settings.textColor)) doc.settings.textColor = tpl.text;
+      if (!isHexColor(doc.settings.accentColor)) doc.settings.accentColor = tpl.accent;
+      if (!isHexColor(doc.settings.bgColor)) doc.settings.bgColor = tpl.bg;
+      if (!['landscape', 'portrait'].includes(doc.settings.orientation)) doc.settings.orientation = 'landscape';
       (doc.categories || []).forEach(c => (c.items || []).forEach(normalizeItem));
       return doc;
     }
@@ -1386,11 +1435,11 @@
           }).join('');
 
           itemsHtml += `
-            <div class="bg-white border-t border-slate-200 p-2 text-xs transition" id="editor-item-${item.id}" data-item-row="${cIdx}-${iIdx}" ondragover="onItemDragOver(event,${cIdx},${iIdx})" ondragleave="onItemDragLeave(event)" ondrop="onItemDrop(event,${cIdx},${iIdx})">
+            <div class="bg-white border-t border-slate-200 p-2 text-xs transition" id="editor-item-${escapeAttr(item.id)}" data-item-row="${cIdx}-${iIdx}" ondragover="onItemDragOver(event,${cIdx},${iIdx})" ondragleave="onItemDragLeave(event)" ondrop="onItemDrop(event,${cIdx},${iIdx})">
               <div class="flex items-center justify-between gap-1.5">
                 <div draggable="true" ondragstart="onItemDragStart(event,${cIdx},${iIdx})" ondragend="onDragEnd()" class="drag-handle px-1 py-2 text-slate-300 hover:text-amber-500 shrink-0" title="上下にドラッグして並び替え"><i class="fa-solid fa-grip-vertical"></i></div>
-                <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" onclick="toggleItemExpand('${item.id}')">
-                  ${hasPhoto ? `<img src="${item.photoUrl}" class="w-8 h-8 rounded object-cover border border-slate-200 shrink-0">` : `<div class="w-8 h-8 rounded bg-slate-100 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-image"></i></div>`}
+                <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" onclick="toggleItemExpand('${escapeJs(item.id)}')">
+                  ${hasPhoto ? `<img src="${escapeAttr(item.photoUrl)}" class="w-8 h-8 rounded object-cover border border-slate-200 shrink-0">` : `<div class="w-8 h-8 rounded bg-slate-100 text-slate-300 flex items-center justify-center shrink-0"><i class="fa-regular fa-image"></i></div>`}
                   <div class="min-w-0">
                     <div class="font-bold text-slate-800 truncate">${item.num ? escapeHtml(item.num) + '. ' : ''}${escapeHtml(item.name)}</div>
                     <div class="flex items-center flex-wrap gap-1 mt-0.5">
@@ -1403,7 +1452,7 @@
                 <div class="flex items-center gap-0.5 shrink-0">
                   <button type="button" onclick="moveItem(${cIdx},${iIdx},-1)" ${iIdx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-arrow-up"></i></button>
                   <button type="button" onclick="moveItem(${cIdx},${iIdx},1)" ${iIdx === cat.items.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-800 disabled:opacity-25 text-[10px]"><i class="fa-solid fa-arrow-down"></i></button>
-                  <button type="button" onclick="toggleItemExpand('${item.id}')" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 text-[10px]"><i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'}"></i></button>
+                  <button type="button" onclick="toggleItemExpand('${escapeJs(item.id)}')" class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 text-[10px]"><i class="fa-solid fa-chevron-${isOpen ? 'up' : 'down'}"></i></button>
                 </div>
               </div>
               ${isOpen ? `
@@ -1418,7 +1467,7 @@
                       <span class="text-slate-400 mr-1">¥</span>
                       <input type="number" value="${item.price}" oninput="updateItem(${cIdx},${iIdx},'price',Number(this.value))" class="w-full text-right font-bold focus:outline-none">
                     </div>
-                    <button type="button" id="btn-en-${item.id}" onclick="autoTranslateItemFields(${cIdx},${iIdx},true)" class="col-span-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-bold text-[10px] transition"><i class="fa-solid fa-language mr-0.5"></i>英訳</button>
+                    <button type="button" id="btn-en-${escapeAttr(item.id)}" onclick="autoTranslateItemFields(${cIdx},${iIdx},true)" class="col-span-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-bold text-[10px] transition"><i class="fa-solid fa-language mr-0.5"></i>英訳</button>
                   </div>
                   <input type="text" value="${escapeAttr(item.descJa)}" oninput="updateItem(${cIdx},${iIdx},'descJa',this.value)" onblur="handleJaBlur(${cIdx},${iIdx})" placeholder="日本語説明（入力後、自動で英語表記を生成）" class="w-full border border-slate-300 rounded px-2 py-1">
                   <input type="text" value="${escapeAttr(item.descEn)}" oninput="updateItem(${cIdx},${iIdx},'descEn',this.value)" placeholder="英語・外国語説明" class="w-full border border-slate-300 rounded px-2 py-1">
@@ -1428,13 +1477,13 @@
                     <span class="text-[10px] font-bold text-teal-900 block"><i class="fa-solid fa-tags mr-1"></i>自由タグ（選択 / ×で削除 / 新規作成）</span>
                     <div class="flex flex-wrap gap-1.5">${customTagBtns || '<span class="text-[10px] text-slate-400">タグはありません</span>'}</div>
                     <div class="flex gap-1.5 pt-1">
-                      <input type="text" id="new-tag-${item.id}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}');}" placeholder="自由に入力（例：大盛り無料）" class="flex-1 border border-teal-300 rounded px-2 py-1 bg-white text-[11px] focus:outline-none">
-                      <button type="button" onclick="addCustomTagToItem(${cIdx},${iIdx},'new-tag-${item.id}')" class="px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded text-[10px] whitespace-nowrap">＋追加</button>
+                      <input type="text" id="new-tag-${escapeAttr(item.id)}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTagToItem(${cIdx},${iIdx},'new-tag-${escapeJs(item.id)}');}" placeholder="自由に入力（例：大盛り無料）" class="flex-1 border border-teal-300 rounded px-2 py-1 bg-white text-[11px] focus:outline-none">
+                      <button type="button" onclick="addCustomTagToItem(${cIdx},${iIdx},'new-tag-${escapeJs(item.id)}')" class="px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded text-[10px] whitespace-nowrap">＋追加</button>
                     </div>
                   </div>
                   <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                      ${hasPhoto ? `<img src="${item.photoUrl}" class="w-10 h-10 rounded object-cover border border-slate-300">` : `<span class="text-[11px] text-slate-400">写真未登録</span>`}
+                      ${hasPhoto ? `<img src="${escapeAttr(item.photoUrl)}" class="w-10 h-10 rounded object-cover border border-slate-300">` : `<span class="text-[11px] text-slate-400">写真未登録</span>`}
                       <span class="text-[11px] text-slate-600 truncate">${hasPhoto ? '軽量化済' : '料理写真を追加'}</span>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -1532,8 +1581,8 @@
       const itemsHtml = cat.items.map(raw => {
         const item = normalizeItem(raw), showPic = (s.showPhotos !== false) && Boolean(item.photoUrl);
         return `
-          <div class="menu-item-clickable flex items-start gap-2.5" style="margin-bottom:${gapPx}px;padding:2px 3px;" onclick="jumpToItemEditor('${item.id}')">
-            ${showPic ? `<img src="${item.photoUrl}" style="width:${photoDim}px;height:${photoDim}px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid ${tpl.border};margin-top:2px;">` : ''}
+          <div class="menu-item-clickable flex items-start gap-2.5" style="margin-bottom:${gapPx}px;padding:2px 3px;" onclick="jumpToItemEditor('${escapeJs(item.id)}')">
+            ${showPic ? `<img src="${escapeAttr(item.photoUrl)}" style="width:${photoDim}px;height:${photoDim}px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid ${tpl.border};margin-top:2px;">` : ''}
             <div style="flex:1;min-width:0;">
               <div class="flex items-baseline justify-between gap-2">
                 <div style="font-weight:700;font-size:1.02em;line-height:1.3;color:${mainText};">
@@ -1583,7 +1632,7 @@
       const showLogo = (s.showLogo !== false) && Boolean(doc.shopLogo);
       const headerHtml = (showLogo || doc.shopTitle || doc.shopSubtitle) ? `
         <div style="text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid ${tpl.border};">
-          ${showLogo ? `<img src="${doc.shopLogo}" style="max-height:54px;max-width:220px;object-fit:contain;margin:0 auto 6px;display:block;">` : ''}
+          ${showLogo ? `<img src="${escapeAttr(doc.shopLogo)}" style="max-height:54px;max-width:220px;object-fit:contain;margin:0 auto 6px;display:block;">` : ''}
           ${doc.shopTitle ? `<div class="cat-en" style="font-size:1.85em;font-weight:700;color:${s.accentColor};line-height:1.2;">${escapeHtml(doc.shopTitle)}</div>` : ''}
           ${doc.shopSubtitle ? `<div style="font-size:0.85em;color:${subText};opacity:${subOpacity};margin-top:3px;letter-spacing:0.12em;">${escapeHtml(doc.shopSubtitle)}</div>` : ''}
         </div>` : '';
@@ -1738,7 +1787,7 @@
       try {
         const mimeType = scanPhotoDataUrl.split(';')[0].split(':')[1], base64Data = scanPhotoDataUrl.split(',')[1];
         const prompt = `添付された飲食店のメニュー表写真から全カテゴリーと全品目を正確に読み取り、JSON形式のみで出力してください。\n{"docName":"メニュー名","shopTitle":"店名(なければ空文字)","footerNote":"注記","categories":[{"titleEn":"英見出し","titleJa":"カテゴリー名","subtitleEn":"英副題","column":"left または right","items":[{"num":"番号","name":"料理名","nameEn":"英語名","descJa":"日本語説明","descEn":"英語説明","price":1200,"badges":["recommend"],"allergens":["wheat","milk"]}]}]}`;
-        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; });
+        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${escapeHtml(msg)}`; });
         if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) throw new Error('NO_CATEGORIES');
         const newDoc = {
           id: 'doc-scan-' + Date.now(), docName: parsed.docName || 'AI読込メニュー', shopTitle: parsed.shopTitle || '', shopSubtitle: '', shopLogo: '', qrUrl: '', qrLabel: '公式Instagram', footerNote: parsed.footerNote || '',
@@ -1765,7 +1814,7 @@
         const targetDoc = shouldDup ? duplicateCurrentMenuDoc(langSuffixMap[targetLang] || ' (翻訳)') : getActiveDoc();
         const payload = targetDoc.categories.map(c => ({ id: c.id, titleJa: c.titleJa, items: c.items.map(it => ({ id: it.id, name: it.name, descJa: it.descJa })) }));
         const prompt = `飲食店メニューの翻訳プロとして、以下の日本語メニューJSONを自然な「${targetLang}」へ翻訳しJSONのみで返してください。元のidは保持してください。\n入力: ${JSON.stringify(payload)}\n出力形式: {"categories":[{"id":"元のid","subtitleTranslated":"翻訳カテゴリー名","items":[{"id":"元のid","nameTranslated":"翻訳料理名","descTranslated":"翻訳説明(元が空なら空文字)"}]}]}`;
-        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${msg}`; });
+        const parsed = await callGeminiWithFallback(apiKey, [{ text: prompt }], msg => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> ${escapeHtml(msg)}`; });
         if (!Array.isArray(parsed.categories)) throw new Error('INVALID_TRANSLATION');
         parsed.categories.forEach(tc => {
           const cat = targetDoc.categories.find(c => c.id === tc.id); if (!cat) return;
@@ -1815,7 +1864,7 @@
     async function saveApiKeyWithPin() {
       const key = document.getElementById('gemini-api-key-input').value.trim(), pin = document.getElementById('setup-pin-input').value.trim();
       if (!key) return alert('APIキーを入力してください。');
-      if (pin.length < 4) return alert('PINは4桁以上で設定してください。');
+      if (pin.length < 6) return alert('PINは6桁以上で設定してください。');
       try {
         const encJson = await encryptApiKeyWithPin(key, pin);
         localStorage.setItem(SHARED_API_ENC_KEY, encJson);
@@ -1862,7 +1911,8 @@
     function exportBackupJson() {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), menuDocs, customTagBank }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `menucraft_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+      const shopName = (getActiveDoc()?.shopTitle || '').trim().replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
+      a.href = url; a.download = `menucraft_backup_${shopName ? shopName + '_' : ''}${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
     }
     function importBackupJson(event) {
       const file = event.target.files?.[0]; if (!file) return;
@@ -1880,6 +1930,16 @@
       };
       reader.readAsText(file); event.target.value = '';
     }
+    function clearAllBusinessData() {
+      if (!confirm('作成済みの全メニュー表・自由タグなど、このブラウザ内の業務データをすべて削除します。\nAPIキー（PIN暗号化保存分）は削除されません。\nこの操作は元に戻せません。実行前にバックアップを保存しましたか？')) return;
+      [STORAGE_KEY_DOCS, STORAGE_KEY_ACTIVE, STORAGE_KEY_CUSTOM_TAGS, 'menucraft_docs_v2'].forEach(k => localStorage.removeItem(k));
+      alert('業務データを初期化しました。画面を再読み込みします。');
+      location.reload();
+    }
+
+    function openTermsModal() { document.getElementById('terms-modal').classList.remove('hidden'); }
+    function closeTermsModal() { document.getElementById('terms-modal').classList.add('hidden'); }
+
     function resetToDefaultData() {
       if (!confirm('初期サンプルデータに戻しますか？現在のデータは上書きされます。')) return;
       menuDocs = [createDefaultPizzaDoc()]; activeDocId = menuDocs[0].id; saveToStorage();
@@ -1887,8 +1947,8 @@
     }
 
     function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-    function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;'); }
-    function escapeJs(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+    function escapeAttr(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function escapeJs(str) { return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\u0022').replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\n/g, '\\n').replace(/\r/g, '\\r'); }
 
     initApp();
   </script>
